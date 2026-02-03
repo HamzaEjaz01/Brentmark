@@ -1,0 +1,7 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>")
+<%if params[:page]== "view_cart" %>
+$('.cart-view-section').html("<%= j render 'carts/cart_items' %>")
+<%else%>
+$('#checkout-order-history-stack').html("<%= j render 'checkout/order_summary_partials/order_summary' %>")
+<%end%>

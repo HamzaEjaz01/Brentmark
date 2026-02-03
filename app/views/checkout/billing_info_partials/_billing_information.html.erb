@@ -1,0 +1,28 @@
+<div class="card-block">
+  <div class="check-grid">
+    <%= check_box_tag "checkout_same_as_customer_info", "same_as_customer_info", false %>
+    <span class='ml-1 mt-1'>Same as Customer Information? If different, please select checkbox.<span>
+  </div>
+
+  <%= form_with(model: @billing_info, url: confirmation_checkout_index_path, method: :patch, id: 'billing-form', class: 'w-100 mt-3', local: false) do |f| %>
+    <%= render partial: 'checkout/billing_info_partials/billing_form', locals: {f: f} %>
+
+    <div class="mt-2 mb-2">
+      <h5>Select your payment preference:</h5>
+    </div>
+    <%= f.hidden_field :payment_method, value: '', id: 'checkout-payment-method' %>
+    <%= f.hidden_field :by_admin, value: true if edit_user_by_admin? %>
+  <% end %>
+
+  <div class="profile-container p-0">
+    <div class="form-section no-frame payment-grid mt-3" id="credit-card-management-section-checkout">
+      <%= render 'user_cards/checkout_profile_card', card: @user_card, card_service_response: nil, alert_class: nil %>
+    </div>
+  </div>
+
+  <div class="continue-btn">
+    <div class="form-group">
+      <%= submit_tag "Continue", class: 'btn btn-primary checkout-form-button', id: 'checkout-continue-btn', form: 'billing-form', data: { submit_card_form: current_user.credit_card? && @user_card.new_record?, is_new_card: @user_card.new_record? } %>
+    </div>
+  </div>
+</div>

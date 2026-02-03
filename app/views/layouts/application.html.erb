@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= site_title %>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= yield :facebook_content %>
+
+    <%= favicon_link_tag 'favicon-old.png' %>
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+
+    <link href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600&display=swap" rel="stylesheet">
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet">
+
+    <%= render 'shared/apple_touch_icon' %>
+
+  </head>
+
+  <body>
+    <div class="custom-wrapper" data-site-key="<%= Rails.application.credentials.dig(Rails.env.to_sym, :google_recaptcha, :site_key) %>">
+      <div class="fa-3x spinner d-none" id="app-spinner">
+        <i class="fas fa-circle-notch fa-spin"></i>
+      </div>
+
+      <% if params[:controller] == 'memberships' %>
+        <%= render 'layouts/curator_header' %>
+      <% else %>
+        <%= render 'layouts/header' %>
+      <% end %>
+  
+      <div id="flash-messages">
+          <%= render 'shared/flash_messages' if flash.present? %>
+      </div>
+
+      <div id="client-wrapper">
+        <%= link_to '', '', class: 'd-none', id: 'swal-link', method: :delete %>
+        <span data-delay-amount="<%= NOTIFICATIONS_DELAY_SEC %>" id="notification-delay"></span>
+
+        <%= yield %>
+      </div>
+
+      <div id='footer'>
+        <%= render 'layouts/footer' %>
+      </div>
+    </div>
+  </body>
+</html>

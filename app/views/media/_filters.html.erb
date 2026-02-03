@@ -1,0 +1,80 @@
+<%= form_with url: media_path, method: :get, remote: true, html: { class: 'filters-form' } do |f| %>
+  <div class="library-banner">
+    <div class="library-banner-wrapper">
+      <div class="library-banner-content">
+        <strong class="mb-3 d-block text-uppercase">Explore Our Video Library</strong>
+        <h3 class="mb-3">Free Tutorials & Premium Training</h3>
+        <p class="mb-30">Discover expert content to help you get the most out of Brentmark products.</p>
+        <div class="library-search">
+          <%= f.text_field :term, placeholder: 'Search by Title', id: 'term', class:'remote-search-filters', value: params[:term] %>
+          <span class="icon"><i class="fa fa-search"></i></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container-xl">
+    <!-- filters -->
+    <div class="filters-wrapper d-flex align-items-center gap-3 mt-5 mb-3">
+      <div class="dropdown dropdown-filter product-filter">
+        <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">All Products</button>
+        <div class="dropdown-menu dropdown-checkboxes" aria-labelledby="dropdownMenuButton">
+          <% @media_associated_products.each do |product| %>
+            <label class="custom-checkbox">
+              <%= check_box_tag 'filter[product_ids][]', product[0], params.fetch(:filter, {})[:product_ids]&.include?(product[0].to_s) %>
+              <%= product[1] %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div class="dropdown dropdown-filter category-filter">
+        <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton"data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">All Categories</button>
+        <div class="dropdown-menu dropdown-checkboxes" aria-labelledby="dropdownMenuButton">
+          <% @media_categories.each do |category| %>
+            <label class="custom-checkbox">
+              <%= check_box_tag 'filter[media_category_ids][]', category[0], params.fetch(:filter, {})[:media_category_ids]&.include?(category[0].to_s) %>
+              <%= category[1] %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div class="dropdown dropdown-filter type-filter">
+        <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">All Access Types</button>
+        <div class="dropdown-menu dropdown-checkboxes" aria-labelledby="dropdownMenuButton">
+          <% Media.access_types.keys.each do |type| %>
+            <label class="custom-checkbox">
+              <%= check_box_tag 'filter[access_type][]', type, params.fetch(:filter, {})[:access_type]&.include?(type) %>
+              <%= type.titleize %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div class="dropdown dropdown-filter sort-filter">
+        <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sort By</button>
+        <% sort_options = {
+          'price_desc' => 'High to Low',
+          'price_asc'  => 'Low to High',
+          'title_asc'  => 'Title A-Z',
+          'title_desc' => 'Title Z-A'
+        } %>
+
+        <div class="dropdown-menu dropdown-checkboxes" aria-labelledby="dropdownMenuButton">
+          <% sort_options.each do |value, label| %>
+            <label class="custom-checkbox">
+              <%= check_box_tag 'sort[mode]', value, params.dig(:sort, :mode) == value, class: 'sort-mode-checkbox' %>
+              <%= label %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <%= f.submit 'Filter', class: 'btn btn-primary text-uppercase filter-submit' %>
+    </div>
+    <div class="filters-applied">
+      <div class="filters-wrapper">
+        <%= render_applied_filters %>
+      </div>
+      <% if params[:filter].present? || params[:term].present? %>
+        <%= link_to 'Clear All Filters', media_path, class: "clear-all", remote: true %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

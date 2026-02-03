@@ -1,0 +1,28 @@
+<hr class="mt-4">
+<% if @products.present? %>
+  <div class="view-toggle mb-4">
+    <div class="layout-toggle d-flex gap-2">
+      <a href="#" class="d-block layout-btn active grid-view"><i class="fas fa-th"></i></a>
+      <a href="#" class="d-block layout-btn list-view"><i class="fas fa-list"></i></a>
+    </div>
+  </div>
+
+  <%= render 'shared/media_listings', products: @products %>
+
+  <ul class="pagination">
+    <%= paginate @products, remote: true %>
+  </ul>
+<% else %>
+  <%= render 'no_records' %>
+<% end %>
+
+<script type="text/javascript">
+  var isGrid = localStorage.getItem('product-view') === 'grid';
+
+  $('.video-library-wrapper')
+    .removeClass('media-grid-view media-list-view')
+    .addClass(isGrid ? 'media-grid-view' : 'media-list-view');
+
+  $('.grid-view').toggleClass('active', isGrid);
+  $('.list-view').toggleClass('active', !isGrid);
+</script>

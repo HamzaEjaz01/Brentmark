@@ -1,0 +1,195 @@
+<% page_heading 'Profile' %>
+<% breadcrumbs link_to('Products', root_path), link_to('Profile', profile_path) %>
+
+<div class="profile-container edit-profile">
+  <div class="heading-wrapper">
+    <h1><%= image_tag 'profile-icon.svg', alt: 'plus' %> Profile</h1>
+    <div class="edit-btn"><%= link_to 'Edit', edit_user_registration_path, class:'btn-primary' %></div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="grid-row">
+        <div>
+          <div class="label">Full Name</div>
+          <div class="user-info"><%= titleize_string(current_user.full_name) %></div>
+        </div>
+        <div>
+          <div class="label">Company</div>
+          <div class="user-info"><%= display_optional_field(titleize_string(current_user.company_name)) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Username</div>
+          <div class="user-info"><%= titleize_string(current_user.username) %></div>
+        </div>
+        <div>
+          <div class="label">Address</div>
+          <div class="user-info"><%= display_optional_field([current_user.address_line1, current_user.city, current_user.state, current_user.zip_code].compact.split('').flatten.join(', ')) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Email</div>
+          <div class="user-info"><%= current_user.email %></div>
+        </div>
+        <div>
+          <div class="label">Payment Preference</div>
+          <div class="user-info"><%= titleize_string(current_user.payment_method) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Phone</div>
+          <div class="user-info"><%= display_optional_field(current_user.phone) %></div>
+        </div>
+        <div>
+         <div class="label">Payment Method</div>
+            <% if current_user.user_card.present? %>
+              <div class="card-info">
+                <div class="user-info"><%= "#{current_user.user_card.card_type} xxxxxxxx#{current_user.user_card.card_last4}" %></div>
+                <div class="expire">Exp <%= "#{current_user.user_card.card_exp_month} / #{current_user.user_card.card_exp_year}" %></div>
+              </div>
+            <% else %>
+              N/A
+            <% end %>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Extension</div>
+          <div class="user-info"><%= display_optional_field(current_user.extension) %></div>
+        </div>
+        <% notification_emails = current_user.notification_emails %>
+        <div>
+          <div class="label">Additional Emails</div>
+          <div class="user-info"><%= display_optional_field(notification_emails&.pluck(:email_address)&.split(',')&.join(', ')) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Portal Policy Accepted At</div>
+          <div class="user-info"><%= est_time_format(current_user.accepted_portal_policy_at) %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if @order_history.present? %>
+    <div class="form-section">
+      <div class="order-history">
+        <h3>Order History</h3>
+        <h6>Post orders, receipts and refunds</h6>
+        <% @order_history.keys.each do |year| %>
+          <div class="title-section">
+            <h3 href="#order-history-table-<%=year%>" data-toggle="collapse" class="<%= Date.today.year == year ? '' : 'collapsed'%>"><%= year %></h3>
+          </div>
+
+          <div class="history-table table-user-side collapse <%= Date.today.year == year ? 'show' : ''%>" id="order-history-table-<%=year%>">
+            <div class="table-responsive">
+              <table class="admin table">
+                <thead>
+                  <tr>
+                    <th>ORDER ID</th>
+                    <th>DATE</th>
+                    <th>DISCOUNT DETAILS</th>
+                    <th>COST</th>
+                    <th class="text-center">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @order_history[year].each do |item| %>
+                    <tr id="order-history-<%= item.id %>">
+                      <td><%= item.order_number.presence || item.id %></td>
+                      <td><%= format_date(item.created_at) %></td>
+                      <td><%= show_discount_details(item.coupon_code) %></td>
+                      <td>$<%= round_off_price((item.total || 0) + (item.sales_tax || 0)) %></td>
+                      <td class="text-center">
+                        <% if item.external_invoice_id.present? %>
+                          <%= link_to order_history_path(item), target: '_blank', data: { toggle: 'tooltip' }, title: 'View Invoice' do %>
+                            <i class="fas fa-eye"></i>
+                          <% end %>
+                          <span class='invoice-link-icon'>
+                            <% if show_invoice_link_icon?(item) %>
+                              <span data-toggle='modal' data-target='#invoice-link-modal'>
+                                <%= link_to edit_order_history_path(item), remote: true, data: { toggle: 'tooltip' }, title: 'Add Invoice Link' do %>
+                                  <i class="fas fa-link"></i>
+                                <% end %>
+                              </span>
+                            <% end %>
+                          </span>
+                        <% else %>
+                          <%= link_to 'void:javascript(0)', data: { toggle: 'tooltip' }, title: 'Paid in Full (Manual Payment)' do %>
+                            <i class="fas fa-info-circle"></i>
+                          <% end %>
+                        <% end %>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="profile-container edit-profile">
+  <div class="heading-wrapper">
+    <h1><%= image_tag 'profile-icon.svg', alt: 'plus' %>Email Preferences</h1>
+    <div class="edit-btn"><%= link_to 'Edit', edit_user_registration_path, class:'btn-primary' %></div>
+  </div>
+
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="grid-row">
+        <div>
+          <div class="label">Unsubscribe to All</div>
+          <div class="user-info"><%= circuit_boolean(current_user.unsubscribed_all?) %></div>
+        </div>
+        <div>
+          <div class="label">Brentmark Marketing Emails</div>
+          <div class="user-info"><%= circuit_boolean(current_user.portal_marketing_email) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Brentmark Product Emails</div>
+          <div class="user-info"><%= circuit_boolean(current_user.portal_product_email) %></div>
+        </div>
+        <div>
+          <div class="label">Curator Marketing Emails</div>
+          <div class="user-info"><%= circuit_boolean(current_user.curator_marketing_email) %></div>
+        </div>
+      </div>
+      <div class="grid-row">
+        <div>
+          <div class="label">Curator Product Emails</div>
+          <div class="user-info"><%= circuit_boolean(current_user.curator_product_email) %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade subs-modals" id="invoice-link-modal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Add Invoice Link</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class='fa-3x text-center' id='link-popup-spinner'>
+          <i class="fas fa-circle-notch fa-spin text-center"></i>
+        </div>
+        <div id="invoice-link-modal-content"></div>
+      </div>
+    </div>
+  </div>
+</div>

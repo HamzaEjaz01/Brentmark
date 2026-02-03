@@ -1,0 +1,64 @@
+<% media = @product.media %>
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Media</h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', bpanel_media_path, class: 'btn btn-primary'%>
+    <%= link_to 'Edit', edit_bpanel_medium_path(@product), class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="show-grid">
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Title:', value: titleize_string(@product.title) %>
+      <%= render 'field_row', label: 'ACRONYM:', value: @product.acronym %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Original Price', value: "$#{round_off_price(@product.renewal_price)}" %>
+      <%= render 'field_row', label: 'Discount Price:', value: display_optional_field(round_off_price(@product.discount_price), '$') %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Sale Price:', value: display_optional_field(round_off_price(@product.sales_price), '$') %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Sale Start Date:', value: format_date(@product.sale_start_date) %>
+      <%= render 'field_row', label: 'Sale End Date:', value: format_date(@product.sale_end_date) %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Media Type:', value: titleize_string(media.media_type) %>
+      <%= render 'field_row', label: 'Status', value: titleize_string(@product.status) %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Bundled Video:', value: wordify_boolean(media.bundled) %>
+      <%= render 'field_row', label: 'Access type:', value: titleize_string(media.premium? ? "Premium (Paid)" : "Free") %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Associated Products:', value: display_optional_field(media.products.map { |p| titleize_string(p.title) }.join(', ')) %>
+      <%= render 'field_row', label: 'Media Categories:', value: media.media_categories.map { |c| titleize_string(c.name) }.join(', ') %>
+    </div>
+
+    <div class="grid-row">
+      <%= render 'field_row', label: 'Short Description:', value: display_optional_field(@product.short_description)&.html_safe %>
+    </div>
+
+    <div class="grid-row">
+      <% if media.vimeo_file_id.present? %>
+        <%= render 'field_row',
+              label: 'Video:',
+              value: content_tag(:iframe, nil, src: "https://player.vimeo.com/video/#{media.vimeo_file_id}", width: 320, height: 240, frameborder: 0) %>
+      <% end %>
+
+      <% if media.bundled? && media.vimeo_file_2_id.present? %>
+        <%= render 'field_row',
+              label: 'Video 2:',
+              value: content_tag(:iframe, nil, src: "https://player.vimeo.com/video/#{media.vimeo_file_2_id}", width: 320, height: 240, frameborder: 0) %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="admin-main-heading">
+  <div class="main-heading mt-5">
+    <% if activities.present? %>
+      <h2>Web App Activities</h2>
+    <% end %>
+  </div>
+</div>
+
+<% if activities.present? %>
+  <div class="admin-show-page" id="web-activity">
+    <% activities.keys.each do |year| %>
+      <div class="title-section" data-toggle="collapse" data-target="#admin-web-activity-table" >
+        <div class="left-section">
+          <h3><%= year %></h3>
+        </div>
+
+        <div class="arrow">
+          <%= link_to '', "#admin-web-activity-table-#{year}", data: { toggle: 'collapse' }, role: 'button', aria: { 'expanded' => "#{Date.today.year == year ? 'true' : 'false'}" , 'controls' => "admin-web-activity-table" } %>
+        </div>
+      </div>
+      <div class="collapse <%= Date.today.year == year ? 'show' : '' %>" id='admin-web-activity-table-<%=year%>'>
+        <table class="admin table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>IP Address</th>
+              <th>Visit Time</th>
+              <th>Total Clicks Count</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% activities[year].each do |activity| %>
+              <tr>
+                <td><%= titleize_string(activity.loggable.title) %></td>
+                <td><%= activity.ip_address %></td>
+                <td><%= est_time_format(activity.created_at) %></td>
+                <td><%= activity.clicks_count %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+<% end %>

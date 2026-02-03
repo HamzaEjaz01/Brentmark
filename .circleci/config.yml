@@ -1,0 +1,105 @@
+version: 2.1
+
+executors:
+  ruby-executor:
+    docker:
+      - image: cimg/ruby:2.6.5
+orbs:
+  slack: circleci/slack@4.12.6
+
+jobs:
+  build_staging:
+    working_directory: ~/repo
+    executor: ruby-executor
+    steps:
+      - checkout
+      - add_ssh_keys:
+          fingerprints:
+            - $BM_STAGING_VM_SSH_FINGERPRINT
+      - run:
+          name: Install Dependencies
+          command: sudo apt-get update && sudo apt-get install -y libmysqlclient-dev
+      - run:
+          name: Install Bundler 1.17.3
+          command: gem install bundler -v '1.17.3'
+      - run:
+          name: Bundle Install
+          command: bundle install --jobs=4 --retry=3
+      - run:
+          name: Install sshpass
+          command: sudo apt-get update && sudo apt-get install -y sshpass
+      - run:
+          name: Deploy to Staging
+          command: |
+            sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no $BM_STAGING_VM_NAME@$BM_STAGING_VM_IP \<<'EOF'
+              export PATH="/root/.rbenv/plugins/ruby-build/bin:/root/.rbenv/shims:/root/.rbenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:$PATH"
+              cd /www/sites/brentmark
+              export RAILS_ENV=staging
+              git pull origin staging
+              bundle install
+              bundle exec rails db:migrate
+              bundle exec rails assets:precompile
+              touch tmp/restart.txt
+            EOF
+      - slack/notify:
+          channel: "#brentmark-integrations"
+          event: pass
+          template: basic_success_1
+      - slack/notify:
+          channel: "#brentmark-integrations"
+          event: fail
+          template: basic_fail_1
+
+  build_production:
+    working_directory: ~/repo
+    executor: ruby-executor
+    steps:
+      - checkout
+      - run:
+          name: Install Dependencies
+          command: sudo apt-get update && sudo apt-get install -y libmysqlclient-dev
+      - run:
+          name: Install Bundler 1.17.3
+          command: gem install bundler -v '1.17.3'
+      - run:
+          name: Bundle Install
+          command: bundle install --jobs=4 --retry=3
+      - run:
+          name: Install sshpass
+          command: sudo apt-get update && sudo apt-get install -y sshpass
+      - run:
+          name: Deploy to Production
+          command: |
+            sshpass -p "$SSH_PROD_PASSWORD" ssh -o StrictHostKeyChecking=no $BM_PRODUCTION_VM_NAME@$BM_PRODUCTION_VM_IP \<<'EOF'
+              cd /www/sites/brentmark
+              export RAILS_ENV=production
+              git pull origin master
+              bundle install
+              bundle exec rails db:migrate
+              bundle exec rails assets:precompile
+              touch tmp/restart.txt
+            EOF
+      - slack/notify:
+          channel: "#brentmark-integrations"
+          event: pass
+          template: basic_success_1
+      - slack/notify:
+          channel: "#brentmark-integrations"
+          event: fail
+          template: basic_fail_1
+
+
+workflows:
+  version: 2
+  build:
+    jobs:
+      - build_staging:
+          filters:
+            branches:
+              only:
+                - staging
+      - build_production:
+          filters:
+            branches:
+              only:
+                - master

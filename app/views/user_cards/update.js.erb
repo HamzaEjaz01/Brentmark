@@ -1,0 +1,29 @@
+$('#app-spinner').addClass('d-none');
+
+<% if @resource.credit_card? %>
+  <% if @card.valid? && @card_service_error.blank? %>
+    <% alert_msg = @present_card_changes ? 'Credit card is successfully updated.' : 'Payment Information is Successfully Updated.' %>
+    $('#credit-card-management-section').html("<%= j render 'profile_card', card: @resource.user_card, card_service_response: @card_service_error || alert_msg, alert_class: 'alert-success', user: @resource %>");
+    $('#credit-card-management-section-checkout').html("<%= j render 'checkout_profile_card', card: @resource.user_card, card_service_response: @card_service_error || alert_msg, alert_class: 'alert-success' %>");
+  <% else %>
+    $('#credit-card-management-section').html("<%= j render 'profile_card', card: @card, card_service_response: @card_service_error, alert_class: 'alert-danger', user: @resource %>");
+    $('#credit-card-management-section-checkout').html("<%= j render 'checkout_profile_card', card: @card, card_service_response: @card_service_error, alert_class: 'alert-danger' %>");
+  <% end %>
+<% else %>
+  $('#credit-card-management-section').html("<%= j render 'profile_card', card: @resource.user_card || @resource.build_user_card, card_service_response: @card_service_error || 'Payment Information is Successfully Updated.', alert_class: 'alert-success', user: @resource %>");
+<% end %>
+
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);
+
+$('#cc-num').payform('formatCardNumber');
+$('#cc-expiry').payform('formatCardExpiry');
+$('#cc-cvc').payform('formatCardCVC');
+
+mask_field('cc-cvc', "999");
+
+function mask_field(selector_id, format) {
+  inputMask = new Inputmask(format);
+  selector = document.getElementById(selector_id)
+
+  inputMask.mask(selector);
+}

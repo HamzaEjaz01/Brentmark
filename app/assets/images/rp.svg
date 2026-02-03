@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="21" height="50" viewBox="0 0 21 50">
+  <g fill="none" fill-rule="evenodd">
+    <g transform="translate(2)">
+      <path stroke="#2F4851" stroke-width="3" d="M0.104395604,16.932967 C0.104395604,16.932967 7.03626374,23.5307692 16.5571429,18.832967"/>
+      <polyline stroke="#2F4851" stroke-width="3" points="17.413 3.069 12.423 14.24 11.901 20.336"/>
+      <polyline stroke="#2F4851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="12.423 14.24 5.596 12.277 3.069 18.896"/>
+      <polyline stroke="#2F4851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="13.676 11.463 9.103 10.022 5.909 12.026"/>
+      <path fill="#2F4851" fill-rule="nonzero" d="M18.9164835,2.48461538 C18.9164835,3.86263736 17.8098901,4.96923077 16.4318681,4.96923077 C15.0538462,4.96923077 13.9472527,3.86263736 13.9472527,2.48461538 C13.9472527,1.10659341 15.0538462,0 16.4318681,0 C17.8098901,0 18.9164835,1.10659341 18.9164835,2.48461538"/>
+    </g>
+    <g transform="translate(2 27)">
+      <path stroke="#94D2E9" stroke-width="3" d="M0.104395604,16.932967 C0.104395604,16.932967 7.03626374,23.5307692 16.5571429,18.832967"/>
+      <polyline stroke="#94D2E9" stroke-width="3" points="17.413 3.069 12.423 14.24 11.901 20.336"/>
+      <polyline stroke="#94D2E9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="12.423 14.24 5.596 12.277 3.069 18.896"/>
+      <polyline stroke="#94D2E9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" points="13.676 11.463 9.103 10.022 5.909 12.026"/>
+      <path fill="#94D2E9" fill-rule="nonzero" d="M18.9164835,2.48461538 C18.9164835,3.86263736 17.8098901,4.96923077 16.4318681,4.96923077 C15.0538462,4.96923077 13.9472527,3.86263736 13.9472527,2.48461538 C13.9472527,1.10659341 15.0538462,0 16.4318681,0 C17.8098901,0 18.9164835,1.10659341 18.9164835,2.48461538"/>
+    </g>
+  </g>
+</svg>

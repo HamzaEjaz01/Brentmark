@@ -1,0 +1,36 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Note Details</h1></div>
+
+  <div class="admin-btn-section">
+    <%= link_to 'Back', bpanel_user_path(@user), class: 'btn btn-primary' %>
+    <%= link_to 'Edit Note', edit_bpanel_user_note_path(@user, @note.id), class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="show-grid">
+    <div class="grid-row align-items-start">
+      <div>
+        <div class="label">Subject</div>
+        <div class="user-info"><%= titleize_string(@note.subject) %></div>
+      </div>
+
+      <div>
+        <div class="label">Content</div>
+        <div class="user-info"><%= @note.content %></div>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <div>
+        <div class="label">Created By</div>
+        <div class="user-info"><%= "#{titleize_string(@note.creator.full_name)} (#{titleize_string(@note.creator.role)})"  %></div>
+      </div>
+      <div>
+        <div class="label">Created At</div>
+        <div class="user-info"><%= est_time_format(@note.created_at) %></div>
+      </div>
+    </div>
+
+  </div>
+</div>

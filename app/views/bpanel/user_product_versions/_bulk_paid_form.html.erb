@@ -1,0 +1,34 @@
+<% show_install_update = params[:user_product_version][:show_install_update].present? %>
+<% show_btn = params[:user_product_version][:show_install_update] == 'true' %>
+
+<% if @subscriptions.size > 1 %>
+  <ul>
+    <li>You have <%= @subscriptions.size %> subscriptions of this product with same expiry date.</li>
+    <li><%= show_install_update ? "Would you like to #{show_btn ? 'show' : 'hide'} download option for all?" : 'Would you like to pay for all?' %></li>
+  </ul>
+  <div class='row'>
+    <div class="bulk-btns">
+      <% if show_install_update %>
+        <%= button_to "Yes, #{show_btn ? 'show' : 'hide'} download option for all", bulk_update_bpanel_user_product_versions_path, params: { user_product_version: { ids: @subscriptions.ids, user_id: @user_product_version.user.id }, attribute: :show_install_update, value: params[:user_product_version][:show_install_update] }, class: 'btn btn-primary' %>
+        <%= button_to "No, just #{show_btn ? 'show' : 'hide'} download option for this one", bpanel_user_product_version_path(@user_product_version, user_product_version: { show_install_update: params[:user_product_version][:show_install_update] , message: "#{show_btn ? 'show' : 'hide'}-download" }), method: :put, remote: true, class: 'btn btn-primary' %>
+      <% else %>
+        <%= button_to 'Yes, pay for all', bulk_update_bpanel_user_product_versions_path, params: { user_product_version: { ids: @subscriptions.ids, user_id: @user_product_version.user.id }, attribute: :payment_status, value: 'paid' }, class: 'btn btn-primary' %>
+        <%= button_to 'No, just pay for this one', bpanel_user_product_version_path(@user_product_version, user_product_version: { payment_status: 'paid', message: 'paid' }), method: :put, remote: true, class: 'btn btn-primary' %>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <ul>
+    <li>You have only <%= @subscriptions.size %> subscription of this product.</li>
+    <li><%= show_install_update ? "Would you like to #{show_btn ? 'show' : 'hide'} download option?" : 'Would you like to make payment?' %></li>
+  </ul>
+  <div class='row'>
+    <div class="bulk-btns">
+      <% if show_install_update %>
+        <%= button_to "#{show_btn ? 'Show' : 'Hide'} Download Option", bpanel_user_product_version_path(@user_product_version, user_product_version: { show_install_update: params[:user_product_version][:show_install_update] , message: "#{show_btn ? 'show' : 'hide'}-download" }), method: :put, remote: true, class: 'btn btn-primary' %>
+      <% else %>
+        <%= button_to 'Mark Payment Paid', bpanel_user_product_version_path(@user_product_version, user_product_version: { payment_status: 'paid', message: 'paid' }), method: :put, remote: true, class: 'btn btn-primary' %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,13 @@
+$('#app-spinner').addClass('d-none');
+
+<% if @user_product_version.autorenew %>
+  $("#autorenew_<%= @user_product_version.id %>_<%= params[:sub_index] %>").remove();
+  <% if @user_product_version.user.check? %>
+    $('.auto-renew-toggle-<%= @user_product_version.id %>').html("<%= j render 'auto_renew_toggle_info' %>");
+  <% end %>
+<% elsif @user_product_version.product.web_app? || (@user_product_version.product.desktop_app? && @user_product_version.is_installed) %>
+  $('.auto-renew-toggle-<%= @user_product_version.id %>').html("");
+  $('#autorenew-btn-<%= @user_product_version.id %>-<%= params[:sub_index] %>').html('<%= link_to "Renew", manual_renew_subscription_dashboard_path(@user_product_version.id), class: "btn btn-primary mr-3 swal", id: "autorenew_#{@user_product_version.id}_#{params[:sub_index]}", method: :put, data: { swal_title: "Payment Confirmation", swal_msg: "This will generate a new payment of $#{round_off_price(@user_product_version.line_item.product_renewal_price)} to renew your subscription for another year, are you sure you wish to proceed?", confirm_btn_txt: "Yes, renew.", confirm_btn_color: "#007bff" } %>')
+<% elsif !@user_product_version.autorenew %>
+  $('.auto-renew-toggle-<%= @user_product_version.id %>').html("");
+<% end %>

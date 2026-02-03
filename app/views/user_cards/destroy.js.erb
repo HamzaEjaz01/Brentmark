@@ -1,0 +1,30 @@
+$('#app-spinner').addClass('d-none');
+
+<% if @card_service_error.blank? %>
+  $('#credit-card-management-section').html("<%= j render 'profile_card', card: @resource.build_user_card, card_service_response: 'Credit Card Successfully Destroyed.', alert_class: 'alert-success', user: @resource %>")
+  $('#credit-card-management-section-checkout').html("<%= j render 'checkout_profile_card', card: @resource.build_user_card, card_service_response: 'Credit Card Successfully Destroyed.', alert_class: 'alert-success' %>")
+  <% if @resource.user_card.new_record? %>
+    if($('#credit-card-management-section-checkout').length > 0) {
+      $('#credit-card-section').addClass('show');
+      $('#checkout-continue-btn').attr('data-submit-card-form', true)
+    }
+  <% end %>
+<% else %>
+  $('#credit-card-management-section').html("<%= j render 'profile_card', card: @resource.user_card, card_service_response: @card_service_error, alert_class: 'alert-danger', user: @resource %>")
+  $('#credit-card-management-section-checkout').html("<%= j render 'checkout_profile_card', card: @resource.user_card, card_service_response: @card_service_error, alert_class: 'alert-danger' %>")
+<% end %>
+
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);
+
+$('#cc-num').payform('formatCardNumber');
+$('#cc-expiry').payform('formatCardExpiry');
+$('#cc-cvc').payform('formatCardCVC');
+
+mask_field('cc-cvc', "999");
+
+function mask_field(selector_id, format) {
+  inputMask = new Inputmask(format);
+  selector = document.getElementById(selector_id)
+
+  inputMask.mask(selector);
+}

@@ -1,0 +1,31 @@
+<div class="user-sessions">
+  <div class="card-signin">
+    <div class="login-heading">
+        <%= image_tag 'login-icon.svg', alt: 'Login' %> Change your password
+    </div>
+    <%= form_for((defined?(resource) && resource) || @resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: 'parsley-form', id: 'reset-password-form' }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: (defined?(resource) && resource) || @resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <div class="form-group">
+        <%= f.label :password, 'New Password' %>
+        <%= f.password_field :password, id: 'measure_password', class: 'form-control', data: { parsley_minlength: '1', parsley_uppercase: '1', parsley_lowercase: '1', parsley_number: '1', parsley_special: '1', password_min_length: User::PASSWORD_MIN_LENGTH }, required: true %>
+        <small><%= password_hint_text %></small>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password_confirmation, 'Confirm New Password' %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control', data: { parsley_equalto: '#measure_password' }, required: true %>
+      </div>
+
+      <div id="reset-password-captcha"></div>
+
+      <div class="bottom-grid">
+        <%= f.submit "Change My Password", class: 'btn btn-primary change-password' %>
+        <% if @mobile_view %>
+          <%= link_to "LOST YOUR PASSWORD?", new_user_password_path, class: 'forgot-link', data: { turbolinks: false } %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<% if @order_history.qb_invoice_link == params[:payment][:qb_invoice_link] %>
+  $("#order-history-<%= @order_history.id %> .invoice-link-icon").hide();
+  Swal.fire('Success!', 'Invoice link has been added successfully' , 'success');
+<% else %>
+  Swal.fire('Oops!', 'Something went wrong, please try later!.', 'error');
+<% end %>
+
+var link = document.getElementById('close-modal');
+link.click();

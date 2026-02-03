@@ -1,0 +1,11 @@
+<% recently_added_count = current_user.notifications_count_label %>
+
+<button class="dropdown-toggle-button <%= recently_added_count.positive? ? 'notification-icon' : '' %>" type="button" id="notification-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-url=<%= mark_notified_notifications_path %>>
+  <i class="fas fa-bell"></i>
+  <span class='unread-notification-count <%= recently_added_count.positive? ? '' : 'hide-count' %>'>
+    <%= recently_added_count %>
+  </span>
+</button>
+<div class='notifications-dropdown-items'>
+  <%= render 'layouts/dashboard/hover_view', current_user: current_user %>
+</div>

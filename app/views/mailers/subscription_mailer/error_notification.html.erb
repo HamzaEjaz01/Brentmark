@@ -1,0 +1,32 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>
+          <p>Brentmark wasn't able to auto renew the product subscription</p>
+        </td>
+      </tr>
+        <tr>
+          <td class="f-bold name-space">Dear Admin,</td>
+        </tr>
+        <tr>
+          <td>
+            <p>There was a problem for subscription renewal of product titled: <%= @product.title %> for user email: <%= @user.email %></p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Following error occurred: <%= @error_message %></p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

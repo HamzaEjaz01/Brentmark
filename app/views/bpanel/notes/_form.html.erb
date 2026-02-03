@@ -1,0 +1,24 @@
+<%= form_with model: note, url: path, local: !remote, class: 'parsley-form' do |f| %>
+  <%= render 'shared/errors', object: note %>
+
+  <div class="row">
+    <div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+      <div class="form-group">
+        <%= f.label :subject %>
+        <%= f.text_field :subject, class: 'form-control' %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+      <div class="form-group">
+        <%= f.label :content, class: 'required' %>
+        <%= f.text_area :content, class: 'form-control', required: true, rows: 5 %>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= link_to 'Back', bpanel_user_path(note.notable), class: 'btn btn-primary' unless remote %>
+    <%= f.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

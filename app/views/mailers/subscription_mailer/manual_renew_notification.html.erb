@@ -1,0 +1,51 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= ADMIN_NAME %>,</td>
+        </tr>
+
+        <tr>
+          <td>
+            <p class="name-space">
+              <strong>Client ID:</strong> <%= @payment.user.customer_id %><br>
+              <strong>Order No:</strong> <%= @payment.order_number.presence || @payment.id %>
+            </P>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p class="mt-0"><%= @payment.user.full_name.titleize %> has renewed the following product(s):</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <ul>
+              <% @products.each do |product| %>
+                <li><%= product.title.titleize %> (<%= product.product_type.split('_').first.titleize %>) x<%= @products.size %></li>
+              <% end %>
+            </ul>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>Please reach out to Brentmark at <a href="mailto:sales@brentmark.com">sales@brentmark.com</a> to make payment arrangements.</p>
+
+            <p>Thank you.</p>
+          </td>
+        </tr>
+
+        <%= render 'mailers/footer', user: @payment.user %>
+      </tbody>
+    </table>
+  </div>
+</div>

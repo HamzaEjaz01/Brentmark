@@ -1,0 +1,73 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Notifications</h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', bpanel_notifications_path, class: 'btn btn-primary' %>
+    <%= link_to 'Edit', edit_bpanel_notification_path(@notification), class: 'btn btn-primary' unless @notification.sent %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="grid-column-view">
+    <div>
+      <div class="mb-10">
+        <div class="label">Subject:</div>
+        <div class="user-info"><%= @notification.subject %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Message:</div>
+        <div class="user-info"><%= @notification.message.html_safe %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Send Email:</div>
+        <div class="user-info"><%= wordify_boolean(@notification.send_email) %></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="mb-10">
+        <div class="label">Notify All Users:</div>
+        <div class="user-info"><%= wordify_boolean(@notification.notify_all_users) %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Publish At:</div>
+        <div class="user-info"><%= publication_time(@notification) %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Created At:</div>
+        <div class="user-info"><%= est_time_format(@notification.created_at) %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Type:</div>
+        <div class="user-info"><%= @notification.notification_type&.titleize %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% unless @notification.notify_all_users %>
+  <div class="admin-main-heading">
+    <div class="main-heading mt-5"><h2>Associated Products</h2></div>
+  </div>
+  <div class="admin-show-page">
+    <table class="admin">
+      <thead class="thead-dark">
+        <tr>
+          <th>Title</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @products.each do |product| %>
+          <tr>
+            <td><%= product.title %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

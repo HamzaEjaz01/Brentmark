@@ -1,0 +1,3 @@
+$('#dynamicModal .modal-title').html('Add Note');
+$('#dymanic-modal-content').html("<%= j render 'bpanel/notes/form', user: @user_product_version.user, note: @note, remote: true , path: create_note_bpanel_user_product_version_path(@user_product_version) %>");
+<%= render 'shared/apply_parsley' %>

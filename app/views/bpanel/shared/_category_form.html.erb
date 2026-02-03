@@ -1,0 +1,17 @@
+<%= render 'shared/errors', object: category %>
+
+<%= form_with(model: [:bpanel, category], local: true, class: 'parsley-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :name %>
+        <%= form.text_field :name, class: 'form-control', required: true %>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions mt-5">
+    <%= link_to 'Back', polymorphic_path([:bpanel, category.class]), class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

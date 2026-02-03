@@ -1,0 +1,35 @@
+<% file_name = media_form.object.send(field_name).file&.filename || media_form.object[field_name] %>
+
+<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 product-image-field" id="<%= div_id %>">
+  <div class="input-group <%= error_class %>">
+    <div class="input-group-prepend">
+      <span class="input-group-text">Video</span>
+    </div>
+    <div class="custom-file">
+      <%= media_form.file_field field_name, class: 'custom-file-input image-label',
+            data: {
+              parsley_max_file_size: fetch_max_image_size(MediaUploader) / 1024,
+              parsley_errors_container: ".#{error_class}"
+            },
+            accept: fetch_accepted_mimetypes(MediaUploader),
+            required: required %>
+
+      <%= media_form.label field_name, file_name || '&nbsp;'.html_safe,
+            class: 'custom-file-label', id: 'product-image-label' %>
+
+      <%= media_form.hidden_field "#{field_name}_cache" %>
+    </div>
+  </div>
+
+  <small class='d-block'>
+    Allowed Extensions: <%= fetch_allowed_extensions(MediaUploader) %>
+  </small>
+
+  <small class='d-block mb-2'>
+    Maximum File Size: <%= number_to_human_size(fetch_max_image_size(MediaUploader)) %>
+  </small>
+</div>
+
+<% if field_name == :file_2 && file_name.present? %>
+  <%= media_form.hidden_field :remove_file_2, value: false, id: 'remove_file_2_field' %>
+<% end %>

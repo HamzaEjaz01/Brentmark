@@ -1,0 +1,18 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1><%= controller.controller_name.titleize %></h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', polymorphic_path([:bpanel, category.class]), class: 'btn btn-primary' %>
+    <%= link_to 'Edit', edit_polymorphic_path([:bpanel, category]), class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="show-grid">
+    <div class="grid-row">
+      <div>
+        <div class="label">Name:</div>
+        <div class="user-info"><%= titleize_string(category.name) %></div>
+      </div>
+    </div>
+  </div>
+</div>

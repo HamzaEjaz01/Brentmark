@@ -1,0 +1,10 @@
+<% product = user_product_version.product %>
+
+<div class="launch-help">
+  <%= link_to 'LAUNCH APP', launch_app_dashboard_path(product), class: 'btn btn-block btn-primary btn-green launch-app btn-min float-lg-right remote-true', remote: true %>
+  <span data-toggle="tooltip" title="Launch Instructions" class="ml-2">
+    <%= link_to '', class: 'btn btn-primary btn-grey float-lg-right p-7 desktop-help-btn mr-2', data: { toggle: 'modal', target: '#helpModal', product_title: product.title }, id: 'help-btn' do %>Launch Instructions
+      
+    <% end %>
+  </span>
+</div>

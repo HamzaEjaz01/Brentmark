@@ -1,0 +1,57 @@
+<% page_heading 'Products' %>
+<% breadcrumbs link_to('Products', root_path) %>
+
+<div class='all-products'>
+  <div class='catalog-ordering'>
+    <div class='shuffle-wrapper d-none d-lg-block'>
+      <ul class='category-filter'>
+        <% insert_in_array(@categories, ['', 'All']).each do |category_id, category_name, category_slug| %>
+          <li><%= link_to category_name.titleize, products_path(category_id: category_id), class: category_filter_classes(category_slug, category_id) %></li>
+        <% end %>
+        <li><%= link_to 'Video', products_path(product_type: 'media'), class: category_filter_classes('media', 'media') %></li>
+      </ul>
+    </div>
+
+    <!-- Categories for mobile -->
+    <div class="category-dropdown d-lg-none">
+      <div class="dropdown">
+        <a class="cat-drop dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Categories
+        </a>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+          <div class='shuffle-wrapper'>
+            <ul class='category-filter'>
+              <% @categories.each do |category_id, category_name, category_slug| %>
+              <li><%= link_to category_name.titleize, products_path(category_id: category_id), class: category_filter_classes(category_slug, category_id) %></li>
+              <% end %>
+              <li><%= link_to 'Video', products_path(product_type: 'media'), class: category_filter_classes('media', 'media') %></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Categories for mobile -->
+
+    <% if @products.present? %>
+      <div class='grid-wrapper'>
+        <div class='grid-view'><%= image_tag 'grid-icon.svg', alt: 'Grid icon', size: 15 %></div>
+        <div class='list-view'><i class='fas fa-list-ul'></i></div>
+      </div>
+    <% end %>
+  </div>
+
+
+  <% if @products.present? %>
+    <% if @products.first.media? %>
+      <%= render 'media_products', products: @products %>
+    <% else %>
+      <%= render 'non_media_products', products: @products %>
+    <% end %>
+
+    <ul class="pagination">
+      <%= paginate @products %>
+    </ul>
+  <% else %>
+    <h3> No Products Found</h3>
+  <% end %>
+</div>

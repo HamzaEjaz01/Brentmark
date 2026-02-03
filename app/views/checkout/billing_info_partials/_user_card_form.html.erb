@@ -1,0 +1,39 @@
+<div class="card-info">
+  <h3>Card Information</h3>
+  <hr>
+</div>
+<div id="card-information">
+  <%if current_user.user_card.present?%>
+    <%= render partial: 'checkout/billing_info_partials/current_user_card', locals: {user_card: current_user.user_card}%>
+
+  <%else%>
+    <%= fields_for :user_card, @user_card do |user_card_fields| %>
+      <div class="row">
+        <div class="col-xs-6 col-sm-4 col-md-4 col-lg-4">
+          <div class="form-group">
+            <%= user_card_fields.label 'Credit Card Number', class: 'required' %>
+            <%= user_card_fields.telephone_field 'card_number', class: 'form-control', required: true, id: 'cc-num', data: { invalid_msg: t('user_card.invalid_number'), incomplete_msg: t('user_card.incomplete_number') } %>
+            <div class="invalid-feedback" id="cc-num-feedback"></div>
+          </div>
+        </div>
+        <div class="col-xs-6 col-sm-4 col-md-4 col-lg-4">
+          <div class="form-group">
+            <%= user_card_fields.label 'Expiry', class: 'required' %>
+            <%= user_card_fields.text_field :card_expiry, class: 'form-control', required: true, id: 'cc-expiry', value: '', data: { invalid_msg: t('user_card.invalid_expiry_date'), incomplete_msg: t('user_card.incomplete_expiry_date',) } %>
+            <div class="invalid-feedback" id="cc-expiry-feedback"></div>
+          </div>
+        </div>
+        <div class="col-xs-6 col-sm-4 col-md-4 col-lg-4">
+          <%= user_card_fields.hidden_field :card_exp_month, id: 'exp-month' %>
+          <%= user_card_fields.hidden_field :card_exp_year, id: 'exp-year' %>
+          <%= user_card_fields.hidden_field :card_type, id: 'card-type' %>
+          <div class="form-group">
+            <%= user_card_fields.label :cvc, 'CVC', class: 'required' %>
+            <%= user_card_fields.text_field :cvc, class: 'form-control', required: true, id: 'cc-cvc', data: { invalid_msg: t('user_card.invalid_cvc'), incomplete_msg: t('user_card.incomplete_cvc') } %>
+            <div class="invalid-feedback" id="cc-cvc-feedback"></div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

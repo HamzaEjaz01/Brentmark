@@ -1,0 +1,61 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Alerts</h1>
+    <small>(<%= page_entries_info(@alerts) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="add-pro-btn"><%= link_to '', new_bpanel_alert_path, data: { toggle: 'tooltip', placement: 'top' }, title: 'Add New Alert' %></div>
+  </div>
+</div>
+
+<div class='table-responsive-md'>
+  <table class="admin">
+    <thead class="thead-dark">
+      <tr>
+        <th>Title</th>
+        <th>Products</th>
+        <th>Created At</th>
+        <th>Publish At</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @alerts.each do |alert| %>
+        <tr>
+          <td><%= alert.title %></td>
+          <td class='table-text-width'><%= notifications_products(alert) %></td>
+          <td><%= est_time_format(alert.created_at) %></td>
+          <td><%= publication_time(alert) %></td>
+          <td><%= wordify_alert_status(alert) %></td>
+          <td class='action'>
+            <% if alert.active? %>
+              <%= link_to bpanel_alert_path(alert), data: { toggle: 'tooltip', placement: 'top' }, title: 'View Alert' do %>
+                <i class="fas fa-eye"></i>
+              <% end %>
+
+              <% if alert.to_be_published? %>
+                <%= link_to edit_bpanel_alert_path(alert), data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Alert' do %>
+                  <i class="fas fa-pencil-alt"></i>
+                <% end %>
+              <% end %>
+
+              <%= link_to bpanel_alert_path(alert), method: :delete, class: 'swal', data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to delete this Alert?' }, title: 'Delete Alert' do %>
+                <i class="far fa-trash-alt"></i>
+              <% end %>
+            <% else %>
+              <%= link_to activate_bpanel_alert_path(alert), data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you would like to restore this alert?', confirm_btn_txt: 'Yes, restore.', confirm_btn_color: '#007bff' }, title: 'Restore Alert', class: "swal", method: :patch do %>
+                <i class="fas fa-undo"></i>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<ul class="pagination">
+  <%= paginate @alerts %>
+</ul>

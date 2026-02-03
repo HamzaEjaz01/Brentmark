@@ -1,0 +1,35 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>")
+$('.cart-actions-product-<%= params[:product_id] %>').html("<%= j render '/carts/cart_actions', product_id: params[:product_id], product_price: params[:price] %>");
+$('.current-cart-hover-view').html('<%= j render '/carts/cart_hover_view' %>')
+$('.cart-item-total').html('<%= cart_items_total_label %>')
+$('#line_item_quantity_<%=params[:index]%>').html('<%= @product_line_item&.quantity %>')
+$("#line-item-total-price-<%=params[:index]%>").html('$<%= round_off_price(line_item_total_quantity_price(@product_line_item)) %>')
+$('#cart-sub-total').html('Subtotal $<%= round_off_price(current_cart.total_price(false)) %> ')
+$('#cart-total').html('Total $<%= round_off_price(current_cart.total_price) %>')
+$('#total-items').html('<%= cart_line_items_count %> Item(s)')
+$('#line_item_quantity_<%=params[:index]%>').val("<%=@product_line_item&.quantity.to_i%>")
+$('.qty-input').html("<%= j render 'shared/line_item_quantity', index: params[:index], product_id: params[:product_id], line_item: current_line_items.find_by(product_id: params[:product_id]) %>")
+$('.add-to-cart').html("<%= j render 'products/show_cart_actions', product_id: params[:product_id], product_price: params[:price] %>")
+
+$('.nav-cart').replaceWith('<%= j render 'layouts/nav_cart' %>')
+<% if(current_cart_product_ids.size.positive?) %>
+  $('.nav-cart').addClass('active-cart')
+<% else %>
+  $('.nav-cart').removeClass('active-cart')
+<% end %>
+
+$('.nav-cart-m').replaceWith('<%= j render 'layouts/nav_cart_mobile' %>')
+<% if(current_cart_product_ids.size.positive?) %>
+  $('.nav-cart-m').addClass('active-cart')
+<% else %>
+  $('.nav-cart-m').removeClass('active-cart')
+<% end %>
+
+if (window.pageYOffset > 45) {
+  $('#nav-cart-sign').removeClass('d-none');
+}
+else {
+  $('#nav-cart-sign').addClass('d-none');
+}
+

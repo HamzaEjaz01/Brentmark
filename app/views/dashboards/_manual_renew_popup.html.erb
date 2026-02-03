@@ -1,0 +1,39 @@
+<ul>
+  <li>
+    Total Subscriptions: <%= user_product_versions.size %>
+  </li>
+  <li>
+    Total Subscriptions for which auto renew is turned on: <%= user_product_versions.size - renewable.size %>
+  </li>
+  <li>
+    Total Subscriptions to Renew: <%= renewable.size %>
+  </li>
+</ul>
+
+<%= form_with url: bulk_manual_renew_dashboard_path, class: 'parsley-form' do |f| %>
+    <div class="quantity-wrapper">
+      <div class="title">
+        <%= f.label :quantity %>
+      </div>
+      <div class="count">
+        <%= f.number_field :quantity, class: 'form-control renew-count', max: renewable.size, min: 1, value: renewable.size %>
+      </div>
+    </div>
+    <div class='renew-total' data-renew-price="<%= user_product_versions.first.line_item.product_renewal_price %>">
+      Renewal Cost: $<%= round_off_price(@renewable.size * user_product_versions.first.line_item.product_renewal_price) %>
+    </div>
+    <ul>
+      <li>
+        Please update the field if you wish to reduce number of licences renewed.
+      </li>
+      <li>
+        Click <%= link_to 'here', product_path(product_id) %> to purchase more licenses for this product
+      </li>
+    </ul>
+
+  <%= f.hidden_field :product_id, value: product_id %>
+  <%= f.hidden_field :expiry, value: expiry %>
+  <%= f.hidden_field :payment_status, value: payment_status %>
+
+  <%= f.submit 'Renew', class: 'btn btn-primary float-right' %>
+<% end %>

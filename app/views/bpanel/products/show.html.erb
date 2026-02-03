@@ -1,0 +1,133 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Products</h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', bpanel_products_path, class: 'btn btn-primary'%>
+    <%= link_to 'Edit', edit_bpanel_product_path(@product), class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="show-grid">
+    <div class="grid-row">
+      <div>
+        <div class="label">Title:</div>
+        <div class="user-info"><%= titleize_string(@product.title) %></div>
+      </div>
+      <div>
+        <div class="label">ACRONYM:</div>
+        <div class="user-info"><%= @product.acronym %></div>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <div>
+        <div class="label"><%= (@product.publication?  ? 'Original Price' : 'Onboarding Price') %></div>
+        <div class="user-info">$<%= round_off_price(@product.publication? ? @product.renewal_price : @product.on_boarding_price) %></div>
+      </div>
+
+      <% unless @product.publication? %>
+        <div>
+          <div class="label">Renewal Price:</div>
+          <div class="user-info">$<%= round_off_price(@product.renewal_price) %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <% unless @product.membership? %>
+      <div class="grid-row">
+        <div>
+          <div class="label">Discount Price:</div>
+          <div class="user-info"><%= display_optional_field(round_off_price(@product.discount_price), '$') %></div>
+        </div>
+        <div>
+          <div class="label">Sale Price:</div>
+          <div class="user-info"><%= display_optional_field(round_off_price(@product.sales_price), '$') %></div>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div>
+          <div class="label">Sale Start Date:</div>
+          <div class="user-info"><%= format_date(@product.sale_start_date) %></div>
+        </div>
+        <div>
+          <div class="label">Sale End Date:</div>
+          <div class="user-info"><%= format_date(@product.sale_end_date) %></div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="grid-row">
+      <div>
+        <div class="label">Type:</div>
+        <div class="user-info"><%= titleize_string(@product.product_type) %></div>
+      </div>
+      <div>
+        <div class="label">Status</div>
+        <div class="user-info"><%= titleize_string(@product.status) %></div>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <% unless @product.membership? %>
+        <div>
+          <div class="label">Discount Price Quantity:</div>
+          <div class="user-info"><%= display_optional_field(@product.discount_price_quantity) %></div>
+        </div>
+      <% end %>
+      <div>
+        <div class="label">Category:</div>
+        <div class="user-info"><%= titleize_string(@product.category.name) %></div>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <div>
+        <% if @product.web_app? %>
+          <div>
+            <div class="label">Link:</div>
+            <div class="user-info"><%= @product.link %></div>
+          </div>
+        <% elsif @product.publication? %>
+          <div>
+            <div class="label">Downloadable File:</div>
+            <div class="user-info"><%= link_to @product.product_attachment.file_name, @product.product_attachment.attachment_url, target: '_blank' %></div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="grid-row">
+      <div>
+        <div class="label">Short Description:</div>
+        <div class="user-info"><%= display_optional_field(@product.short_description)&.html_safe %></div>
+      </div>
+    </div>
+
+    <% unless @product.publication? %>
+      <div class="grid-row">
+        <div>
+          <div class="label">Onboarding Expiry:</div>
+          <div class="user-info"><%= @product.on_boarding_expiry %></div>
+        </div>
+
+        <div>
+          <div class="label">Renewal Expiry:</div>
+          <div class="user-info"><%= @product.renewal_expiry %></div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="grid-row">
+      <div>
+        <% if @product.image.present? %>
+          <div class="label">Image:</div>
+          <div class="user-info"><%= image_tag(@product.image_url(version: :thumb)) %></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= render 'product_content_types', product: @product %>
+<%= render 'product_versions' %>

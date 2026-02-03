@@ -1,0 +1,9 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages-section').html("<%= j render 'shared/flash_messages' %>");
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);
+
+$('.notification-emails-form').html("<%= j render 'notification_emails_form', user: @user %>")
+
+$('html, body').animate({
+  scrollTop: $("#flash-messages-section").offset().top
+}, 1000);

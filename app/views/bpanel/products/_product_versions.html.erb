@@ -1,0 +1,34 @@
+<% if @product.desktop_app? %>
+  <div class="admin-main-heading">
+    <div class="main-heading mt-5"><h2>Versions</h2></div>
+  </div>
+  <div class="admin-show-page">
+    <table class="admin">
+      <thead class="thead-dark">
+        <tr>
+          <th>Name</th>
+          <th>Version</th>
+          <th>Files</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @product_versions.each do |product_version| %>
+          <tr>
+            <td><%= product_version.name %></td>
+            <td><%= product_version.version %></td>
+            <td>
+              <% product_version_attachments = product_version.product_version_attachments %>
+              <% product_version_attachments.each_with_index do |file, index| %>
+                <%= link_to file.file_name, file.attachment.url, target: :_blank %>
+                <%= ',' if product_version_attachments[index+1] %>
+              <% end %>
+            </td>
+            <td><%= est_time_format(product_version.created_at) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

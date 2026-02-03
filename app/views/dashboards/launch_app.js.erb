@@ -1,0 +1,25 @@
+<% if @response.valid? %>
+  makeCors("<%= @response.data.session_token %>")
+<% else %>
+  window.location.replace('<%= dashboard_path %>');
+<% end %>
+
+function makeCors(session_token) {
+  var xhr = new XMLHttpRequest();
+  xhr.addEventListener("load", transferComplete);
+  xhr.withCredentials = true;
+  method = "POST";
+  var url = "https://<%= ONELOGIN_SUBDOMAIN %>.onelogin.com/session_via_api_token";
+  xhr.open(method, url, true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  body = {"session_token": session_token};
+  xhr.send(JSON.stringify(body));
+};
+
+function transferComplete(event) {
+  $('#app-spinner').addClass('d-none');
+  var newWindow = window.open('<%= @product.link %>', '_blank');
+  if (newWindow == null) {
+    window.location.replace('<%= browser_instructions_dashboard_path %>');
+  }
+}

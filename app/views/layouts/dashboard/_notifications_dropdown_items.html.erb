@@ -1,0 +1,11 @@
+<% user_notifications.each_with_index do |bulletin, index| %>
+  <%= link_to notification_path(bulletin.user_notifiable), class: "dropdown-item #{bulletin.acknowledged? ? 'read' : 'unread'}" do %>
+    <div class='cart-grid'>
+      <div>
+        <div class='notification-subject'><%= bulletin.user_notifiable.subject %></div>
+        <div class='notification-body'><%= strip_tags(bulletin.user_notifiable.message) %></div>
+        <div class='notification-publish'><%= notification_publish_in_words(bulletin) %></div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,8 @@
+<h3>Override Auto Billing<h3>
+
+<p>If Auto Billing is set to OFF, the system will stop all types of emails and auto renewals for your product(s).</p>
+
+<div id="toggles">
+  <%= check_box_tag 'auto-billing-checkbox', '', user.auto_billing?, class: 'ios-toggle checkbox checkbox-toggle', data: { request_path: toggle_auto_billing_subscriptions_bpanel_user_path(user), method: :patch } %>
+  <label for='auto-billing-checkbox' class="checkbox-label" data-off="Auto Billing: Off" data-on="Auto Billing: On"></label>
+</div>

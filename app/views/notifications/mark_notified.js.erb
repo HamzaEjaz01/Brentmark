@@ -1,0 +1,5 @@
+$('.notifications-dropdown').html("<%= j render 'layouts/dashboard/notifications_dropdown', current_user: current_user %>")
+
+$('.notification-dropdown').removeClass('notification-icon')
+$('.dropdown-menu').addClass('show')
+$('.notifications-dropdown').addClass('show')

@@ -1,0 +1,19 @@
+<% page_heading 'Cart' %>
+<% breadcrumbs link_to('Products', root_path), link_to('Cart', cart_path) %>
+
+<% if current_line_items.size > 0 %>
+  <div class="cart-view-section">
+    <%= render 'cart_items' %>
+  </div>
+<% else %>
+  <div class="custom-container">
+    <div class="cart-empty">
+      <div class="empty-text">Your cart is currently empty.</div>
+      <div class="return-link">
+        <%= link_to products_path do %>
+        <span> <i class="fa fa-shopping-cart"></i> Return to shop</span>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

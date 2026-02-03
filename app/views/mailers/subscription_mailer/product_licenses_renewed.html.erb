@@ -1,0 +1,45 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Dear <%= @user.full_name.titleize %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              We are happy to notify you that your subscription to the following product(s) has been processed.
+              <ul>
+                <% @user_product_versions.group_by(&:product_id).each do |product_id, collection| %>
+                  <li><%= titleize_string(collection.first.product.title) %> - <%= titleize_string(collection.first.product.product_type) %> (<%= collection.length %> License<%= 's'if collection.length > 1 %>)</li>
+                <% end %>
+              </ul>
+              We have attached a copy of your paid invoice for your convenience.
+              You may login to your account to review any further details of your subscription services.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              We here at Brentmark hope you are happy with your products and the level of service you have received.
+              Should you have any additional questions or concerns, please feel free to reach out to one of our team members.
+              You can also now chat with a team member on our website <%= link_to 'www.brentmark.com', 'https://www.brentmark.com/' %>.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Brentmark thanks you for continuing to be a loyal customer.</p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

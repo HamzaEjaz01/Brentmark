@@ -1,0 +1,152 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>User Database</h1>
+    <small>(<%= page_entries_info(@users) %>)</small>
+  </div>
+  <div class="btn-section users-btn">
+    <div class="search-table">
+      <%= form_with url: [:bpanel, :users], class: 'form-inline', id: 'search-form', local: true, method: :get do |f| %>
+        <% if true_user.admin? %>
+          <div class="form-group mr-2">
+            <%= f.label :role, class: 'sr-only', for: 'term' %>
+            <%= f.select 'filter[email_sent]', options_from_collection_for_select(fetch_invitation_type, :actual_value, :display_value, params.try(:[], 'filter').try(:[], 'email_sent')), { include_blank: 'Select Email Type' }, { class: 'form-control role-filter search-text-field' } %>
+          </div>
+        <% end %>
+
+        <% if true_user.admin? %>
+          <div class="form-group mr-2">
+            <%= f.label :role, class: 'sr-only', for: 'term' %>
+            <%= f.select 'filter[role]', options_from_collection_for_select(fetch_user_roles, :actual_value, :display_value, params.try(:[], 'filter').try(:[], 'role')), { include_blank: 'Select Role' }, { class: 'form-control role-filter search-text-field' } %>
+          </div>
+        <% end %>
+
+        <div class="form-group mr-2">
+          <%= f.label :term, class: 'sr-only', for: 'term' %>
+          <%= f.text_field :term, class: 'form-control search-text-field', placeholder: 'Search Users', id: 'term', value: params[:term] %>
+        </div>
+
+        <%= f.submit 'Search', class: 'btn btn-primary' %>
+        <%= link_to 'Clear Search', [:bpanel, :users], class: 'ml-2 btn btn-primary clear-search clear-filter' %>
+      <% end %>
+    </div>
+    <% unless true_user.manager? %>
+      <div class="import-btn ml-2"><%= link_to '', 'javascript:void(0)', class: 'export-csv', data: { url: export_csv_bpanel_users_path, toggle: 'tooltip', placement: 'top' }, title: 'Export CSV' %></div>
+      <div class="del-btn ml-2 mr-2"><%= link_to '', 'javascript:void(0)', id: 'bulk-delete-items-btn', class: 'swal', data: { swal_msg: 'This will delete selected users within your database.', swal_source: 'bulk-users-delete-submit-btn', toggle: 'tooltip', placement: 'top' }, title: 'Bulk Delete' %></div>
+    <% end %>
+    <div class="add-btn"><%= link_to '', [:new, :bpanel, :user], data: { toggle: 'tooltip', placement: 'top' }, title: 'Create User' %></div>
+  </div>
+</div>
+
+<%= form_with url: destroy_multiple_bpanel_users_path, local: true, id: 'bulk-operations-form' do |f| %>
+  <div class="table-responsive">
+    <table class="admin">
+      <thead class="thead-dark">
+        <tr>
+          <% unless true_user.manager? %>
+            <th class="check-all"><input type='checkbox' id='select-all-rows'></th>
+          <% end %>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Company name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Client role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="items-list">
+        <% @users.each do |user| %>
+          <tr>
+            <% unless true_user.manager? %>
+              <% if user.administrative_right? %>
+                <td></td>
+              <% else %>
+                <td><%= check_box_tag 'user[ids][]', user.id, false, class: 'bulk-export-checkbox' %></td>
+              <% end %>
+            <% end %>
+            <td><%= user.id %></td>
+            <td><%= titleize_string(user.full_name) %></td>
+            <td><%= titleize_string(user.company_name) %></td>
+            <td><%= user.email %></td>
+            <td class="nowrap"><%= user.phone %></td>
+            <td><%= titleize_string(user.role) %></td>
+            <td><%= subscription_based_roles(user) %></td>
+            <td class="nowrap">
+              <%= link_to [:bpanel, user], title: 'View Details', data: { toggle: 'tooltip', placement: 'top', turbolinks: false } do %>
+                <i class="fas fa-eye"></i>
+              <% end %>
+              <%= link_to [:edit, :bpanel, user], title: 'Edit User', data: { turbolinks: false, toggle: 'tooltip', placement: 'top' } do %>
+                <i class="fas fa-pencil-alt"></i>
+              <% end %>
+              <% unless user.administrative_right? || user == true_user || true_user.manager? %>
+                <span data-toggle="modal" data-target="#userModal">
+                  <%= link_to licensee_popup_bpanel_user_path(user), remote: true, data: { toggle: 'tooltip', placement: 'top', title: 'Delete User' } do %>
+                    <i class="far fa-trash-alt"></i>
+                  <% end %>
+                </span>
+              <% end %>
+              <span data-toggle="modal" data-target="#userModal">
+                <%= link_to new_note_bpanel_user_path(user), remote: true, data: { toggle: 'tooltip', placement: 'top' }, title: 'Add Note' do %>
+                  <i class="far fa-sticky-note"></i>
+                <% end %>
+              </span>
+              <% if true_user.admin? && user.client? %>
+                <%= link_to impersonate_bpanel_user_path(user), method: :post, data: { toggle: 'tooltip', placement: 'top' }, title: 'Login as a client' do %>
+                  <i class="fas fa-sign-in-alt"></i>
+                <% end %>
+              <% end %>
+              <% if user.imported && !user.sign_in? && user.client? %>
+                <%= link_to '#', data: { toggle: 'tooltip', placement: 'top' }, class: 'send-invitation', title: invitation_text(user), 'data-link': send_invitation_bpanel_user_path(user) do %>
+                  <i class="far fa-envelope <%= envelop_color?(user) %>"></i>
+                <% end %>
+              <% end %>
+              <% if !user.confirmed? %>
+                <%= link_to confirm_email_bpanel_user_path(user), method: :patch, data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to confirm this account?' }, title: 'Confirm Email', class: 'swal' do %>
+                  <i class="far fa-check-circle"></i>
+                <% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%= f.submit id: 'bulk-users-delete-submit-btn', class: 'd-none' %>
+
+  <ul class="pagination">
+    <%= paginate @users %>
+  </ul>
+<% end %>
+
+<div class="modal fade" id="userModal" tabindex="-1" role="dialog" aria-labelledby="userNoteModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userNoteModalTitle">Add Note</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="user-modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade bulk-modal" id="send_invitation" tabindex="-1" role="dialog" aria-labelledby="paidModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Are you sure you wish to send invitation?</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="paid-modal-content">
+        <%= render 'shared/invitation_confirmation_modal' %>
+      </div>
+    </div>
+  </div>
+</div>

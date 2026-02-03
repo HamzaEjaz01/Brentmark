@@ -1,0 +1,20 @@
+<div class="user-sessions">
+  <div class="card-signin">
+    <div class="login-heading">
+        <%= image_tag 'login-icon.svg', alt: 'Login' %> Resend confirmation instructions
+    </div>
+    <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: 'parsley-form' }) do |f| %>
+      <%= render "shared/errors", object: resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <div class="form-group">
+        <%= f.label :email %>
+        <%= f.email_field :email, value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), required: true, class: 'form-control' %>
+      </div>
+
+      <div class="bottom-grid">
+        <%= f.submit "Resend Confirmation Instructions", class: 'btn btn-primary' %>
+      </div>
+    <% end %>
+  </div>
+</div>

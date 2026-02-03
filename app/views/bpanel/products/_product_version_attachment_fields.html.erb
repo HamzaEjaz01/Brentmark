@@ -1,0 +1,25 @@
+<div class='nested-fields product-attachment-fields'>
+  <div class='row'>
+    <div class="col-xs-12 col-sm-10 col-md-10 col-lg-10">
+      <div class='form-group add-group-section'>
+        <%= f.label :Downloadable_File %>
+        <%= f.file_field :attachment, class: 'custom-file-input form-control image-label', data: { required: f.object.new_record?, parsley_max_file_size: fetch_max_image_size(FileUploader) / 1024, parsley_file_extension: whitelist_image_types(FileUploader).join(',') }, accept: fetch_accepted_mimetypes(FileUploader, 'application') %>
+        <%= f.hidden_field :attachment_cache %>
+        <%= f.label :file, f.object.attachment_url ? f.object.file_name : "&nbsp;".html_safe, class: 'custom-file-label ' %>
+      </div>
+
+      <span class="attachment-notes">
+        <small class='d-block'>Allowed Extensions: PDF, ZIP, EXE</small>
+        <small class='d-block'>Maximum File Size: <%= number_to_human_size(fetch_max_image_size(FileUploader)) %></small>
+        <span class="upload-file-name">
+          <%= link_to f.object.file_name, f.object.attachment_url, class: 'mb-2 d-block', target: :_blank if f.object.attachment_url %>
+        <span>
+      </span>
+    </div>
+    <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
+      <div class='form-group remove-btn'>
+        <%= link_to_remove_association '', f, class: 'cross-file remove-file',  data: { toggle: 'tooltip' }, title: 'Remove File' %>
+      </div>
+    </div>
+  </div>
+</div>

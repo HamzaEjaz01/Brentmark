@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6 col-md-6 col-lg-6 mx-auto">
+      <div class="user-sessions">
+        <div class="card-signin">
+          <h3>Register</h3>
+          <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+            <%= render "devise/shared/error_messages", resource: resource %>
+            <div class="form-group">
+              <%= f.email_field :email, class: 'form-control', placeholder: 'Email' %>
+            </div>
+            <p>
+              Your personal data will be used to support your experience throughout this website,
+              to manage access to your account, and for other purposes described in our <a href="">privacy policy.</a>
+            </p>
+            <%= f.submit "Register", class: 'btn  btn-primary  mb-3' %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

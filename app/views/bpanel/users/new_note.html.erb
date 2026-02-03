@@ -1,0 +1,7 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Create Note</h1>
+  </div>
+</div>
+
+<%= render 'bpanel/notes/form', user: @user, note: @note, remote: false, path: create_note_bpanel_user_path(@user) %>

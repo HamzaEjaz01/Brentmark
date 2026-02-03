@@ -1,0 +1,44 @@
+<%= form_with model:@subscriptions.first, url: bpanel_user_product_version_path, method: :put, id: 'expiry-update-form', local: false do |f| %>
+  <div class='ml-4 form-group'>
+    <%= f.label :expiry, 'Expiry ', class: 'mr-2 mt-1' %>
+    <div class='input-group date' id='datetimepicker1' data-target-input='nearest'>
+      <%= f.text_field :expiry, required: true, value: f.object&.expiry&.strftime('%m-%d-%Y'), class: 'form-control datetimepicker-input', id: 'expiry-field', target: '#datetimepicker1' %>
+      <div class='input-group-append' data-target='#datetimepicker1' data-toggle='datetimepicker'>
+        <div class='input-group-text'><i class='fa fa-calendar ml-1 mr-1'></i></div>
+      </div>
+    </div>
+
+    <small class='ml-1'>MM-DD-YYYY</small>
+    <%= f.hidden_field 'message', value: 'update-expiry' %>
+  </div>
+<% end %>
+</br>
+
+<% if @subscriptions.size > 1 %>
+  <ul>
+    <li>You have <%= @subscriptions.size %> licenses of this product with the same expiry date.</li>
+    <li>Would you like to update the expiry date for all licenses? </li>
+  </ul>
+  <div class='row'>
+    <div class="bulk-btns">
+      <%= button_to 'Yes, update for all', bulk_update_bpanel_user_product_versions_path, params: { user_product_version: { ids: @subscriptions.ids, user_id: @user_product_version.user.id }, attribute: :expiry, value: '' }, class: 'btn btn-primary', form: { class: 'bulk-expiry-update' } %>
+      <%= submit_tag 'No, just update for this one', class: 'btn btn-primary', form: 'expiry-update-form' %>
+    </div>
+  </div>
+<% else %>
+  <ul>
+    <li>You have <%= @subscriptions.size %> license of this product.</li>
+    <li>Would you like to update the expiry date?</li>
+  </ul>
+  <div class='row'>
+    <div class="bulk-btns">
+      <%= submit_tag 'YES, UPDATE', class: 'btn btn-primary', form: 'expiry-update-form' %>
+    </div>
+  </div>
+<% end %>
+
+<script type='text/javascript'>
+  $('#expiry-field').on('keydown', function(event) {
+    event.preventDefault()
+  })
+</script>

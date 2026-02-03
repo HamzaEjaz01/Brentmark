@@ -1,0 +1,34 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>
+          <p>Brentmark wasn't able to auto renew the product subscription</p>
+        </td>
+      </tr>
+        <tr>
+          <td class="f-bold name-space">Hi <%= @user.email %>,</td>
+        </tr>
+        <tr>
+          <td>
+          <p>
+            There was a problem while charging your card ending with <%= @user.user_card.card_last4 %> for auto renewal of product titled: <%= @product.title%>
+          </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Kindly confirm your card validity.</p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

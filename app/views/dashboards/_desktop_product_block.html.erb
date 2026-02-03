@@ -1,0 +1,29 @@
+<% product = user_product_version.product %>
+<% if (!user_product_version.latest_version? && user_product_version.is_installed) || user_product_version.show_install_update %>
+  <span class="productUpdatePath btn btn-primary btn-blue btn-min mr-3 float-right"
+    data-product="<%= product.slug %>">
+    DOWNLOAD
+  </span>
+
+  <a type="hidden"
+    target="_blank"
+    class="<%= product.slug %>"
+    data-slug="<%= product.slug %>"
+    data-subscripiton="<%= user_product_version.id %>">
+  </a>
+
+<% elsif !user_product_version.is_installed || user_product_version.show_install_update %>
+  <span class="desktop_app btn btn-primary btn-blue btn-min mr-3 float-right install-app"
+    data-product="<%= product.slug %>">
+    DOWNLOAD
+  </span>
+
+  <a type="hidden"
+    target="_blank"
+    class="<%= product.slug %>"
+    data-version="<%= product_slug(product) %>"
+    data-type="<%= product.product_type %>"
+    data-slug="<%= product.slug %>"
+    data-subscripiton="<%= user_product_version.id %>">
+  </a>
+<% end %>

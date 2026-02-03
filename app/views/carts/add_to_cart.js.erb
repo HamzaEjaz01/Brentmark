@@ -1,0 +1,7 @@
+<% if @response.valid? %>
+  <%= render 'shared/update_cart' %>
+<% else %>
+  $('#swal-link').addClass('cart-count-alert');
+  $('#swal-link').attr('data-error-text', "<%= @response.data %>");
+  $('#swal-link').trigger('click');
+<% end %>

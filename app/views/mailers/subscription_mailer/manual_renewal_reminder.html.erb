@@ -1,0 +1,64 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" cellspacing="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Dear <%= @user.first_name.titleize %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <% if @product_titles.size > 1 %>
+              <p>
+                Just a friendly reminder that your subscription for <%= raw @product_titles.map { |product_title| make_bold(titleize_string(product_title)) }.to_sentence %> is expiring in 3 days.
+              </p>
+            <% else %>
+              <p>
+                Just a friendly reminder that your subscription for <strong><%= titleize_string(@product_titles.first) %></strong> is expiring in 3 days.
+              </p>
+            <% end %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              For instructions on how to manually renew, <%= link_to 'click here', manual_renew_instructions_dashboard_url %>.<br>
+              If you require instructions on how to obtain your invoice, <%= link_to 'click here', invoice_insrtuctions_dashboard_url %>.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              It is important to remain current so that you are always up-to-date with the latest tax law changes, new features and technical support.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td><p>We appreciate your business.</p></td>
+        </tr>
+        <tr>
+          <td>
+            <p>Best Regards,</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>
+              Nicole L. Maholtz<br>
+              President and CEO<br>
+              <a href='mailto:<%= ADMIN_EMAIL %>' target='_blank'><%= ADMIN_EMAIL %>
+            </p>
+          </td>
+        </tr>
+
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

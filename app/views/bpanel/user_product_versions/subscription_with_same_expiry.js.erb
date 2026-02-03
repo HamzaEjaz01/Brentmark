@@ -1,0 +1,20 @@
+<% show_install_update = params[:user_product_version][:show_install_update].present? %>
+<% show_btn = params[:user_product_version][:show_install_update] == 'true' %>
+
+<% if params[:user_product_version][:payment_status] == 'pending' || show_install_update %>
+  <% modal_title = show_install_update ? "#{show_btn ? 'Show' : 'Hide'} Download Option" : 'Bulk Payment' %>
+  $('#dynamicModal .modal-title').html("<%= modal_title %>")
+  $('#dymanic-modal-content').html("<%= j render 'bulk_paid_form' %>");
+<% elsif %w[paid free].include?(params[:user_product_version][:payment_status]) %>
+  $('#dynamicModal .modal-title').html('Subscription Expiry Update')
+  $('#dymanic-modal-content').html("<%= j render 'bulk_expiry_update' %>");
+<% end %>
+
+var dateToday = new Date().setHours(0,0,0,0);
+$('#datetimepicker1').datetimepicker({
+  format: 'MM-DD-YYYY',
+  autoclose: true,
+  minDate: dateToday
+}).on('changeDate', function (ev) {
+    $(this).datepicker('hide');
+});

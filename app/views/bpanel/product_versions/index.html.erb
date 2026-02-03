@@ -1,0 +1,53 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Product Updates</h1>
+    <small>(<%= page_entries_info(@product_versions) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="search-table">
+      <%= form_with url: bpanel_product_versions_path, class: 'form-inline', local: true, method: :get do |f| %>
+        <div class="form-group mr-2">
+          <%= f.label :products, class: 'sr-only', for: 'term' %>
+          <%= f.select 'filter[product_id]', options_from_collection_for_select(@products, :id, :title, params.try(:[], 'filter').try(:[], 'product_id')), { include_blank: 'Select Product' }, { class: 'form-control role-filter search-filters' } %>
+        </div>
+
+        <%= f.submit 'Search', class: 'btn btn-primary' %>
+        <%= link_to 'Clear Filter', bpanel_product_versions_path, class: 'ml-2 btn btn-primary clear-filter' %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<table class="admin">
+  <thead class="thead-dark">
+    <tr>
+      <th>Version Name</th>
+      <th>Version Number</th>
+      <th>Product Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody id="items-list">
+    <% @product_versions.each do |product_version| %>
+      <tr>
+        <td><%= titleize_string(product_version.name) %></td>
+        <td><%= titleize_string(product_version.version) %></td>
+        <td><%= link_to(titleize_string(product_version.product.title), bpanel_product_path(product_version.product_id)) %></td>
+        <td>
+          <%= link_to bpanel_product_version_path(product_version), data: { toggle: 'tooltip', placement: 'top' }, title: 'Version Details' do %>
+            <i class="fas fa-eye"></i>
+          <% end %>
+
+          <%= link_to edit_bpanel_product_path(product_version.product_id, anchor: 'product-versions'), data: { toggle: 'tooltip', placement: 'top' }, title: 'Manage Version' do %>
+            <i class="fas fa-cog"></i>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<ul class="pagination">
+  <%= paginate @product_versions %>
+</ul>

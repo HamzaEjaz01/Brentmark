@@ -1,0 +1,6 @@
+$('#app-spinner').addClass('d-none');
+<%= render 'shared/update_cart' %>
+$('#collapseFour').html("<%= j render 'checkout/confirmation' %>")
+$('#collapseThree').removeClass('show');
+$('#collapseFour').addClass('show');
+$('#checkout-order-history-stack').html("<%= j render 'checkout/order_summary_partials/order_summary' %>")

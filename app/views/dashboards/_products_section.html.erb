@@ -1,0 +1,146 @@
+<% user_product_versions.each_with_index do |(product_id, purchased_products), index| %>
+  <div class="card-wrapper">
+    <div class="card-heading">
+      <div class="heading">
+        <div class="icon-heading">
+          <%= image_tag 'product-icon.svg', alt: 'Product' %>
+          <% product = purchased_products.first.product %>
+          <div>
+            <h3><%= product_name_with_type(product) %></h3>
+            <% unless product.publication? %>
+              <div>
+                If you need to cancel and/or remove an unused license, please contact <a href="mailto:support@brentmark.com">support@brentmark.com.</a>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <% unless product.publication? %>
+          <div class="licenses-btn">
+            <%= link_to 'Manage Licenses', product_license_path(purchased_product_id: product), class: 'btn btn-primary btn-blue btn-min float-lg-right' if show_manage_licenses_btn?(purchased_products) %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <% purchased_products.group_by{ |upv| [upv.expiry, upv.payment_status] }.each_with_index do |(_, purchased_products), sub_index| %>
+      <% purchased_product = purchased_products.first %>
+
+      <div class="card-block">
+        <div class="purchase-wrapper">
+          <div class="purchase-text">
+            <% unless product.publication? %>
+              <% if purchased_product.expired? && !current_user.credit_card? %>
+                <div>
+                  <strong>Subscription Expired. Please contact Brentmark at <a href="mailto:<%= SALE_EMAIL %>">sales@brentmark.com</a>, if you would like to renew your subscription.</strong>
+                </div>
+              <% else %>
+                <span class="d-block">
+                  <strong>Subscription ends: <%= format_date(purchased_product.expiry) %></strong>
+                </span>
+              <% end %>
+            <% end %>
+
+            You have purchased <span class="font-weight-bold"><%= pluralize(purchased_products.count, 'License') %></span> for this product.<br>
+            <% if product.desktop_app? && show_product_action_btn?(purchased_products) %>
+              <% if purchased_product.active? && purchased_product.paid? && (!purchased_product.latest_version? && purchased_product.is_installed) || purchased_product.show_install_update %>
+                <% product_version_download_history_dashboard(purchased_product) %>
+                <span class="blue-font">A NEW UPDATE IS AVAILABLE: Please download the latest version by clicking on the Download button</span>
+              <% elsif (purchased_product.active? && purchased_product.paid?) && !purchased_product.is_installed || purchased_product.show_install_update %>
+                <% product_version_download_history_dashboard(purchased_product) %>
+                <span class="blue-font">A NEW UPDATE IS AVAILABLE: Please download the latest version by clicking on the Download button</span>
+              <% elsif product_version_download_history_dashboard(purchased_product) %>
+              <% end %>
+            <% end %>
+
+            <% unless product.publication? %>
+              <% auto_renew_on = auto_renew_on?(purchased_products) %>
+              <% if (purchased_product.user.credit_card? && purchased_product.user.user_card.present?) && !purchased_product.expired? && (purchased_product.paid? || purchased_product.free? || purchased_product.renewal_reminder_notifier?) %>
+                <div id="toggles" class="mt-2">
+                  <% if purchased_products.size > 1 %>
+                    <span data-toggle="modal" data-target="#subscriptions-modal">
+                      <%= check_box_tag "autorenew_btn_#{index}_#{sub_index}", "autorenew_btn_#{index}_#{sub_index}", auto_renew_on, class: 'ios-toggle checkbox autorenew-toggle', data: { request_path: auto_renew_popup_dashboard_path, product_id: product.id, expiry: purchased_product.expiry, payment_status: purchased_product.payment_status } %>
+                      <label for="autorenew_btn_<%= index %>_<%= sub_index %>" class="checkbox-label" data-off="Auto Renew: Off" data-on="Auto Renew: On"></label>
+                    </span>
+                  <% else %>
+                    <%= check_box_tag "checkbox#{purchased_product.id}_#{sub_index}", '', purchased_product.autorenew, class: 'ios-toggle single-subscription-toggle checkbox', data: { request_path: toggle_autorenew_dashboard_path(purchased_product.id, sub_index: sub_index) } %>
+                    <label for='<%= "checkbox#{purchased_product.id}_#{sub_index}" %>' class="checkbox-label" data-off="Auto Renew: Off" data-on="Auto Renew: On"></label>
+                  <% end %>
+                </div>
+
+                <div class='auto-renew-toggle-<%= purchased_product.id %>'>
+                  <% if purchased_products.size > 1 %>
+                    <span class="d-block mt-2">
+                      <% if purchased_product.user.check? && auto_renew_on %>
+                        <%= render 'auto_renew_toggle_info' %>
+                      <% end %>
+                      <%= auto_renew_text(purchased_products).html_safe %>
+                      <% if show_update_popup_link?(purchased_products) %>
+                        <span data-toggle="modal" data-target="#subscriptions-modal">
+                          <%= link_to 'Update', 'javascript:void()', class: 'autorenew-toggle', data: { request_path: auto_renew_popup_dashboard_path, product_id: product.id, expiry: purchased_product.expiry, payment_status: purchased_product.payment_status } %>
+                      </span>
+                      <% end %>
+                    </span>
+                  <% else %>
+                    <% if purchased_product.user.check? && purchased_product.autorenew %>
+                      <%= render 'auto_renew_toggle_info' %>
+                    <% end %>
+                  <% end %>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+          <div class="purchase-section">
+            <% if !purchased_product.expired? && (purchased_product.paid? || purchased_product.free? || purchased_product.renewal_reminder_notifier?) %>
+              <% if !product.publication? && Time.current > (purchased_product.expiry - 1.month) && current_user.credit_card? %>
+                <span id="autorenew-btn-<%= purchased_product.id %>-<%= sub_index %>">
+                  <% if (product.web_app? || product.membership? || (purchased_product.is_installed && product.desktop_app?)) %>
+                    <% if purchased_products.size > 1 && !all_auto_renew?(purchased_products) %>
+                      <span data-toggle="modal" data-target="#subscriptions-modal">
+                        <%= link_to 'Renew', manual_renew_popup_dashboard_path(product_id: product_id, expiry: purchased_product.expiry, payment_status: purchased_product.payment_status), remote: true, class: 'btn btn-primary mr-3' %>
+                      </span>
+                    <% elsif purchased_products.size == 1 && !purchased_product.autorenew %>
+                      <%= link_to 'Renew', manual_renew_subscription_dashboard_path(purchased_product.id), class: 'btn btn-primary mr-3 swal', id: "autorenew_#{purchased_product.id}_#{sub_index}", method: :put, data: { swal_title: 'Payment Confirmation', swal_msg: "This will generate a new payment of $#{round_off_price(purchased_product.line_item.product_renewal_price)} to renew your subscription for another year, are you sure you wish to proceed?", confirm_btn_txt: 'Yes, renew.', confirm_btn_color: '#007bff' } %>
+                    <% end %>
+                  <% end %>
+                </span>
+              <% end %>
+
+              <% if product.desktop_app? %>
+                <% if show_product_action_btn?(purchased_products) %>
+                  <%= render 'desktop_product_block', user_product_version: onwer_user_product_version(purchased_products) %>
+                <% end %>
+                <span data-toggle="tooltip" title="Help" class="ml-2">
+                  <%= link_to '#', class: 'btn btn-primary btn-grey float-lg-right p-7 desktop-help-btn mr-2', data: { toggle: 'modal', target: '#desktopHelpModal', product_title: product.title }, id: 'desktop-help-btn' do %>
+                    Help
+                  <% end %>
+                </span>
+              <% end %>
+
+              <% if product.web_app? && product.link.present? && show_product_action_btn?(purchased_products) %>
+                <%= render 'web_product_block', user_product_version: onwer_user_product_version(purchased_products) %>
+              <% elsif product.publication? %>
+                <span class="publication btn btn-primary btn-yellow btn-min mr-3 float-right"
+                  data-product="<%= product.slug %>">
+                  DOWNLOAD
+                </span>
+
+                <a type="hidden"
+                  target="_blank"
+                  class="<%= product.slug %>"
+                  data-type="<%= product.product_type %>"
+                  data-slug="<%= product.slug %>">
+                </a>
+              <% end %>
+            <% end %>
+            <% if show_pay_and_review?(purchased_product) %>
+              <span data-toggle='modal' data-target='#subscriptions-modal'>
+                <%= link_to 'RENEW & PAY NOW', online_invoice_popup_dashboard_path(purchased_product), remote: true, class: 'btn btn-block btn-primary btn-grey btn-min float-lg-right' %>
+              </span>
+            <% elsif !purchased_product.paid? %>
+              <%= link_to 'PAYMENT IS PENDING', "mailto:#{SALE_EMAIL}", class: 'btn btn-block btn-primary btn-grey btn-min float-lg-right' %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

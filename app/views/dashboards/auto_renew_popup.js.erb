@@ -1,0 +1,4 @@
+$('#subscriptions-modal .modal-title').html('Auto Renew Your Subscriptions');
+$('#subscriptions-modal-content').html("<%= j render 'auto_renew_popup', user_product_versions: @user_product_versions, toggleable: @toggleable, product_id: params[:product_id], expiry: params[:expiry], payment_status: params[:payment_status] %>");
+
+<%= render 'shared/apply_parsley' %>

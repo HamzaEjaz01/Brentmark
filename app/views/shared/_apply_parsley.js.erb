@@ -1,0 +1,10 @@
+Parsley.$element.find('.parsley-form').parsley({
+  errorClass: 'is-invalid',
+  successClass: 'is-valid',
+  errorsWrapper: '<div class="invalid-feedback"></div>',
+  errorTemplate: '<span></span>',
+  errorsContainer: function(ParsleyField) {
+    return ParsleyField.$element.parent('.form-group');
+  },
+  trigger: 'change'
+});

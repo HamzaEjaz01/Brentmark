@@ -1,0 +1,15 @@
+<li class="nav-item nav-cart" id="nav-cart-sign" data-items-count=<%= current_line_items.sum(:quantity) %>>
+  <div class="dropdown">
+    <%= link_to cart_path, { class: 'dropdown-toggle' } do %>
+      <i class="fas fa-shopping-cart"></i>
+    <% end %>
+    <% if cart_line_items_count > 0 %>
+      <span class='cart-item-count-span'>
+        <span class='cart-item-count'><%= cart_line_items_count %></span>
+      </span>
+    <% end %>
+    <span class='current-cart-hover-view dropdown-menu active'>
+      <%= render 'carts/cart_hover_view' %>
+    </span>
+  </div>
+</li>

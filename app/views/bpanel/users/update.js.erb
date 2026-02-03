@@ -1,0 +1,15 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages-section').html("<%= j render 'shared/flash_messages' %>");
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);
+
+<% unless @user.valid? %>
+  $('#user-errors-section').html("<%= j render 'shared/errors', object: @user %>")
+<% end %>
+
+<% if @user.unconfirmed_email.present? %>
+  $('#user-email-field').val("<%= @user.email %>")
+<% end %>
+
+$('html, body').animate({
+  scrollTop: $("#flash-messages-section").offset().top
+}, 1000);

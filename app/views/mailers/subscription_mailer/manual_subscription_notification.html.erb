@@ -1,0 +1,51 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= @user.full_name %>,</td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>
+              Thank you for you recent order <%= @payment.id %>.
+            </P>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p class="mt-0">
+              You will need to contact Brentmark at <a href="mailto:sales@brentmark.com">sales@brentmark.com</a> to arrange for payment.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>
+              If you have any questions, please <%= link_to 'contact us', "#{WP_SITE_URL}/contact" %> and we would be more than happy to assist.
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>
+              <b>Thank you,</b>
+              <b>Brentmark, Inc.</b>
+            </p>
+          </td>
+        </tr>
+
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

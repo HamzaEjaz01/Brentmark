@@ -1,0 +1,2 @@
+$('#dynamicModal .title').html('Edit Note');
+$('#dymanic-modal-content').html("<%= j render 'bpanel/notes/form', user: @user, note: @note, remote: true, path: bpanel_note_path(@note) %>")

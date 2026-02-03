@@ -1,0 +1,10 @@
+<% if @note.persisted? %>
+  var link = document.getElementById('close-modal');
+  link.click();
+
+  Swal.fire('Notice!', 'Note is successfully added for selected user.', 'success');
+<% else %>
+  $('#userModal .modal-title').html('Add Note')
+  $('#user-modal-content').html("<%= j render 'bpanel/notes/form', user: @user, note: @note, remote: true %>");
+  <%= render 'shared/apply_parsley' %>
+<% end %>

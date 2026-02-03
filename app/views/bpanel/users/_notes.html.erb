@@ -1,0 +1,49 @@
+<div class="admin-main-heading">
+  <div class="main-heading mt-5">
+    <% if user.notes.present? %>
+      <h2>Notes</h2>
+    <% end %>
+  </div>
+</div>
+
+<% if user.notes.present? %>
+  <div class="admin-show-page">
+    <table class="admin">
+      <thead class="thead-dark">
+        <tr>
+          <th>Subject</th>
+          <th>Content</th>
+          <th>Message By</th>
+          <th>Created at</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% user.notes.includes(:creator).latest(column: :created_at).each do |note| %>
+          <tr>
+            <td><%= note.subject %></td>
+            <td><%= note.content %></td>
+            <% if note.creator.present? %>
+              <td><%= "#{note.creator.full_name} (#{note.creator.role.titleize})" %></td>
+            <% else %>
+              <td>""</td>
+            <% end %>
+            <td><%= est_time_format(note.created_at) %></td>
+            <td>
+              <%= link_to edit_bpanel_note_path(note), data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Note' do %>
+                <i class="fas fa-pencil-alt"></i>
+              <% end %>
+
+              <% if true_user.administrative_right? %>
+                <%= link_to bpanel_note_path(note), method: :delete, class: 'swal', data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to delete this Note?' }, title: 'Delete Note' do %>
+                  <i class="far fa-trash-alt"></i>
+                <% end %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

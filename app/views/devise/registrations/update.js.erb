@@ -1,0 +1,20 @@
+$('#app-spinner').addClass('d-none');
+
+<% if current_user.valid? %>
+  $('#devise-update-errors').html('');
+  $('.user-edit-page').html("<%= j render 'edit_form' %>")
+  $('#profile-response-section').html("<%= j render 'shared/flash_messages', flash: flash %>");
+  $('.user-payment-preference').html("<%= titleize_string(current_user.payment_method) %>")
+
+  $(".alert").delay(15000).slideUp(200);
+
+  <% if current_user.unconfirmed_email.present? %>
+    $('#user-email-field').val("<%= @user.email %>")
+  <% end %>
+<% else %>
+  $('#devise-update-errors').html("<%= j render 'devise/shared/error_messages', resource: @user %>");
+<% end %>
+
+$('html, body').animate({
+  scrollTop: $("#flash-messages").offset().top
+}, 1000);

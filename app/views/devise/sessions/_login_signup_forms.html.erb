@@ -1,0 +1,90 @@
+<div class="card-signin">
+  <div class="login-heading">
+    <%= image_tag 'login-icon.svg', alt: 'Login' %> Login
+  </div>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { id: 'new_signin_user', class: 'parsley-form' }) do |f| %>
+    <div class="form-group">
+      <%= f.label :login, 'Username or Email Address', class: 'required no-transform' %>
+      <%= f.text_field :login, class: 'form-control', required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :password, 'Password', class: 'required' %>
+      <%= f.password_field :password, class: 'form-control', required: true %>
+    </div>
+
+    <% if params[:checkout].present? %>
+      <%= f.hidden_field :from_checkout, value: params[:checkout] %>
+    <% end %>
+
+    <% if params[:from_curator].present? %>
+      <%= f.hidden_field :from_curator, value: true %>
+    <% end %>
+
+    <div class="bottom-grid">
+      <div class="form-group form-check">
+        <%= f.check_box :remember_me %>
+        <%= f.label :remember_me, 'Remember me' %>
+      </div>
+
+     <div id="login-captcha-btn"></div>
+
+      <%= f.submit "Login", class: 'btn btn-primary login-btn' %>
+      <%= link_to "LOST YOUR PASSWORD?", new_user_password_path, class: 'forgot-link', data: { turbolinks: false } %>
+    </div>
+  <% end %>
+</div>
+
+<div class="register-user">
+  <div class="new-brentmark">
+    <%= link_to 'NEW TO BRENTMARK', '#sign-up-form-section', data: { toggle: 'collapse' }, id: 'new-to-brentmark' %>
+  </div>
+
+  <div class="collapse" id="sign-up-form-section">
+   <%= form_with(model: resource, as: resource_name, url: portal_policy_path, html: { id: 'new_signup_user', class: 'parsley-form', method: :get }, remote: true) do |f| %>
+      <div id="sign-up-errors">
+        <p></p>
+      </div>
+
+      <div class="form-group">
+        <%= f.text_field :first_name, class: 'form-control', placeholder: 'First Name', required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.text_field :last_name, class: 'form-control', placeholder: 'Last Name', required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.email_field :email, class: 'form-control', placeholder: 'Email Address', required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.password_field :password, id: 'measure_password', class: 'form-control', data: { parsley_minlength: '1', parsley_uppercase: '1', parsley_lowercase: '1', parsley_number: '1', parsley_special: '1', password_min_length: User::PASSWORD_MIN_LENGTH }, placeholder: 'Password', required: true %>
+        <small><%= password_hint_text %></small>
+      </div>
+
+      <div class="form-group">
+        <%= f.password_field :password_confirmation, class: 'form-control', data: { parsley_equalto: '#measure_password' }, placeholder: 'Confirm Password', id: 'confirm_password', required: true %>
+      </div>
+
+      <% if params[:checkout].present? %>
+        <%= f.hidden_field :from_checkout, value: params[:checkout] %>
+      <% end %>
+
+      <% if params[:from_curator].present? %>
+        <%= f.hidden_field :from_curator, value: true %>
+      <% end %>
+
+      <div class="mb-3">
+        Your personal data will be used to support your experience throughout this website,
+        to manage access to your account, and for other purposes described in our
+        <%= link_to 'privacy policy', WP_SITE_URL + "/privacy-policy/", target: :blank %>.
+      </div>
+
+      <div id="sign-up-captcha-btn"></div>
+
+      <%= f.submit "Register", class: 'btn btn-primary mb-3 register-btn' %>
+    <% end %>
+  </div>
+</div>

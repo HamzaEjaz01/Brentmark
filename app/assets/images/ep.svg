@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="44" viewBox="0 0 25 44">
+  <g fill="none" fill-rule="evenodd">
+    <g fill="#94D2E9">
+      <polygon points="12.511 0 0 8.042 0 11.875 12.511 3.833 25 11.875 25 8.042"/>
+      <rect width="4.375" height="4.375" x="7.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="7.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="2.5" y="2.5"/>
+    </g>
+    <g fill="#2F4851">
+      <polygon points="12.511 0 0 8.042 0 11.875 12.511 3.833 25 11.875 25 8.042"/>
+      <rect width="4.375" height="4.375" x="7.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="7.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="2.5" y="2.5"/>
+    </g>
+    <g fill="#94D2E9" transform="translate(0 25)">
+      <polygon points="12.511 0 0 8.042 0 11.875 12.511 3.833 25 11.875 25 8.042"/>
+      <rect width="4.375" height="4.375" x="7.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="9.375"/>
+      <rect width="4.375" height="4.375" x="7.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="12.5" y="14.375"/>
+      <rect width="4.375" height="4.375" x="2.5" y="2.5"/>
+    </g>
+  </g>
+</svg>

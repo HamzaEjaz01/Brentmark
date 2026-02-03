@@ -1,0 +1,32 @@
+<% if current_line_items.present? %>
+  <div aria-labelledby="my-dropdown">
+    <% current_line_items.each_with_index do |line_item, index| %>
+      <%= link_to line_item.product, class: "dropdown-item" do %>
+        <div class='cart-grid'>
+          <span class='img'><%= image_tag line_item.product_image.url(version: :thumb) if line_item.product_image.present? %></span>
+          <span class="cart-info">
+            <div>
+              <%= line_item.product_title %>
+              <div class="count">Price: $<%= round_off_price(line_item.product_price) %></div>
+              <div class="count">Quantity: <%= line_item.quantity %></div>
+            </div>
+          </span>
+        </div>
+      <% end %>
+    <% end %>
+      <div class="cart-bottom">
+        <div class="view-cart">
+          <%= link_to cart_path do %>
+            <i class="fas fa-shopping-cart"></i>
+            <span>View Cart</span>
+          <% end %>
+        </div>
+        <div class="checkout">
+          <%= link_to checkout_index_path, data: { turbolinks: false } do %>
+            <i class="far fa-check-square"></i>
+            <span>Checkout</span>
+          <% end %>
+        </div>
+      </div>
+  </div>
+<% end %>

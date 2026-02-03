@@ -1,0 +1,6 @@
+<tr>
+  <td class="copyright">
+    <p>©️ <%= Time.now.year %> Brentmark, Inc. All rights reserved.</p><br>
+    <p><%= link_to 'Unsubscribe', unsubscribe_profile_url(key: user.secret_unsubscribe), class: 'btn btn-primary' if user.present? %></p>
+  </td>
+</tr>

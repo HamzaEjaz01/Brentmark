@@ -1,0 +1,27 @@
+<% if @response.success? %>
+  makeCors("<%= @response.data.session_token %>")
+<% else %>
+  window.location.replace('<%= dashboard_path %>');
+<% end %>
+
+function makeCors(session_token) {
+  var xhr = new XMLHttpRequest();
+  xhr.withCredentials = true;
+  method = "POST";
+  var url = "<%= MEMBERSHIP_SITE_URL %>/wp-json/curator/v1/membership_url";
+  xhr.open(method, url, true);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  body = {"session_token": session_token};
+  xhr.addEventListener("load", transferComplete);
+  xhr.send(JSON.stringify(body));
+};
+
+function transferComplete(event) {
+  $('#app-spinner').addClass('d-none');
+
+  <% if @response.valid? %>
+      window.open('<%= MEMBERSHIP_SITE_URL + "/wp-json/curator/v1/membership_url" %>');
+  <% else %>
+    window.location.replace('<%= dashboard_path %>');
+  <% end %>
+}

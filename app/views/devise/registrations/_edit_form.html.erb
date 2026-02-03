@@ -1,0 +1,145 @@
+<%= form_for((defined?(resource) && resource) || @resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, id: 'edit-profile-form', class: 'w-100 parsley-form', remote: true }) do |f| %>
+  <div id="devise-update-errors">
+    <%= render "devise/shared/error_messages", resource: (defined?(resource) && resource) || @resource %>
+  </div>
+
+  <div id="profile-response-section"></div>
+
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="grid-row">
+        <div class="form-group">
+          <%= f.label :first_name, 'First name', class: 'required' %>
+          <%= f.text_field :first_name, autofocus: true, class: 'form-control', required: true %>
+        </div>
+        <div class="form-group">
+          <%= f.label :last_name, class: 'required' %>
+          <%= f.text_field :last_name, class: 'form-control', required: true %>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="form-group">
+          <%= f.label :username, 'Username', class: 'required' %>
+          <%= f.text_field :username, class: 'form-control', required: true %>
+        </div>
+        <div class="form-group">
+          <%= f.label :email, class: 'required' %>
+          <%= f.email_field :email, class: 'form-control', required: true, id: 'user-email-field' %>
+        </div>
+      </div>
+
+      <div class="grid-row">
+        <div class="form-group">
+          <%= f.label :address_line1, 'Address Line 1', class: 'required' %>
+          <%= f.text_field :address_line1, class: 'form-control', required: true %>
+        </div>
+        <div class="form-group">
+          <%= f.label :address_line2, 'Address Line 2' %>
+          <%= f.text_field :address_line2, class: 'form-control' %>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="form-group">
+          <%= f.label :company_name, 'Company', class: 'required' %>
+          <%= f.text_field :company_name, class: 'form-control', required: true %>
+        </div>
+        <div class="form-group">
+          <%= f.label :phone, class: 'required' %>
+          <%= f.text_field :phone, required: true, id: 'phone-field', pattern: User::PHONE_VALIDATOR_REGEX, class: 'form-control' %>
+        </div>
+        <div class="form-group">
+          <%= f.label :extension %>
+          <%= f.number_field :extension, class: 'form-control', maxlength: 4 %>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="form-group">
+          <%= f.label :state, class: 'required' %>
+          <%= f.select :state, options_for_select(fetch_us_information('state_name'), selected: f.object.state), { include_blank: 'Select State' }, { class: 'form-control chosen state-select', required: true } %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :city, class: 'required' %>
+          <%= f.text_field :city, class: 'form-control', required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :zip_code, 'Zip Code', class: 'required' %>
+          <%= f.text_field :zip_code, class: 'form-control', required: true, placeholder: '#####-####', id: 'zip-code' %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section password-section">
+    <div class="form-grid">
+      <div class="grid-row password-grid">
+        <div class="label-grid">
+          <div class="label">Password</div>
+          <div class="dots">........</div>
+        </div>
+        <div class="form-group">
+          <%= link_to 'Reset Password', '#password-section', data: { toggle: 'collapse' } %>
+        </div>
+      </div>
+      <div class="grid-row-collpase mt-2">
+        <div class="collapse" id="password-section">
+          <div class="collpase-grid">
+            <div class="form-group">
+              <%= f.label :password, 'New Password' %>
+              <%= f.password_field :password, id: 'measure_password', class: 'form-control', data: { parsley_minlength: '1', parsley_uppercase: '1', parsley_lowercase: '1', parsley_number: '1', parsley_special: '1', password_min_length: User::PASSWORD_MIN_LENGTH } %>
+              <small><%= password_hint_text %></small>
+            </div>
+            <div class="form-group">
+              <%= f.label :password_confirmation, 'Confirm New Password' %>
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: 'form-control', data: { parsley_equalto: '#measure_password' } %>
+            </div>
+          </div>
+          <div class="float-right">
+            <%= link_to 'Close', '#password-section', data: { toggle: 'collapse' }, class: 'btn btn-link p-0' %>
+          </div>
+        </div>
+      </div>
+      <%= f.hidden_field :by_admin, value: true if edit_user_by_admin? %>
+    </div>
+  </div>
+
+  <div class="form-section payment-preference-section notification-email-block">
+    <div class="form-grid">
+      <div class="grid-row">
+        <div>
+          <div class="label">Additional Emails (For Notification Purposes Only)</div>
+        </div>
+        <%= link_to 'Update Additional Emails', '#additional-emails', data: { toggle: 'collapse' } %>
+      </div>
+      <% user = (defined?(resource) && resource) || @resource %>
+      <% notification_emails = user.notification_emails %>
+      <% notification_emails = notification_emails.build if notification_emails.blank? %>
+
+
+      <div class="grid-row-collpase">
+        <div class="collapse" id="additional-emails">
+          <div>
+            <%= f.fields_for :notification_emails, (user.notification_emails) do |notification_email| %>
+              <%= render 'notification_email_fields', f: notification_email %>
+            <% end %>
+            <div class='add-file-section add-btn'>
+              <%= link_to_add_association f, :notification_emails, class: 'add-file add-notification-email add-file-font', data: { toggle: 'tooltip' }, title: 'Add Email'  do %>
+                <span class='add-another'>Add Another</span>
+              <% end %>
+            </div>
+          </div>
+          <%= link_to 'Close', '#additional-emails', data: { toggle: 'collapse' }, class: 'btn btn-link p-0 mt-2 float-right' %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="save-password">
+    <%= f.submit "Save", class: 'btn btn-primary' %>
+    <%= link_to 'Cancel', profile_path, class: 'btn btn-link mr-3' %>
+  </div>
+<% end %>

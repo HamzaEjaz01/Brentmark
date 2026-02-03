@@ -1,0 +1,29 @@
+<div class='nested-fields product-version-fields card mb-4 mt-3'>
+  <%= link_to_remove_association 'X', f, class: 'remove-version remove-tile' %>
+  <div class="row versions card-body">
+    <div class="col-xs-12 col-sm-5 col-md-2 col-lg-2">
+      <div class='form-group'>
+        <%= f.label :version_name, 'Version Name' %>
+        <%= f.text_field :name, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-5 col-md-2 col-lg-2">
+      <div class='form-group'>
+        <%= f.label :version_number, 'Version Number' %>
+        <%= f.text_field :version, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-5 col-md-5 col-lg-8">
+      <div class='attachments'>
+        <%= f.fields_for :product_version_attachments, product_version_attachments(f.object) do |attachment| %>
+          <%= render 'product_version_attachment_fields', f: attachment %>
+        <% end %>
+        <div class='add-file-section'>
+          <%= link_to_add_association 'Add File', f, :product_version_attachments, class: 'add-file', data: { toggle: 'tooltip' }, title: 'Add File' %>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

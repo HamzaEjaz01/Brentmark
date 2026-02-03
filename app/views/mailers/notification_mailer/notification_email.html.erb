@@ -1,0 +1,33 @@
+<div class="bg">
+  <div class="white-bg-notifictaion">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <% if @signature&.body.present? %>
+            <th><%= @signature&.body.html_safe %></th>
+          <% else %>
+            <th><div class="<%= @signature&.curator? ? 'curator-logo' : 'logo' %>"></div></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= @user.full_name.titleize %>,</td>
+        </tr>
+
+        <tr>
+          <td>
+            <p><%= raw replace_iframe_img_hyperlink(@notification.message).html_safe %></p>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="copyright">
+            <p><%= @signature&.footer.html_safe %></p>
+            <%= link_to 'Unsubscribe', unsubscribe_profile_url(key: @user.secret_unsubscribe), class: 'btn btn-primary' %>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

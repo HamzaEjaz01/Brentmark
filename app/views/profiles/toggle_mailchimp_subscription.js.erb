@@ -1,0 +1,3 @@
+$('#app-spinner').addClass('d-none');
+$('#email-option').html('<%= j render "profiles/email_optin" user: @user %>');
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);

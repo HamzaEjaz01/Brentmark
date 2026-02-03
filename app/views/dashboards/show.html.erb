@@ -1,0 +1,193 @@
+<% page_heading 'Dashboard' %>
+<% breadcrumbs link_to('Products', root_path), link_to('Dashboard', dashboard_path) %>
+
+<div class="dashboard-pro-wrapper">
+  <div class="dashboard-title d-flex justify-content-between align-items-center">
+    <h2>
+      <i class="fa fa-th"></i>
+      <span>Brentmark Product Dashboard</span>
+    </h2>
+    <%= link_to 'CONTACT SUPPORT', 'https://www.brentmark.com/submit-support-ticket/', class: 'btn btn-primary', target: '_blank', rel: 'noopener', data: { turbolinks: false } %>
+  </div>
+  <div class="dashboard-content toggle-wrapper">
+    <%= render 'media_banner' %>
+
+    <% if @user_product_versions.present? || @memberships.present? %>
+      <div class="dashboard-title">
+        <h3>Purchased Products</h3>
+      </div>
+      <%= render 'products_section', user_product_versions: @user_product_versions.merge(@memberships) %>
+    <% end %>
+    <% if @licensed_products.present? %>
+    <div class="clearfix"></div>
+      <div class="dashboard-title">
+        <h3>Licensed Products</h3>
+      </div>
+      <% @licensed_products.each do |licensed_product| %>
+        <% user_product_version = licensed_product.user_product_version %>
+        <div class="card-wrapper">
+          <div class="card-heading">
+            <div class="heading">
+              <div class="icon-heading">
+                <%= image_tag 'product-icon.svg', alt: 'Product' %>
+                <h3><%= product_name_with_type(user_product_version.product) %></h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-block">
+            <div class="purchase-wrapper">
+              <div class="purchase-text licensee-text">
+                <div class="text">
+                  <% if user_product_version.expired? && !current_user.credit_card? %>
+                    <strong>Subscription Expired. Please contact Brentmark at <a href="mailto:<%= SALE_EMAIL %>">sales@brentmark.com</a>, if you would like to renew your subscription.</strong>
+                  <% else %>
+                    <strong>Subscription ends: <%= format_date(user_product_version.expiry) %></strong>
+                  <% end %>
+                  <div>You are assigned to <span class="font-bold">1 License</span> for this product.</div>
+                </div>
+                <span class="right-btn">
+                  <% product = user_product_version.product %>
+                  <% if show_licensed_product_action_btn?(user_product_version) %>
+                    <% if product.web_app? && product.link.present? %>
+                      <%= render 'web_product_block', user_product_version: user_product_version %>
+                    <% elsif product.desktop_app? %>
+                      <%= render 'desktop_product_block', user_product_version: user_product_version %>
+                    <% end %>
+                  <% end %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+    <% if @user_product_versions.blank? && @licensed_products.blank? && @memberships.blank? %>
+      <div class="alert alert-info alert-dismissible fade show">
+        <span>You have not purchased anything yet. Return to
+          <strong>
+            <%= link_to root_path do %>
+              <i class="fa fa-shopping-cart"></i>
+              <span>Shop</span>
+            <% end %>
+          </strong>
+        </span>
+      </div>
+    <% end %>
+  </div>
+  <div class="clearfix"></div>
+</div>
+
+<%= render 'shared/subscriptions_modal' %>
+
+<div class="modal fade alert-modal" id="alerts-modal" tabindex="-1" role="dialog" aria-hidden="alert-modal" data-display-alerts="<%= @alerts.present? %>" aria-modal="ture">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-wrapper">
+        <div class="modal-header">
+          <h4 class="modal-title">Brentmark Alerts</h4>
+        </div>
+        <div class="modal-body">
+          <ul>
+            <% @alerts&.each do |alert| %>
+              <li>
+                <b><%= alert.title.upcase %></b>
+                <p class="product-title"><%= alert_product_names(alert) %></p>
+                <p><%= alert.message.html_safe %></p>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <%= link_to 'OKAY', acknowledge_alerts_dashboard_path, remote: true, class: 'btn btn-primary pull-right', data: { dismiss: 'modal' } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="helpModal" tabindex="-1" role="dialog" aria-labelledby="helpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="helpModalLabel">Experiencing technical difficulties with Launch App?</h5>
+      </div>
+
+      <div class="modal-body">
+        <p>We see that you are having an issue accessing <strong id="help-product-title"></strong> when you click on Launch App.</p>
+        <p>Please follow the steps below to allow for pop-ups and/or accept cookies, which will allow you to access this web application.</p>
+        <p>If you are unable to see the following screens in your browser, your browser is likely out of date.
+          We highly suggest that you download and install the latest browser for optimum performance and security.</p>
+        <p>If the problem persists, please contact us at <a href="mailto:support@brentmark.com">support@brentmark.com</a>. Thank you.</p>
+
+        <% if supported_browser? %>
+          <%= render "dashboards/help/#{browser.id.to_s}" %>
+        <% else %>
+          <%= render 'dashboards/help/other' %>
+        <% end %>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="desktopHelpModal" tabindex="-1" role="dialog" aria-labelledby="helpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="desktopHelpModalLabel">Experiencing technical difficulties with Download button?</h5>
+      </div>
+
+      <div class="modal-body">
+        <b>TOPIC:</b><br>
+        The download button does not appear.<br><br>
+        <b>CAUSES:</b><br>
+        <ol>
+          <li>
+            <b>You have already downloaded the file:</b>   The download button will disappear once the file has been downloaded. Our automated system will not show the download button after the file has been downloaded. You can see the download information on your Portal Dashboard under the product. The download button will appear ONE (1) time for each of the following reasons:
+            <ul>
+              <li>
+                Each software product.
+              </li>
+              <li>
+                Each software license.
+              </li>
+              <li>
+                Each newly released software product version.
+              </li>
+            </ul>
+          </li><br>
+          <li>
+            <b>Your product license is unassigned or is not assigned to you.</b> The license may not be assigned to you.
+            <ul>
+              <li>
+                If the <i>"Manage License"</i> button DOES NOT appear, this means that you are not an authorized Admin of the account. The authorized Admin of the account is the only person that can assign a license. Contact your internal IT Admin. 
+              </li>
+              <li>
+                If the <i>"Manage License"</i> button DOES appear, follow these steps to resolve your issue:
+              </li>
+              <ul>
+                <li>
+                  Click on <i>"Manage License"</i>
+                </li>
+                <li>
+                  Make sure that your information (name and email) appear for a license.
+                </li>
+              </ul>
+            </ul>
+          </li><br>
+          <li>
+            <b>Your product license has expired.</b> In this case, you need to make a payment to renew or re-purchase your product license.
+          </li>
+        </ol>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

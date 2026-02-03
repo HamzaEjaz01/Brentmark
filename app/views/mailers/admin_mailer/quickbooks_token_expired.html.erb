@@ -1,0 +1,30 @@
+<div class="bg">
+  <div class="white-bg-notifictaion">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <th>
+            <div class="logo"></div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hello Admin,</td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              The QuickBooks integration authorization has expired on the <strong><%= @environment %></strong> environment.
+            </p>
+            <p>Please reconnect by clicking the link below:</p>
+            <p style="margin: 20px 0;">
+              <%= link_to 'Reconnect QuickBooks', @reconnect_url, style: 'padding: 12px 18px; background-color: #f0ad4e; color: white; text-decoration: none; border-radius: 4px;' %>
+            </p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

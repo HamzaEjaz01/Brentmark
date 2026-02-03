@@ -1,0 +1,86 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= @user.first_name %>,</td>
+        </tr>
+
+        <% if @user.imported %>
+          <tr>
+            <td>
+              <p>Brentmark is proud to announce the release of an online customer portal. This email grants you access to your account. This new tool will allow you easy access of the following features:</p>
+              <ul>
+                <li>Customer account management.</li>
+                <li>Centralized downloads of active licensed products.</li>
+                <li>Auto billing for renewals and new purchases.</li>
+                <li>Integrated access to our new LIVE web applications.</li>
+              </ul>
+            </td>
+          </tr>
+        <% else %>
+          <tr>
+            <td>
+              <p>An administrator has provided you access to the Brentmark Portal.</p>
+            </td>
+          </tr>
+        <% end %>
+
+        <tr>
+          <td><p>To access your portal account, please take note of the following username and temporary password:</p></td>
+        </tr>
+
+        <tr>
+          <td><p><%= link_to new_user_session_url, new_user_session_url %></p></td>
+        </tr>
+
+        <tr>
+          <td>
+            <div>
+              <p>USERNAME or EMAIL: <br> <%= @user.username %> or <%= @user.email %></p>
+            </div>
+          </td>
+        </tr>
+
+
+        <tr>
+          <td>
+            <div>
+              <p>TEMPORARY PASSWORD: <br> <%= @password %></p>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td><p>After you successfully log in with your temporary password, you will be redirected to a screen to change your password to something you will remember.</p></td>
+        </tr>
+
+        <% if @user.imported %>
+          <tr>
+            <td>
+              <p>We thank you for your continued customer loyalty.</p>
+            </td>
+          </tr>
+        <% end %>
+
+        <tr>
+          <td>
+            <p>
+              <%= link_to 'If you experience an issue with accessing your account, please Submit A Support ticket.', 'https://www.brentmark.com/submit-support-ticket/' %>
+            </p>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="f-bold"><p>Thank you and Welcome To Brentmark Portal!</p></td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

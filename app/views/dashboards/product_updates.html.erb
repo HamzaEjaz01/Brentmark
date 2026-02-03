@@ -1,0 +1,38 @@
+<% page_heading "#{@latest_version.name} - Updates" %>
+<% breadcrumbs link_to('Products', root_path),
+               link_to('Dashboard', dashboard_path),
+               link_to(@latest_version.name, 'void:javascript(0)')
+%>
+
+<div class="col-md-offset-4">
+  <div class="text-center mb-5">
+    <h3><%= @latest_version.product.title %> - Updates</h3>
+  </div>
+
+  <p class="text-center"><%= @latest_version.name %></p>
+  <% @latest_version.product_version_attachments.each do |object| %>
+    <div class="text-center">
+      <div>
+        <p><%= object.file_name %> | Size: <%= number_to_human_size(object.attachment.file.size) %></p>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="text-center">
+
+    <span class="desktop_app behave_like_link"
+          data-product="<%= @user_product_version.product.slug %>">
+      Download
+    </span>
+
+    <a type="hidden"
+       target="_blank"
+       class="<%= @user_product_version.product.slug %>"
+       data-version="<%= @latest_version.slug %>"
+       data-type="<%= @user_product_version.product.product_type %>"
+       data-slug="<%= @user_product_version.product.slug %>"
+       data-subscripiton="<%= @user_product_version.id %>">
+    </a>
+
+  </div>
+</div>

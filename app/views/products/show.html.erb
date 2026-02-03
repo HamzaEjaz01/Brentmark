@@ -1,0 +1,120 @@
+<% page_heading @product.title %>
+<%
+  if @product.media?
+    breadcrumb_items = [link_to('Media', media_path)]
+  else
+    breadcrumb_items = [link_to('Products', root_path)]
+    breadcrumb_items << link_to(@product.category.name, root_path(category_id: @product.category_id))
+  end
+  breadcrumb_items << link_to(@product.title, product_path(@product))
+%>
+<%= breadcrumbs(*breadcrumb_items) %>
+
+<% content_for :facebook_content do %>
+  <meta property="og:image" content="<%= @product.image_url %>"/>
+  <meta property="og:title" content="<%= @product.title %>"/>
+  <meta property="og:url" content="<%= product_url(@product) %>"/>
+  <meta property="og:description" content="<%= @product.short_description %>"/>
+<% end %>
+
+<div class="all-products">
+  <ul class="list-product">
+    <li>
+      <% on_sale = @product.on_sale? %>
+      <div class="list-img">
+        <div class="align">
+          <% if current_line_items.present? && @product.id.in?(current_line_items.map(&:product_id)) %>
+            <div class="add-icon"></div>
+          <% end %>
+        </div>
+        <%= link_to image_tag(@product.image_url), class: 'product-img' if @product.image.present? %>
+        <% if on_sale %>
+          <div class='sale-tag'>
+            <div class='tag'>Sale!</div>
+          </div>
+        <% end %>
+      </div>
+      <div class="list-info">
+        <div class="product-content">
+          <div class="product-details">
+            <div class="product-title"><%= product_name_with_type(@product) %></div>
+            <div class="clearfix"></div>
+            <div class="price-rating">
+              <% if on_sale %>
+                <small class='text-muted'><del>$<%= show_product_price(@product) %></del></small>
+                $<%= round_off_price(@product.sales_price) %>
+              <% else %>
+                $<%= show_product_price(@product) %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+        <div class="sep-solid"></div>
+        <div class="description">
+          <%= @product.short_description&.html_safe %>
+        </div>
+        <div class="product-bottom">
+
+          <div class="price-rating current-cart-view">
+            <% product_line_item = product_line_item(@product.id) %>
+            <div class="count-grid float-left qty-input">
+              <%= render 'shared/line_item_quantity', index: 0, line_item: product_line_item, product_id: @product.id %>
+            </div>
+          </div>
+
+          <div class="add-cart-section">
+            <div class="add-to-cart ml-3">
+              <%= render 'show_cart_actions', product_id: @product.id, product_price: @product.price %>
+            </div>
+          </div>
+        </div>
+
+        <% if @product.category %>  
+          <div class="bottom-link">
+            Category: <%= link_to titleize_string(@product.category.name), products_path(category_id: @product.category_id)  %>
+          </div>
+        <% end %>
+      </div>
+    </li>
+  </ul>
+
+  <% if @product.content_types.present? %>
+    <div class="tabs-wrapper">
+      <div role="tabpanel">
+        <ul class="nav nav-tabs" role="tablist">
+          <li role="presentation" class="active">
+            <% @product.ordered_content_types.each_with_index do |content_type, index| %>
+              <%= link_to content_type.title.upcase, "#content_type_#{content_type.id}", aria: { controls: content_type.title }, role: 'tab', data: { toggle: 'tab' }, class: "#{'active' if index == 0} font-weight-bold" %>
+            <% end %>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <% @product.ordered_content_types.each_with_index do |content_type, index| %>
+            <div role="tabpanel" class="tab-pane <%= 'active' if index == 0 %>" id="content_type_<%= content_type.id %>">
+              <h3><%= content_type.title %></h3>
+              <p><%= content_type.content&.html_safe %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Social Share Gem -->
+  <div class="social-share-section">
+    <ul class="social-share">
+      <%= facebook_link(product_url(@product), styles: { section_class: 'facebook', icon_classes: 'fab fa-facebook-f' }) %>
+      <%= twitter_link(product_url(@product), opts: { share_text: @product.title }, styles: { section_class: 'twitter', icon_classes: 'fab fa-twitter' }) %>
+      <%= pinterest_link(product_url(@product), (@product.image_url.present? ? CGI::escape(@product.image_url) : ''), opts: { description: @product.title }, styles: { section_class: 'pinterest', icon_classes: 'link-to-product' }) %>
+      <%= email_link(@product.title, product_url(@product), styles: { section_class: 'mail', icon_classes: 'far fa-envelope' }) %>
+    </ul>
+  </div>
+
+  <div class="related-items">
+    <div class="title">
+      <h3>Related products</h3>
+      <div class="sep-double"></div>
+    </div>
+    <%= render 'shared/products', products: @related_products %>
+  </div>
+</div>

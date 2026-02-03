@@ -1,0 +1,6 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>")
+$('#collapseTwo').html("<%= j render 'checkout/customer_information_partials/customer_information' %>")
+$('#collapseOne').removeClass('show');
+$('#collapseTwo').addClass('show');
+$('.chosen').chosen();

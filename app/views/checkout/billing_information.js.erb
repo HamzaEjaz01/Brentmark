@@ -1,0 +1,16 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>")
+$('#collapseThree').html("<%= j render 'checkout/billing_info_partials/billing_information' %>")
+<% if @user_card.new_record? %>
+  $('#credit-card-section').addClass('show');
+<% end %>
+$('#collapseTwo').removeClass('show');
+$('#collapseThree').addClass('show');
+$('.chosen').chosen();
+$(".billing-input-field").toggle();
+$(document).ready(function(){
+  $('#checkout_same_as_customer_info').click(function(){
+    $(".billing-input-field").toggle();
+  });
+});
+<%= render 'shared/update_cart' %>

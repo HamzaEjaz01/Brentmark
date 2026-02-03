@@ -1,0 +1,93 @@
+<div class="cart-conent-box">
+  <h1 id='cart-view-heading'>You Have <%= cart_line_items_count %> Item(s) In Your Cart</h1>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th class="product-name">Products</th>
+          <th class="product-price">Unit Price</th>
+          <th class="product-quantity">Quantity</th>
+          <th class="product-subtotal">Total Price</th>
+          <th class="product-remove">&nbsp;</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% current_line_items.each_with_index do |line_item, index| %>
+          <tr>
+            <td class="product-name">
+              <span class="product-thumbnail">
+              <% if line_item.product_image.present? %>
+                <%= image_tag line_item.product_image.url %></span>
+              <% else %>
+                <a href="#"><%= image_tag 'book.jpg', alt: 'Book' %></a>
+              <% end %>
+              </span>
+              <div class="product-info"><a href="<%= product_path(line_item.product)%>"><%= line_item_text(line_item).html_safe %></a></div>
+            </td>
+            <td class="product-price">
+              <% if line_item.coupon_code.present? && line_item.product_id.in?(line_item.coupon_code.product_ids) %>
+                <small class='text-muted'><del>$<%= round_off_price(line_item.product_price) %></del></small>
+                $<%= round_off_price(line_item.coupon_discount) %>
+              <% else %>
+                $<%= round_off_price(line_item.product_price) %>
+              <% end %>
+            </td>
+            <td class="product-quantity">
+              <div class="count-grid">
+                <%= render 'shared/line_item_quantity', index: index, line_item: line_item, product_id: line_item.product_id %>
+              </div>
+            </td>
+            <td class="product-subtotal" id="line-item-total-price-<%=index%>">$<%= round_off_price(line_item_total_quantity_price(line_item)) %></td>
+            <td class="product-remove">
+              <%= link_to remove_from_cart_cart_path(id: line_item.product_id, page: 'show_cart'), remote: true do %>
+                <i class="fa fa-times"></i>
+              <% end %>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="cart-collaterals">
+  <%# if user_signed_in? %>
+    <div class="shipping-coupon box">
+      <h2><%=current_cart&.coupon_code&.present? ? "'#{current_cart.coupon_code.code}' Discount Code applied" : "Have A Promotional Code?"%></h2>
+      <div class="apply-coupon">
+        <%unless current_cart&.coupon_code%>
+          <%= form_with url: coupon_verification_checkout_index_path, method: :patch, id: "coupon-code-form" do |form| %>
+            <%= form.text_field :coupon_code, placeholder: "Coupon Code", class: 'form-control' %>
+            <%= form.hidden_field :page, value: "view_cart"%>
+            <%= form.submit 'APPLY Coupon', class: 'btn-primary'%>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <%# end %>
+  <div class="cart_totals box">
+    <h2>Cart Totals</h2>
+    <div class="table-responsive">
+      <table>
+        <tbody>
+          <tr>
+            <td>Sub-Total</td>
+            <td class="total text-right" id="cart-sub-total"><strong>$<%= round_off_price(current_cart.total_price(false)) %></strong></td>
+          </tr>
+          <tr>
+            <td>Total <strong id="total-items"><%= current_line_items.sum(:quantity) %> Item(s)</strong></td>
+            <td class="total text-right" id="cart-total"><strong>$<%= round_off_price(current_cart.total_price) %></strong></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>
+              <div class="proceed-checkout float-right mt-4">
+                <%= link_to 'PROCEED TO CHECKOUT', checkout_index_path, class: 'btn btn-primary', id: 'proceed-checkout-button', data: { turbolinks: false } %>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

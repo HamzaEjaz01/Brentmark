@@ -1,0 +1,62 @@
+<ul class='grid'>
+  <% products.each do |product| %>
+    <% next if product.respond_to?(:is_fake) && product.is_fake %>
+    <% next if show_product?(product) %>
+
+    <% on_sale = product.on_sale? %>
+    <% icon_name = fetch_category_icon_name(product.category) %>
+
+    <li>
+      <% if current_line_items.present? && product.id.in?(current_line_items.map(&:product_id)) %>
+        <div class="add-icon"></div>
+      <% end %>
+      <%= link_to image_tag(product.image_url), product, class: 'product-img' if product.image.present? %>
+      <% if icon_name.in?(Category::DEFAULT_LIST) %>
+        <div class="list-icon"><%= image_tag "#{icon_name}.svg" %></div>
+      <% end %>
+
+      <div class="shop-pro-title">
+        <h6><%= display_product_type(product.product_type) %></h6>
+        <h3><%= link_to product.title, product %></h3>
+        <div class="price-rating">
+          <% if on_sale %>
+            <small class='text-muted'>
+              <del>$<%= show_product_price(product) %></del>
+            </small>
+
+            $<%= round_off_price(product.sales_price) %>
+
+            <div class='sale-tag'>
+              <div class='tag'>Sale!</div>
+            </div>
+          <% else %>
+            $<%= show_product_price(product) %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class='product-content'>
+        <div class='product-details'></div>
+        <div class='product-bottom'>
+          <div class='sep-solid'></div>
+          <div class='btn-container'>
+            <div class='cart cart-actions-product-<%= product.id %>'>
+              <% action = add_to_cart_cart_path(product_id: product.id, price: product.price, index: 0) %>
+              <%= link_to action, id: "add-to-cart-button", method: :post, remote: true do %>
+                <i class="fas fa-shopping-cart"></i>
+                <span>Add to cart</span>
+              <% end %>
+            </div>
+
+            <div class='detail d-flex justify-content-end'>
+              <%= link_to product do %>
+                <i class='fas fa-list-ul'></i>
+                <span>Details</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </li>
+  <% end %>
+</ul>

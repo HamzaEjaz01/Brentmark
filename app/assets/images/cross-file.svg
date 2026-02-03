@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="70" viewBox="0 0 34 70">
+  <g fill="none" fill-rule="evenodd">
+    <rect width="32" height="32" x="1" y="1" fill="#FFF" stroke="#FF3753" stroke-width="1.5" rx="16"/>
+    <rect width="32" height="32" x="1" y="37" fill="#FF3753" stroke="#FF3753" stroke-width="1.5" rx="16"/>
+    <g fill="#FF3753" transform="rotate(45 3.343 22.657)">
+      <rect width="2" height="18" x="8"/>
+      <rect width="2" height="18" x="8" transform="rotate(90 9 9)"/>
+    </g>
+    <g fill="#FFF" transform="rotate(45 -40.113 40.657)">
+      <rect width="2" height="18" x="8"/>
+      <rect width="2" height="18" x="8" transform="rotate(90 9 9)"/>
+    </g>
+  </g>
+</svg>

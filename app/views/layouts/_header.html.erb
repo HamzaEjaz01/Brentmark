@@ -1,0 +1,185 @@
+<div class='top-header'>
+  <div class="social-area">
+    <div class="social-links">
+      <% social_links.each do |social_link| %>
+        <%= link_to social_link[:url], target: '_blank', data: { toggle: 'tooltip', placement: 'bottom' }, title: social_link[:title] do %>
+          <i class="fab fa-<%= social_link[:fa_icon] %>"></i>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="right-area">
+    <div class="add-cart">
+      <div class="dropdown">
+        <button id="cart-dropdown" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i class="fas fa-shopping-cart"></i>
+          <span class='cart-item-total'>
+            <%= cart_items_total_label %>
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <span class='current-cart-hover-view dropdown-menu active'>
+          <%= render 'carts/cart_hover_view' %>
+        </span>
+      </div>
+    </div>
+
+    <% if user_signed_in? %>
+      <div class="my-account-dropdown">
+        <div class="dropdown">
+          <button id="my-dropdown" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-redirect-path="<%= user_signed_in? ? profile_path : 'javascript:void(0)' %>">
+            <span>My Account</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="dropdown-menu" aria-labelledby="my-dropdown">
+            <% if user_signed_in? %>
+              <% if true_user.admin? %>
+                <%= link_to bpanel_users_path, class: 'dropdown-item' do %>
+                  <i class="fas fa-users-cog"></i>
+                  <span>Admin Panel</span>
+                <% end %>
+              <% end %>
+
+              <% if current_user.client? %>
+                <%= link_to dashboard_path, class: 'dropdown-item' do %>
+                  <i class="fa fa-th"></i>
+                  <span>Dashboard</span>
+                <% end %>
+
+                <%= link_to media_path, class: 'dropdown-item' do %>
+                  <i class="fas fa-video"></i>
+                  <span>Video Library</span>
+                <% end %>
+              <% end %>
+
+              <%= link_to profile_path, class: 'dropdown-item' do %>
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+              <% end %>
+
+              <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item' do %>
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<nav class="navbar custom-navbar navbar-expand-lg navbar-light bg-light" id='client-custom-navbar'>
+  <%= link_to '', WP_SITE_URL, id: 'client-side-logo', class: 'navbar-brand' %>
+  <span class="d-lg-none d-sm-block mobile-cart">
+    <%= render 'layouts/nav_cart_mobile' %>
+  </span>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+      <% if true_user.present? && true_user.admin? %>
+        <li class="nav-item admin-panel">
+          <%= link_to 'Admin Panel', bpanel_users_path, class: 'nav-link' %>
+        </li>
+      <% end %>
+
+      <li class="nav-item services dropdown">
+        <a class="nav-link dropdown-toggle" href="<%= WP_SITE_URL + 'about-us/' %>" id="navbarDropdown" role="button" aria-haspopup="true" aria-expanded="false">
+          About
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <%= link_to 'About', "#{WP_SITE_URL}/about-us", class: 'dropdown-item' %>
+          <%= link_to 'Museum & Archives', "#{WP_SITE_URL}/museum-and-archives/", class: 'dropdown-item' %>
+          <%= link_to 'Partners', "#{WP_SITE_URL}/about/partners", class: 'dropdown-item' %>
+          <%= link_to 'Contact', "#{WP_SITE_URL}/contact", class: 'dropdown-item' %>
+        </div>
+      </li>
+
+
+      <li class="nav-item services dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Services
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <%= link_to 'Webinars', "#{WP_SITE_URL}/services/speaking", class: 'dropdown-item' %>
+          <%= link_to 'Consulting', "#{WP_SITE_URL}/services/consulting", class: 'dropdown-item' %>
+          <%= link_to 'Speaking', "#{WP_SITE_URL}/services/keynote-speaking", class: 'dropdown-item' %>
+        </div>
+      </li>
+
+    <!-- End Mobile -->
+    <li class="nav-item services dropdown">
+      <%= link_to "Products", products_path, class: "nav-link" %>
+    </li>
+
+    <li class="nav-item services dropdown">
+      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Resources
+      </a>
+      <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+        <%= link_to 'Updates', "#{WP_SITE_URL}/software-updates", class: 'dropdown-item' %>
+        <%= link_to 'Events', "#{WP_SITE_URL}/events/", class: 'dropdown-item' %>
+        <%= link_to 'News', "#{WP_SITE_URL}/latestnews", class: 'dropdown-item' %>
+        <%= link_to 'Recommended Reading', "#{WP_SITE_URL}/recommended-reading/", class: 'dropdown-item' %>
+        <%= link_to 'Resource Materials', "#{WP_SITE_URL}/resource-materials", class: 'dropdown-item' %>
+        <%= link_to '§7520 Rates', "#{WP_SITE_URL}/§7520-rates", class: 'dropdown-item' %>
+        <%= link_to 'AFRs', "#{WP_SITE_URL}/afr-rates", class: 'dropdown-item' %>
+      </div>
+    </li>
+
+    <li class="nav-item services dropdown">
+      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        Support
+      </a>
+      <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+        <%= link_to 'Submit Support Ticket', "#{WP_SITE_URL}/submit-support-ticket/", class: 'dropdown-item' %>
+        <%= link_to 'Ask The Experts!', "#{WP_SITE_URL}/ask-the-experts/", class: 'dropdown-item' %>
+        <%= link_to 'FAQs', "#{WP_SITE_URL}/faqs", class: 'dropdown-item' %>
+        <%= link_to 'Video Tutorials', "#{WP_SITE_URL}/faq_category/video-tutorials", class: 'dropdown-item' %>
+      </div>
+    </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="<%= WP_SITE_URL %>?dr=true">Request Demo</a>
+      </li>
+
+      <li class="nav-item request-demo">
+        <%= link_to 'Client Portal', new_user_session_path, class: 'btn btn-primary', data: { turbolinks: false } %>
+      </li>
+      <!-- For Desktop cart -->
+      <span class="d-lg-block d-none">
+        <%= render 'layouts/nav_cart' %>
+      </span>
+    <!-- For Desktop cart -->
+    </ul>
+  </div>
+</nav>
+<div class="page-title-bar" id='client-page-title-bar'>
+  <%= page_heading %>
+  <span class="d-lg-block d-none"><%= breadcrumbs %></span>
+</div>
+
+
+<script>
+$( '.dropdown-menu .dropdown-toggle' ).on('click', function() {
+    var $el = $(this);
+    var $parent = $el.offsetParent(".dropdown-menu");
+    if (!$el.next().hasClass("show")) {
+        $el.parents('.dropdown-menu').first().find(".show").removeClass("show");
+    }
+    $el.next(".dropdown-menu").toggleClass("show").parent("li").toggleClass("show");
+    $el.parents("li.nav-item.dropdown.show").on("hidden.bs.dropdown", function () {
+        $(".dropdown-menu .show").removeClass("show");
+    });
+    if (!$parent.parent().hasClass("navbar-nav")) {
+        $el.next().css({"top":$el[0].offsetTop,"left":$parent.outerWidth()});
+    }
+    return false;
+});
+</script>

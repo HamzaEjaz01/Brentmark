@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <style>
+      .bg {
+        font-size: 14px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: black;
+        background: #f8f8f8;
+        margin: 0px;
+        padding: 70px 0px;
+      }
+      .name-space {
+        padding-bottom: 15px !important;
+      }
+      .bg a {
+        color: #3296cb;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .bg a:hover {
+        color: #5aabd6;
+      }
+      .white-bg {
+        background: white;
+        border-radius: 0px;
+        border-top: 4px solid #43bee9;
+        border-left: 1px solid #ebebeb;
+        border-right: 1px solid #ebebeb;
+        border-bottom: 1px solid #ebebeb;
+        max-width: 600px;
+        padding: 30px 0px 0px 0px;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto;
+      }
+       .white-bg-notifictaion {
+        background: white;
+        border-radius: 0px;
+        border-top: 4px solid #43bee9;
+        border-left: 1px solid #ebebeb;
+        border-right: 1px solid #ebebeb;
+        border-bottom: 1px solid #ebebeb;
+        max-width: 800px;
+        padding: 30px 0px 0px 0px;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto;
+      }
+      .white-bg p {
+        margin: 10px 0px;
+        line-height: 20px;
+        display: inline-block;
+      }
+      .logo {
+        background: url("<%= Rails.application.credentials[Rails.env.to_sym][:domain] %>images/mail-logo.png");
+        background-size: 70px;
+        height: 90px;
+        width:70px;
+        margin:0px auto 15px auto;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .curator-logo {
+        background: url("<%= Rails.application.credentials[Rails.env.to_sym][:domain] %>images/curator-logo.png");
+        background-size: 200px;
+        height: 90px;
+        margin:0px auto 15px auto;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .bg table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .bg table tr td {
+        padding: 0px 40px;
+      }
+      .bg table tr td.f-bold {
+        font-weight: bold;
+      }
+      .bg table tr td .chnage-btn {
+        display: flex;
+        justify-content: center;
+      }
+      .bg table tr td .chnage-btn a {
+        border-radius: 100px;
+        color: white;
+        font-size: 14px;
+        padding: 15px 20px;
+        text-decoration: none;
+        background: #5aabd6;
+        display: inline-block;
+        margin: 0 auto;
+      }
+      .bg table tr td button a:hover {
+        background: #3296cb;
+        color: white;
+      }
+      .bg table tr td ul {
+        margin: 0px;
+        line-height: 20px;
+      }
+      .bg table tr td.copyright {
+        padding: 15px 40px;
+      }
+      .copyright {
+        text-align: center;
+        font-size: 11px;
+        background: #282a2b;
+        margin-top: 20px;
+        display: block;
+      }
+      .copyright a {
+        font-size: 11px;
+      }
+      .copyright p {
+        margin: 0px;
+        line-height: 18px;
+        color: white;
+      }
+      .mt-0 {
+        margin-top: 0px !important;
+      }
+      .mb-1 {
+        margin-bottom: 15px !important;
+      }
+      .pt-0 {
+        padding-top: 0px !important;
+      }
+      .pb-0 {
+        padding-bottom: 0px !important;
+      }
+      .clear {
+        clear: both;
+      }
+    </style>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>

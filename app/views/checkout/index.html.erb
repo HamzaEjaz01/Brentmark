@@ -1,0 +1,77 @@
+<% page_heading 'Checkout' %>
+<% breadcrumbs link_to('Products', root_path), link_to('Checkout', checkout_index_path) %>
+
+<div id="checkout-form">
+  <div class="admin-cart-wrapper">
+    <div class='current-cart-view'>
+      <% if current_line_items.size > 0 %>
+        <!-- Accordion -->
+        <div id="accordion" role="tablist" aria-multiselectable="true">
+          <div class="card">
+            <div class="card-header" role="tab" id="headingOne">
+              <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true"
+                aria-controls="collapseOne">
+                <div class="heading">
+                  <%= image_tag 'summary-detail.svg' %> <h3>Order Summary</h3>
+                </div>
+              </a>
+            </div>
+            <div id="collapseOne" class="collapse show" role="tabpanel" aria-labelledby="headingOne">
+              <div id="checkout-order-history-stack">
+                <%= render 'checkout/order_summary_partials/order_summary' %>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header" role="tab" id="headingTwo">
+              <a id='collapseTwoButton' class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false"
+                aria-controls="collapseTwo">
+                <div class="heading customer-info">
+                  <%= image_tag 'user-profile-icon.svg' %> <h3>Customer Information</h3>
+                </div>
+              </a>
+            </div>
+            <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo"></div>
+          </div>
+          <div class="card">
+            <div class="card-header" role="tab" id="headingThree">
+              <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false"
+                aria-controls="collapseThree">
+                <div class="heading">
+                  <%= image_tag 'payment-information.svg' %> <h3>Payment Information</h3>
+                </div>
+              </a>
+            </div>
+            <div id="collapseThree" class="collapse payment-section" role="tabpanel" aria-labelledby="headingThree">
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" role="tab" id="headingFour">
+              <a class="collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false"
+                aria-controls="collapseFour">
+                <div class="heading confirmation">
+                  <%= image_tag 'confirm.svg' %> <h3>Confirmation</h3>
+                </div>
+              </a>
+            </div>
+            <div id="collapseFour" class="collapse" role="tabpanel" aria-labelledby="headingFour">
+            </div>
+          </div>
+        </div>
+        <!-- Accordion -->
+      <% else %>
+        <div class="custom-container">
+          <div class="cart-empty">
+            <div class="empty-text">Your cart is currently empty.</div>
+            <div class="return-link">
+              <%= link_to products_path do %>
+                <span> <i class="fa fa-shopping-cart"></i> Return to shop</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+  </div>
+</div>
+</div>

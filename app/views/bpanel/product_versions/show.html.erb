@@ -1,0 +1,57 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Product Version</h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', [:bpanel, :product_versions], class: 'btn btn-primary' %>
+    <%= link_to 'Manage Versions', edit_bpanel_product_path(@product_version.product_id, anchor: 'product-versions'), class: 'btn btn-primary' %>
+  </div>
+</div>
+<div class="admin-show-page">
+  <div class="show-grid">
+    <div class="grid-row">
+      <div>
+        <div class="label">Version Name</div>
+        <div class="user-info"><%= titleize_string(@product_version.name) %></div>
+      </div>
+      <div>
+        <div class="label">Version Number</div>
+        <div class="user-info"><%= titleize_string(@product_version.version) %></div>
+      </div>
+    </div>
+    <div class="grid-row">
+      <div>
+        <div class="label">Product Name</div>
+        <div class="user-info"><%= @product_version.product.title %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="admin-main-heading">
+  <div class="main-heading mt-5"><h2>Versions Files</h2></div>
+</div>
+<div class="admin-show-page">
+  <table class="admin">
+    <thead class="thead-dark">
+      <tr>
+        <th>File</th>
+        <th>Link</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @product_version.product_version_attachments.each do |file| %>
+        <tr>
+          <td>
+            <%= titleize_string(file.file_name) %>
+          </td>
+
+          <td>
+            <%= link_to file.attachment.url, data: { toggle: 'tooltip' }, title: 'Open File', target: :_blank do %>
+              <i class="fas fa-file-export"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

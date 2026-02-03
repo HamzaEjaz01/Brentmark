@@ -1,0 +1,9 @@
+<div id='invoice-link-icon'>
+  <% if show_invoice_link_icon?(item) %>
+    <span data-toggle='modal' data-target='#invoice-link-modal'>
+      <%= link_to edit_order_history_path(item), remote: true, data: { toggle: 'tooltip' }, title: 'Add Invoice Link' do %>
+        <i class="fas fa-link"></i>
+      <% end %>
+    </span>
+  <% end %>
+</div>

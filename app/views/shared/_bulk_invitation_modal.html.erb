@@ -1,0 +1,20 @@
+<div>
+  <p>
+    Please note that by clicking yes the emails to the followings users will be triggered.</br>
+    Please note that this may take time depending on the number of emails.
+  </p>
+  <p>Total Invitation to be sent: <%= emails.size %></p>
+  <ul class="email-sent">
+    <% emails.each do |email| %>
+      <li><%= email %></li>
+    <% end %>
+  </ul>
+  <div class='clearfix mb-3'></div>
+  <div class='clearfix mb-3'></div>
+  <div class='row'>
+    <div class="bulk-btns">
+      <%= button_to 'No', '#', 'data-dismiss': "modal", class: 'swal2-confirm swal2-styled' %>
+      <%= link_to 'Yes', 'javascript:void(0)', class: 'submit-filter-form swal2-confirm swal2-styled', id: 'send-bulk-invitation-btn', data: { url: send_bulk_invitation_bpanel_user_product_versions_path(resend_invitation: params[:resend_invitation]),ajax: 'true' } %></div>
+    </div>
+  </div>
+</div>

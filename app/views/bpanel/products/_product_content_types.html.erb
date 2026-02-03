@@ -1,0 +1,27 @@
+<% if product.content_types.present? %>
+  <div class="admin-main-heading">
+    <div class="main-heading mt-5"><h2>Content Types</h2></div>
+  </div>
+
+  <div class="admin-show-page">
+    <div class="tabs-wrapper">
+      <div role="tabpanel">
+        <ul class="nav nav-tabs" role="tablist">
+          <li role="presentation" class="active">
+            <% product.ordered_content_types.each_with_index do |content_type, index| %>
+              <%= link_to content_type.title.upcase, "#content_type_#{content_type.id}", aria: { controls: content_type.title }, role: 'tab', data: { toggle: 'tab' }, class: "#{'active' if index == 0} font-weight-bold" %>
+            <% end %>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <% product.ordered_content_types.each_with_index do |content_type, index| %>
+            <div role="tabpanel" class="tab-pane <%= 'active' if index == 0 %>" id="content_type_<%= content_type.id %>">
+              <h3><%= content_type.title %></h3>
+              <p><%= content_type.content&.html_safe %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

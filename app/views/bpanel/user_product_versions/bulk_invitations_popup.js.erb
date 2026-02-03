@@ -1,0 +1,2 @@
+$('.modal-body').html("<%= j render 'shared/bulk_invitation_modal', emails: @user_emails %>")
+$('.modal-title').html('Are you sure you want to <%= params[:resend_invitation] == 'true' ? 're': '' %>send invitation emails?')

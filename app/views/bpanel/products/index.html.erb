@@ -1,0 +1,81 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Products</h1>
+    <small>(<%= page_entries_info(@products) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="search-table">
+      <%= form_with url: [:bpanel, :products], class: 'form-inline', id: 'search-form', local: true, method: :get do |f| %>
+        <div class="input-group">
+          <%= select_tag 'filter[category_id]', options_for_select(@categories, params.fetch(:filter, {})[:category_id]), include_blank: 'Category', class: 'search-filters form-control mr-2' %>
+          <%= select_tag 'filter[status]', options_from_collection_for_select(Product::PRODUCT_STATUSES, :actual_value, :display_value,
+              params.fetch(:filter, {})[:status]), include_blank: 'Status', class: 'search-filters form-control mr-2' %>
+          <%= f.label :term, class: 'sr-only', for: 'term' %>
+          <%= f.text_field :term, class: 'form-control mr-2', placeholder: 'Search Products', id: 'term', value: params[:term] %>
+          <div class="input-group-append">
+            <%= f.submit 'Search', class: 'btn btn-primary' %>
+          </div>
+          <%= link_to 'Clear Filter', bpanel_products_path, class: 'ml-2 btn btn-primary clear-filter' %>
+        </div>
+      <% end %>
+    </div>
+    <div class="import-btn"><%= link_to '', 'javascript:void(0)', class: 'export-csv', data: { url: export_csv_bpanel_products_path, toggle: 'tooltip', placement: 'top' }, title: 'Export CSV' %></div>
+    <div class="del-btn"><%= link_to '', 'javascript:void(0)', class: 'swal', data: { swal_msg: 'Are you sure you wish to delete these products.', swal_source: 'bulk-products-delete-submit-btn', toggle: 'tooltip', placement: 'top' }, title: 'Bulk Delete' %></div>
+    <div class="add-pro-btn "><%= link_to '', new_bpanel_product_path, data: { toggle: 'tooltip', placement: 'top' }, title: 'Create Product' %></div>
+  </div>
+</div>
+<%= form_with url: destroy_all_bpanel_products_path, local: true, id: 'bulk-operations-form' do |f| %>
+  <table class="admin">
+    <thead class="thead-dark">
+      <tr>
+        <th class="check-all"><input type='checkbox' id='select-all-rows'></th>
+        <th>Title</th>
+        <th>Onboarding Price</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Product Type</th>
+        <th>Active / Inactive</th>
+        <th colspan="1">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody id="items-list" class="sortable" data-url="<%= sort_bpanel_products_path %>">
+      <% @products.each do |product| %>
+        <tr data-id="<%= product.id %>">
+          <td><%= check_box_tag 'product[ids][]', product.id, false, class: 'bulk-export-checkbox' %></td>
+          <td><%= titleize_string(product.title) %></td>
+          <td>$<%= round_off_price(product.publication? ? product.renewal_price : product.on_boarding_price) %><%= [' (', round_off_price(product.renewal_price), ')'].join if product.desktop_app? || product.web_app? || product.membership? %></td>
+          <td><%= titleize_string(product.category.name) %></td>
+          <td><%= titleize_string(product.status) %></td>
+          <td><%= titleize_string(product.product_type) %></td>
+          <td><%= product.is_active? ? 'Active' : 'Inactive' %></td>
+          <td class="nowrap">
+            <div class="icon-grid">
+              <% if product.is_active? %>
+                <%= link_to bpanel_product_path(product), data: { toggle: 'tooltip', placement: 'top' }, title: 'View Details' do %>
+                  <i class="fas fa-eye"></i>
+                <% end %>
+                <%= link_to edit_bpanel_product_path(product), data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Product' do %>
+                  <i class="fas fa-pencil-alt"></i>
+                <% end %>
+
+                <%= link_to deactivate_bpanel_product_path(product), data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to make this product inactive?' }, title: 'Make Product Inactive', class: 'swal', method: :patch do %>
+                  <i class="far fa-trash-alt"></i>
+                <% end %>
+              <% else %>
+                <%= link_to activate_bpanel_product_path(product), data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you would like to restore this product?', confirm_btn_txt: 'Yes, restore.', confirm_btn_color: '#007bff' }, title: 'Restore Product', class: "swal", method: :patch do %>
+                  <i class="fas fa-undo"></i>
+                <% end %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<%= f.submit id: 'bulk-products-delete-submit-btn', class: 'd-none' %>
+
+  <ul class="pagination">
+    <%= paginate @products %>
+  </ul>
+<% end %>

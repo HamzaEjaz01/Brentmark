@@ -1,0 +1,17 @@
+<% if resource.errors.blank? %>
+  <% path = params[:user][:from_curator] ? memberships_path : root_path %>
+  window.location.href = "<%= path %>"
+<% else %>
+  $('#app-spinner').addClass('d-none');
+  $('.user-sessions').show();
+
+  grecaptcha.reset(SignUpWidget);
+  $('#portal-policy-section').html('');
+  $('#portal-policy-section').removeClass('container');
+  $('#footer').html("<%= j render 'layouts/footer' %>");
+  <% if resource.present? %>
+    $('#sign-up-errors p').html("<%= j render 'shared/errors', object: resource %>");
+  <% end %>
+
+  window.scrollTo(0, document.body.scrollHeight);
+<% end %>

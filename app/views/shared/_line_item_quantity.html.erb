@@ -1,0 +1,16 @@
+<div class="qty">
+  <%= form_with(url: update_line_item_quantity_cart_path, method: :patch, id: "quantity-#{index}") do |f| %>
+    <div class='form-group'>
+      <%= f.hidden_field :index, value: index %>
+      <%= f.hidden_field :product_id, value: product_id %>
+      <%= f.hidden_field :cart_id, value: current_cart&.id %>
+      <% read_only, is_publication_or_media, is_membership = show_add_to_cart?(product_id) %>
+      <% if is_publication_or_media %>
+        <% product = Product.find(product_id)  %>
+        <%= f.number_field :quantity, { value: line_item&.quantity || 0, class: 'form-control quantity-field', min: 1, id: "line_item_quantity_#{index}", "data-quantity": "#{index}", readonly: !read_only, data: { toggle: 'tooltip' }, title: "Only 1 #{product&.product_type} can be purchased."} %>
+      <% else %>
+        <%= f.number_field :quantity, { value: line_item&.quantity || 0, class: 'form-control quantity-field', min: 1, id: "line_item_quantity_#{index}", "data-quantity": "#{index}", readonly: !read_only } %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

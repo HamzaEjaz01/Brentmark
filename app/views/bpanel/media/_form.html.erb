@@ -1,0 +1,165 @@
+<%= render 'shared/errors', object: product %>
+
+<%= form_with(model: product, url: url, local: true, class: 'parsley-form show-spiiner-on-submit') do |form| %>
+  <%= form.fields_for :media do |media_form| %>
+    <%= form.hidden_field :product_type, value: "media" %>
+
+    <div class="row">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= media_form.label :media_type %>
+          <%= media_form.select :media_type, options_from_collection_for_select(Media::MEDIA_TYPES, :actual_value, :display_value, product.media.media_type), { include_blank: 'Select Media Type' }, { class: 'form-control', required: true } %>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= form.label :status %>
+          <%= form.select :status, options_from_collection_for_select(Product::MEDIA_STATUSES, :actual_value, :display_value, product.status), { include_blank: 'Select Status' }, { class: 'form-control', required: true } %>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= form.label :title %>
+          <%= form.text_field :title, class: 'form-control', required: true, data: { parsley_maxlength: 60 } %>
+          <small class='float-right'>60 characters</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= media_form.label :access_type %>
+          <%= media_form.select :access_type, options_from_collection_for_select(Media::ACCESS_TYPES, :actual_value, :display_value, product.media.access_type), { include_blank: 'Select Access Type' }, { class: 'form-control', required: true } %>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4" id="renewal-section">
+        <div class="form-group">
+          <%= form.label :renewal_price, 'Original Price (One-Time)' %>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text">$</span>
+            </div>
+            <%= form.text_field :renewal_price, class: 'form-control number-field', required: true, step: :any, value: round_off_price(form.object.renewal_price) || '0.00' %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class='row' id="sale-price-section">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= form.label :sales_price, 'Sale Price' %>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text">$</span>
+            </div>
+            <%= form.text_field :sales_price, class: 'form-control number-field', step: :any %>
+          </div>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 schedule-dates">
+        <div class="form-group">
+          <%= form.label :from %>
+          <%= form.text_field :sale_start_date, class: 'form-control linked-picker-start-date date-picker', autocomplete: 'off', placeholder: 'From... MM-DD-YYYY' %>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3 schedule-dates">
+        <div class="form-group">
+          <%= form.label :to %>
+          <%= form.text_field :sale_end_date, class: 'form-control linked-picker-end-date date-picker', autocomplete: 'off', placeholder: 'To... MM-DD-YYYY', value: form.object.sale_end_date&.strftime('%m-%d-%Y') %>
+        </div>
+      </div>
+      <div class="schedule-link">
+        <label class="empty" for=""></label>
+        <%= link_to 'Schedule', 'javascript:void(0)', id: 'schedule', class: '' %>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="mb-4">
+          <div class="form-group">
+            <%= media_form.label :products %>
+            <%= media_form.select :product_ids, @associated_products, {}, { class: 'form-control coupon-products-chosen', multiple: true } %>
+          </div>
+
+          <button type="button" class="chosen-toggle select">Select all</button>
+          <button type="button" class="chosen-toggle deselect">Deselect all</button>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="mb-4">
+          <div class="form-group">
+            <%= media_form.label :media_categories %>
+            <%= media_form.select :media_category_ids, @media_categories, {}, { class: 'form-control coupon-products-chosen', multiple: true, required: true } %>
+          </div>
+
+          <button type="button" class="chosen-toggle select">Select all</button>
+          <button type="button" class="chosen-toggle deselect">Deselect all</button>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div class="form-group">
+          <%= form.label :acronym %>
+          <%= form.text_field :acronym, class: 'form-control', required: true %>
+          <small class='d-block'>Maximum 8 characters are allowed without space Like "LIVECHAR or liveChar"</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 product-image-field">
+        <div class="input-group thumbnail-error">
+          <div class="input-group-prepend">
+            <span class="input-group-text">Thumbnail</span>
+          </div>
+          <div class="custom-file">
+            <%= form.file_field :image, class: 'custom-file-input image-label', data: { parsley_max_file_size: fetch_max_image_size(ImageUploader) / 1024, parsley_file_extension: whitelist_image_types(ImageUploader).join(','), parsley_errors_container: '.thumbnail-error' }, accept: fetch_accepted_mimetypes(ImageUploader, 'image'), required: form.object.image.blank? %>
+            <%= form.label :image, fetch_image_label(form.object.image), class: 'custom-file-label', id: 'product-image-label' %>
+            <%= form.hidden_field :image_cache %>
+          </div>
+        </div>
+        <small class='d-block'>
+          Allowed Extensions: <%= fetch_allowed_extensions(ImageUploader) %>
+        </small>
+
+        <small class='d-block'>
+          Maximum File Size: <%= number_to_human_size(fetch_max_image_size(ImageUploader)) %>
+        </small>
+
+        <small class='d-block mb-2'>
+          Note: Please try to include an image of the extensions, approximately 355x220 pixels in size.
+        </small>
+      </div>
+
+      <%= render 'media_file_field', media_form: media_form, field_name: :file, error_class: 'file_1_errors', required: media_form.object.file.blank? && media_form.object[:file].nil?, div_id: 'file-1-section' %>
+
+      <%= render 'media_file_field', media_form: media_form, field_name: :file_2, error_class: 'file_2_errors', required: false, div_id: 'file-2-section' %>
+    </div>
+
+    <div class="row" id="bundled-toggle-section">
+      <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+        <div id="toggles" class="form-group notify-toggle">
+          <%= media_form.check_box :bundled, checked: media_form.object.bundled?, class: 'ios-toggle checkbox' %>
+          <label for='product_media_attributes_bundled' class="checkbox-label label-text" data-off="Bundled Video?" data-on="Bundled Video?"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-4 ck-editor m-t-8">
+      <div class="card-header"><%= form.label :short_description, 'Short Description' %></div>
+      <div class="card-body">
+        <%= form.text_area :short_description, class: 'form-control tinymce', data: { parsley_maxlength: 200, parsley_errors_container: '.card-body' } %>
+        <small class='float-right'>200 characters</small>
+      </div>
+    </div>
+
+    <div class="actions mt-5">
+      <%= link_to 'Back', request.referrer, class: 'btn btn-primary' %>
+      <%= form.submit(form.object.persisted? ? 'Update Media' : 'Create Media', class: 'btn btn-primary') %>
+    </div>
+  <% end %>
+<% end %>

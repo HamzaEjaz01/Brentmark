@@ -1,0 +1,15 @@
+<div class="dashboard-pro-wrapper">
+  <div class="dashboard-content toggle-wrapper">
+    <div class="card-wrapper">
+      <div class="card-heading">
+        <div>
+          <h3><%= @notification.subject %></h3>
+        </div>
+      </div>
+      <div class="card-block">
+        <%= @notification.message.html_safe %>
+        <div class='notification-publish'><%= notification_publish_in_words(@bulletin) %></div>
+      </div>
+    </div>
+  </div>
+</div>

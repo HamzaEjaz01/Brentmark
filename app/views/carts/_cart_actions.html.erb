@@ -1,0 +1,7 @@
+<% show_button, is_publication_or_media, is_membership = show_add_to_cart?(product_id) %>
+<% if  show_button %>
+  <%= link_to add_to_cart_cart_path(product_id: product_id, price: product_price), remote: true, id: "add-to-cart-button", method: :post do %>
+    <i class="fas fa-shopping-cart"></i>
+    <span>Add to cart</span>
+  <% end %>
+<% end %>

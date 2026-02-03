@@ -1,0 +1,7 @@
+<% if params[:page] == 'show_cart'%>
+  $('.cart-view-section').html("<%= j render 'cart_items' %>")
+<% else %>
+  $('#checkout-order-history-stack').html("<%= j render 'checkout/order_summary_partials/order_summary' %>")
+<% end %>
+<%= render 'shared/update_cart' %>
+

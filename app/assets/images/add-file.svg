@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="70" viewBox="0 0 34 70">
+  <g fill="none" fill-rule="evenodd">
+    <rect width="32" height="32" x="1" y="1" fill="#FFF" stroke="#67B7E1" stroke-width="1.5" rx="16"/>
+    <rect width="32" height="32" x="1" y="37" fill="#67B7E1" stroke="#67B7E1" stroke-width="1.5" rx="16"/>
+    <rect width="2" height="18" x="16" y="8" fill="#67B7E1"/>
+    <rect width="2" height="18" x="16" y="44" fill="#FFF"/>
+    <rect width="2" height="18" x="16" y="8" fill="#67B7E1" transform="rotate(90 17 17)"/>
+    <rect width="2" height="18" x="16" y="44" fill="#FFF" transform="rotate(90 17 53)"/>
+  </g>
+</svg>

@@ -1,0 +1,225 @@
+<%= render 'shared/errors', object: product %>
+
+<%= form_with(model: product, url: url, local: true, class: 'parsley-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group" id="product-type">
+        <%= form.label :product_type, 'Product Type' %>
+        <%= form.select :product_type, options_from_collection_for_select(Product::PRODUCT_TYPES, :actual_value, :display_value, product.product_type), { include_blank: 'Select Product Type' }, { class: 'form-control', required: true, disbaled: @product.persisted? } %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :status %>
+        <%= form.select :status, options_from_collection_for_select(Product::PRODUCT_STATUSES, :actual_value, :display_value, product.status), { include_blank: 'Select Status' }, { class: 'form-control', required: true } %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :category_id %>
+        <%= form.select :category_id, options_for_select(@categories, product.category_id), { include_blank: 'Select Category' }, { class: 'form-control', required: true } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :title %>
+        <%= form.text_field :title, class: 'form-control', required: true %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4" id='product-on-borading-price'>
+      <div class="form-group">
+        <%= form.label :on_boarding_price, 'Onboarding Price', id: 'on-boarding-price-label' %>
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <span class="input-group-text">$</span>
+          </div>
+          <%= form.text_field :on_boarding_price, class: 'form-control number-field', step: :any, value: round_off_price(form.object.on_boarding_price) || '0.00' %>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :renewal_price, 'Renewal Price', id: 'renewal-price-label' %>
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <span class="input-group-text">$</span>
+          </div>
+          <%= form.text_field :renewal_price, class: 'form-control number-field', required: true, step: :any, value: round_off_price(form.object.renewal_price) || '0.00' %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :acronym %>
+        <%= form.text_field :acronym, class: 'form-control', required: true %>
+        <small class='d-block'>Maximum 8 characters are allowed without space Like "LIVECHAR or liveChar"</small>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4" id='product-on-boarding-expiry'>
+      <div class="form-group">
+        <%= form.label :on_boarding_expiry, 'Onboarding Expiry' %>
+        <%= form.number_field :on_boarding_expiry, class: 'form-control', required: true, min: 1, max: 365 %>
+        <small class='d-block'>1 to 365 days</small>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4" id='product-renewal-expiry'>
+      <div class="form-group">
+        <%= form.label :renewal_expiry %>
+        <%= form.number_field :renewal_expiry, class: 'form-control', required: true, min: 1, max: 365 %>
+        <small class='d-block'>1 to 365 days</small>
+      </div>
+    </div>
+  </div>
+
+  <div class='row' id='sales-info'>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :sales_price, 'Sale Price' %>
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <span class="input-group-text">$</span>
+          </div>
+          <%= form.text_field :sales_price, class: 'form-control number-field', step: :any %>
+        </div>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 schedule-dates">
+      <div class="form-group">
+        <%= form.label :from %>
+        <%= form.text_field :sale_start_date, class: 'form-control linked-picker-start-date date-picker', autocomplete: 'off', placeholder: 'From... MM-DD-YYYY' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3 schedule-dates">
+      <div class="form-group">
+        <%= form.label :to %>
+        <%= form.text_field :sale_end_date, class: 'form-control linked-picker-end-date date-picker', autocomplete: 'off', placeholder: 'To... MM-DD-YYYY', value: form.object.sale_end_date&.strftime('%m-%d-%Y') %>
+      </div>
+    </div>
+    <div class="schedule-link">
+      <label class="empty" for=""></label>
+      <%= link_to 'Schedule', 'javascript:void(0)', id: 'schedule', class: '' %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-3 col-md-3 col-lg-3 product-image-field m-t-4 mt-lg-auto">
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text">Image</span>
+        </div>
+        <div class="custom-file">
+          <%= form.file_field :image, class: 'custom-file-input image-label', data: { parsley_max_file_size: fetch_max_image_size(ImageUploader) / 1024, parsley_file_extension: whitelist_image_types(ImageUploader).join(','), parsley_errors_container: '.input-group' }, accept: fetch_accepted_mimetypes(ImageUploader, 'image') %>
+          <%= form.label :image, fetch_image_label(form.object.image), class: 'custom-file-label', id: 'product-image-label' %>
+          <%= form.hidden_field :image_cache %>
+        </div>
+      </div>
+      <small class='d-block'>
+        Allowed Extensions: <%= fetch_allowed_extensions(ImageUploader) %>
+      </small>
+
+      <small class='d-block mb-2'>
+        Maximum File Size: <%= number_to_human_size(fetch_max_image_size(ImageUploader)) %>
+      </small>
+    </div>
+    <div class="pro-img">
+      <%= image_tag(fetch_image_thumb(@product), id: 'product-image-preview') %>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4 ml-4">
+      <div class="form-group">
+        <%= form.label :discount_price, 'Discount Price' %>
+        <div class="input-group">
+          <div class="input-group-prepend">
+            <span class="input-group-text">$</span>
+          </div>
+          <%= form.text_field :discount_price, class: 'form-control', step: :any %>
+        </div>
+        <small class="d-block">(This applies on purchases greater than mentioned in Discount Price Quantity field.)</small>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :discount_price_quantity, 'Discount Price Quantity' %>
+        <%= form.text_field :discount_price_quantity, class: 'form-control' %>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4 ck-editor m-t-8">
+    <div class="card-header"><%= form.label :short_description, 'Short Description' %></div>
+    <div class="card-body">
+      <%= form.text_area :short_description, class: 'form-control tinymce' %>
+    </div>
+  </div>
+
+  <div id='content-types'>
+    <div class="product-section">
+      <h4>Product Content Types</h4>
+      <%= link_to_add_association 'Add Content Type', form, :content_types, class: 'btn btn-primary', data: { 'association-insertion-method' => :prepend, 'association-insertion-node' => '#content-types-block' } %>
+    </div>
+    <div id='content-types-block' class="content-types-section">
+      <%= form.fields_for :content_types, @content_types do |content_type| %>
+        <%= render 'content_type_fields', f: content_type %>
+      <% end %>
+    </div>
+  </div>
+
+  <%= file_field_tag 'data_url_image', hidden: true, id: 'data-url-image' %>
+
+  <div class="form-group" id="publication-file">
+    <% if @product.new_record? || @product.publication? %>
+      <div class="col-xs-12 col-sm-5 col-md-5 col-lg-8">
+        <div class='form-group add-group-section'>
+          <%= form.fields_for :product_attachment, product_attachment(form.object) do |attachment| %>
+            <%= attachment.label :Downloadable_File, class: 'ml-lg-n3' %>
+            <%= attachment.file_field :attachment, class: 'custom-file-input form-control image-label', data: { required: attachment.object.new_record?, parsley_max_file_size: fetch_max_image_size(FileUploader) / 1024, parsley_file_extension: whitelist_image_types(FileUploader).join(',') }, accept: fetch_accepted_mimetypes(FileUploader, 'application') %>
+            <%= attachment.hidden_field :attachment_cache %>
+            <%= attachment.label :file, attachment.object.attachment_url ? attachment.object.file_name : "&nbsp;".html_safe, class: 'custom-file-label ' %>
+
+            <span class="attachment-notes ml-lg-n3 mt-1">
+              <small class='d-block'>Allowed Extensions: PDF, ZIP, EXE</small>
+              <small class='d-block'>Maximum File Size: <%= number_to_human_size(fetch_max_image_size(FileUploader)) %></small>
+              <span class="upload-file-name">
+                <%= link_to attachment.object.file_name, attachment.object.attachment_url, class: 'mb-2 d-block', target: :_blank if attachment.object.attachment_url %>
+              </span>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @product.new_record? || @product.web_app? %>
+    <div class="form-group site-link">
+      <h4>Link to Launch App</h4>
+      <%= form.text_field :link, class: 'form-control', placeholder: 'http(s)://example.com' %>
+      <small class="d-block">(Links must start with https:// or http://)</small>
+    </div>
+  <% end %>
+
+  <% if @product.new_record? || @product.desktop_app? %>
+    <div id='product-versions'>
+      <div class="product-section">
+        <h4>Product Versions</h4>
+        <%= link_to_add_association 'Add Version', form, :product_versions, class: 'btn btn-primary', data: { 'association-insertion-method' => :prepend, 'association-insertion-node' => '#product-versions-block' } %>
+      </div>
+      <div id='product-versions-block'>
+        <%= form.fields_for :product_versions, @product_versions do |version| %>
+          <%= render 'product_version_fields', :f => version %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+  <div class="actions mt-5">
+    <%= link_to 'Back', request.referrer, class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

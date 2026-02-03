@@ -1,0 +1,94 @@
+<tr id="subscription-row-<%= subscription.id %>">
+  <% unless true_user.manager? %>
+    <td><%= check_box_tag 'user_product_version[ids][]', subscription.id, false, class: 'subscription-checkbox' %></td>
+  <% end %>
+  <td><%= titleize_string(subscription.product.title) %></td>
+  <td><%= subscription.license %></td>
+  <td><%= format_date(subscription.expiry) %></td>
+  <% payment_status = titleize_string(subscription.payment_status) %>
+  <% payment_status = subscription.manual? ? ['Manual (', payment_status , ')'].join : ['Credit Card (', payment_status , ')'].join %>
+  <td><%= payment_status %></td>
+  <% if subscription.product.desktop_app? %>
+    <td><%= titleize_string(subscription.product_version&.name).presence || '-' %></td>
+    <td><%= titleize_string(subscription.product_version&.version).presence || '-' %></td>
+    <td><% product_version_download_history(subscription) %></td>
+  <% end %>
+  <td><%= subscription_status(subscription) %></td>
+  <% unless true_user.manager? %>
+    <td class="text-center nowrap">
+      <% if subscription.cancelled? %>
+        <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { status: 'active', message: 'restore' }), data: { toggle: 'tooltip', swal_msg: 'Are you sure you wish to restore this subscription?' }, title: 'Restore Subscription', method: :put, remote: true, class: "swal action-link-#{subscription.id}" do %>
+          <i class="fas fa-trash-restore"></i>
+        <% end %>
+      <% elsif subscription.expired? %>
+        <%= link_to renew_subscription_bpanel_user_product_version_path(subscription, user_product_version: { message: 'renew' }), data: { toggle: 'tooltip', swal_msg: "Are you sure you wish to renew this subscription for $#{round_off_price(subscription.line_item.product_renewal_price)}?", method: :get }, title: 'Renew Subscription', remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+          <i class="fas fa-sync-alt"></i>
+        <% end %>
+      <% else %>
+        <% if subscription.paid? || subscription.free? %>
+          <span data-toggle="modal" data-target="#dynamicModal">
+            <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: subscription.payment_status }), data: { toggle: 'tooltip'}, title: 'Update Subscription Expiry', remote: true do %>
+              <i class="fas fa-clock"></i>
+            <% end %>
+          </span>
+
+          <% if subscription.product.desktop_app? && subscription.is_installed && subscription.show_install_update %>
+            <span data-toggle="modal" data-target="#dynamicModal">
+              <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: false, message: 'hide-download' }), data: { toggle: 'tooltip'}, title: 'Hide Download Button', remote: true do %>
+                <i class="fas fa-hand-paper"></i>
+              <% end %>
+            </span>
+          <% elsif subscription.product.desktop_app? && subscription.is_installed && !subscription.show_install_update %>
+            <span data-toggle="modal" data-target="#dynamicModal">
+              <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: true, message: 'show-download' }), data: { toggle: 'tooltip'}, title: 'Show Download Button', remote: true do %>
+                <i class="fas fa-download"></i>
+              <% end %>
+            </span>
+          <% end %>
+        <% end %>
+        <% if subscription.manual? %>
+          <% if subscription.pending? %>
+            <span data-toggle="modal" data-target="#dynamicModal">
+              <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: subscription.payment_status }), title: 'Make Payment Paid', remote: true do %>
+                <i class="fas fa-comment-dollar"></i>
+              <% end %>
+            </span>
+            <span data-toggle="modal" data-target="#dynamicModal">
+              <%= link_to new_note_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'free', message: 'free' }), remote: true, data: { toggle: 'tooltip', placement: 'top' }, title: 'Mark Free' do %>
+                <i class="fab fa-creative-commons-zero"></i>
+              <% end %>
+            </span>
+          <% end %>
+          <% if subscription.free? %>
+            <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'paid', message: 'paid' }), data: { toggle: 'tooltip', swal_msg: 'Are you sure you wish to mark payment of this subscription as paid?' }, title: 'Make Payment Paid', method: :put, remote: true, class: "swal action-link-#{subscription.id}" do %>
+              <i class="fas fa-comment-dollar"></i>
+            <% end %>
+            <span data-toggle="modal" data-target="#dynamicModal">
+              <%= link_to edit_bpanel_note_path(subscription.notes.last), remote: true, data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Note' do %>
+                <i class="far fa-sticky-note"></i>
+              <% end %>
+            </span>
+          <% end %>
+          <% if subscription.paid? %>
+            <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'pending', message: 'pending'}), data: { toggle: 'tooltip', swal_msg: 'Are you sure you wish to mark payment of this subscription as pending?' }, title: 'Make Payment Pending', method: :put, remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+              <i class="fas fa-hourglass"></i>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% unless subscription.product.publication? || subscription.product.media? %>
+          <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { status: 'cancelled', message: 'cancel' }), data: { toggle: 'tooltip', swal_msg: 'Are you sure you wish to cancel this subscription?' }, title: 'Cancel Subscription', method: :put, remote: true, class: "swal remote-true action-link-#{subscription.id} warning" do %>
+            <span class="cancel-subscribe"></span>
+          <% end %>
+          <% if !subscription.expired? && (subscription.automated? || subscription.manual? && subscription.paid?) %>
+            <%= link_to renew_subscription_bpanel_user_product_version_path(subscription, user_product_version: { message: 'renew' }), data: { toggle: 'tooltip', swal_msg: "Are you sure you wish to renew this subscription for $#{round_off_price(subscription.line_item.product_renewal_price)}?", method: :get }, title: 'Renew Subscription', remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+              <i class="fas fa-sync-alt"></i>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= link_to bpanel_user_product_version_path(subscription), data: { toggle: 'tooltip', swal_msg: 'Are you sure you wish to delete this subscription permanently?' }, title: 'Delete Subscription', method: :delete, remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+        <i class="fas fa-trash"></i>
+      <% end %>
+    </td>
+  <% end %>
+</tr>

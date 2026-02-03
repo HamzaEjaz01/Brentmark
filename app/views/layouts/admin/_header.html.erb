@@ -1,0 +1,25 @@
+<nav class="navbar admin-navbar navbar-expand-lg">
+  <% if user_signed_in? %>
+    <%= link_to 'Quickbook Reconnect', bpanel_quickbooks_connect_path, class: 'mr-2 btn btn-primary quickbook-reconnect-button' %>
+  <% end %>
+  <div class="dropdown">
+    <button class="dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      <span><%= true_user.full_name || true_user.email %></span><i class="fa fa-angle-down"></i>
+    </button>
+    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+      <% if user_signed_in? %>
+        <%= link_to [:edit, :bpanel, true_user], class: 'dropdown-item profile', data: { turbolinks: false } do %>
+          <%= image_tag 'user-profile-icon.svg', alt: 'User' %>
+          <span>Profile</span>
+        <% end %>
+        <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item logout' do %>
+          <%= image_tag 'admin-logout.svg', alt: 'Logout' %>
+          <span>Logout</span>
+        <% end %>
+      <% else %>
+      <%= link_to 'Login', new_user_session_path, class: 'dropdown-item' %>
+      <%= link_to 'Sign up', new_user_registration_path, class: 'dropdown-item' %>
+    <% end %>
+    </div>
+  </div>
+</nav>

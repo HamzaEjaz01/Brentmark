@@ -1,0 +1,49 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= ADMIN_NAME %>,</td>
+        </tr>
+
+        <tr>
+          <td>
+            <p class="name-space">
+              <strong>Client ID:</strong> <%= @user.customer_id %><br>
+            </P>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p class="mt-0"><%= @user.full_name.titleize %> has expired subscriptions for the following product(s):</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <ul>
+              <% @collection.group_by(&:product_id).each do |product_id, user_product_versions| %>
+                <li><%= titleize_string(user_product_versions.first.product.title) %> - <%= titleize_string(user_product_versions.first.product.product_type) %> (<%= pluralize(user_product_versions.count, 'License') %>)</li>
+              <% end %>
+            </ul>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>Please reach out to Brentmark at <a href="mailto:sales@brentmark.com">sales@brentmark.com</a> to make payment arrangements.</p>
+            <p>Thank you.</p>
+          </td>
+        </tr>
+
+       <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

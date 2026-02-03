@@ -1,0 +1,59 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" cellspacing="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Dear <%= @user.first_name.titleize %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              I hope this email finds you well. This is a friendly reminder that your account has now lapsed and is in need of attention.
+            </p>
+            <p>
+              As a valued customer, it is important that your account remains in good standing to ensure that you receive all corporate and program updates,
+              feature releases, new legislative compliance, customer service, and other benefits related to your account.
+              We have noticed that your account has not been updated, and this is the <em><u>second notice</u></em> that we have sent to you.
+            </p>
+            <p>
+              To avoid any inconvenience, please log into the client portal as soon as possible to update your account.
+              This will allow us to continue providing you with the best service, new product releases, and ensure that you remain in good standing with Brentmark.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              If you have any questions or concerns regarding your account, please do not hesitate to reach out to us.
+              We are here to assist you and help resolve any issues you may be facing.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Thank you for your prompt attention to this matter. We look forward to hearing from you soon.</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Best Regards,</p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Nicole L. Maholtz<br>
+              President and CEO<br>
+              <a href="mailto:Nicole@brentmark.com">Nicole@brentmark.com</a>
+            </p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

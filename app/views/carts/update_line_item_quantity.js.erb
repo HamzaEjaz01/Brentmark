@@ -1,0 +1,3 @@
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>")
+<%= render 'shared/update_cart' %>
+$('#cart-view-heading').html("You Have <%= current_line_items.sum(:quantity) %> Item(s) In Your Cart")

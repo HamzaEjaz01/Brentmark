@@ -1,0 +1,36 @@
+inherit_from: .rubocop_todo.yml
+
+require:
+  - rubocop-rails
+
+AllCops:
+  TargetRubyVersion: 2.6
+  DisplayCopNames: true
+  DisplayStyleGuide: true
+  Exclude:
+    - db/seeds.rb
+    - db/schema.rb
+    - db/migrate/*
+    - vendor/**/*
+    - node_modules/**/*
+    - bin/webpack*
+    - config/initializers/devise.rb
+    - config/environments/*
+    - config/routes.rb
+    - app/models/concerns/forgot_password_concern.rb
+
+Style/Documentation:
+  Enabled: false
+
+Rails/SkipsModelValidations:
+  Enabled: false
+
+Bundler/OrderedGems:
+  Exclude:
+    - 'Gemfile'
+
+Rails/UnknownEnv:
+  Environments:
+    - development
+    - staging
+    - production

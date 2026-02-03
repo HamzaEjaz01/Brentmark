@@ -1,0 +1,74 @@
+<div class="video-library-wrapper media-grid-view">
+  <% products.each do |product| %>
+    <%
+      purchased_product = current_user&.user_product_versions&.find_by(product_id: product.id)
+      pending_payment = purchased_product&.pending?
+      available_to_view = product.media.free? || ( purchased_product.present? && !pending_payment )
+      vimeo_id = product.media.vimeo_file_id
+      vimeo_2_id = product.media.vimeo_file_2_id
+    %>
+    <div class="video-card">
+      <div class="img-wrapper cursor-pointer">
+        <% if available_to_view %>
+          <div class="video-thumbnail play-video" data-toggle="modal" data-target="#videoModal" data-vimeo-id="<%= vimeo_id %>" data-vimeo-2-id="<%= vimeo_2_id %>">
+            <%= image_tag(product.image.url, class: "card-img-top") %>
+            <div class="thumbnail-overlay d-none">
+              <div class="icon-circle">
+                <i class="fas fa-play"></i>
+              </div>
+            </div>
+            <% if product.media.bundled? %>
+              <span class="bundle-flag">Bundle Offer</span>
+            <% end %>
+          </div>
+        <% else %>
+          <%= image_tag(product.image.url, class: "card-img-top") %>
+          <div class="thumbnail-overlay">
+            <div class="icon-circle">
+              <i class="fas fa-lock"></i>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="video-card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="category-label"><%= product.media.media_categories.pluck(:name).join('<br>').html_safe %></span>
+          <% access_type = product.media.access_type %>
+          <div>
+            <span class="badge <%= access_type == 'free' ? 'badge-success': 'badge-danger' %>"><%= access_type.upcase %></span>
+          </div>
+        </div>
+        <h5 class="card-title"><%= product.title %></h5>
+        <div class="card-text"><%= product.short_description&.html_safe %></div>
+      </div>
+
+      <div class="video-card-footer">
+        <div class="video-pricing">
+          <% if product.on_sale? %>
+            <div class="d-flex gap-1 align-items-center">
+              <span>$<%= round_off_price(product.sales_price) %></span>
+              <span class="previous-price text-muted">$<%= show_product_price(product) %></span>
+            </div>
+          <% else %>
+          <span>$<%= show_product_price(product) %></span>
+          <% end %>
+        </div>
+        <div class="watch-link cart-actions-product-<%= product.id %>">
+          <% if available_to_view %>
+            <a class="cursor-pointer play-video" data-toggle="modal" data-target="#videoModal" data-vimeo-id="<%= vimeo_id %>" data-vimeo-2-id="<%= vimeo_2_id %>"><i class="fas fa-play-circle"></i> WATCH NOW</a>
+          <% elsif pending_payment && show_pay_and_review?(purchased_product) %>
+            <span data-toggle='modal' data-target='#subscriptions-modal'>
+              <%= link_to 'PAY NOW', online_invoice_popup_dashboard_path(purchased_product), remote: true, class: 'float-lg-right text-danger' %>
+            </span>
+          <% elsif @current_cart_product_ids.to_a.exclude?(product.id) %>
+            <% action = add_to_cart_cart_path(product_id: product.id, price: product.price, index: 0) %>
+            <%= link_to action, id: "add-to-cart-button", method: :post, remote: true do %>
+              <i class="fas fa-shopping-cart"></i>
+              <span> ADD TO CART</span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

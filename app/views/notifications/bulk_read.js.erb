@@ -1,0 +1,3 @@
+<% user_notifications = current_user.fetch_user_latest_notification %>
+$('.dropdown-menu-block').html("<%= j render 'layouts/dashboard/notifications_dropdown_items', user_notifications: user_notifications %>")
+$('.mark-read-label').addClass('d-none')

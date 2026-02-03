@@ -1,0 +1,24 @@
+<div class="modal-header">
+  <div class="modal-body ml-4">
+    <h5 class="">ACTION REQUIRED.</h5>
+    <p>Our 3rd party authenticator (OneLogin) requires changes to a few browser settings for validation. </p>
+    <p>Please find the Launch Instructions below.</p>
+    <p>Once you have made the changes to your browser, please click the 'Go Back to Dashboard' button to go back to your dashboard and click on Launch App.</p>
+  </div>
+  <div class="mr-5"><%= link_to 'GO BACK TO DASHBOARD', dashboard_path, class: 'btn btn-block btn-primary btn-green btn-min' %></div>
+</div>
+
+<div class="modal-body m-5">
+  <h5 class="">LAUNCH INSTRUCTIONS</h5>
+  <p>We see that you are having an issue accessing <strong id="help-product-title"></strong> when you click on Launch App.</p>
+  <p>Please follow the steps below to allow for pop-ups and/or accept cookies, which will allow you to access this web application.</p>
+  <p>If you are unable to see the following screens in your browser, your browser is likely out of date.
+    We highly suggest that you download and install the latest browser for optimum performance and security.</p>
+  <p>If the problem persists, please contact us at <a href="mailto:support@brentmark.com">support@brentmark.com</a>. Thank you.</p>
+
+  <% if supported_browser? %>
+    <%= render "dashboards/help/#{browser.id.to_s}" %>
+  <% else %>
+    <%= render 'dashboards/help/other' %>
+  <% end %>
+</div>

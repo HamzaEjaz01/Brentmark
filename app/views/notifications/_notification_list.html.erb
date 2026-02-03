@@ -1,0 +1,15 @@
+<% notifications.each_with_index do |bulletin, index| %>
+  <div class="card-wrapper">
+    <%= link_to notification_path(bulletin.user_notifiable), class: "#{bulletin.acknowledged? ? 'read' : 'unread'}" do %>
+      <div class="card-heading">
+        <div>
+          <h3 class='notification-subject'><%= bulletin.user_notifiable.subject %></h3>
+        </div>
+      </div>
+      <div class="card-block">
+        <div class='notification-body'><%= bulletin.user_notifiable.message.html_safe %></div>
+        <div class='notification-publish'><%= notification_publish_in_words(bulletin) %></div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

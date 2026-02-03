@@ -1,0 +1,40 @@
+<div class="text-wrap">
+  <div>Total Subscriptions Purchased: <%= user_product_versions.size %></div>
+  <% unless user_product_versions.size == toggleable.size  %>
+    Total Subscriptions for which Auto Renew is turned OFF: <%= toggleable.size %>
+  <% end %>
+  <% if toggleable.size.positive? %>
+    <div>
+      You may turn ON Auto Renew For up To <%= pluralize(toggleable.size, 'License') %>.
+    </div>
+  <% end %>
+</div>
+
+<%= form_with url: set_auto_renew_dashboard_path, class: 'parsley-form', local: true do |f| %>
+  <% if toggleable.size.positive? %>
+    <div class="quantity-wrapper autorenew">
+      <div class="title">
+        <%= f.label :quantity, 'How many licenses would you like to renew?' %>
+      </div>
+      <div class="count">
+        <%= f.number_field :quantity, class: 'form-control renew-count', max: toggleable.size, min: 1 %>
+      </div>
+    </div>
+    <div class='renew-total' data-renew-price="<%= user_product_versions.first.line_item.product_renewal_price %>"></div>
+  <% else %>
+    <div class="text-wrap">
+      Auto Renew is turned ON for all subscriptions.
+    </div>
+  <% end %>
+
+  <div class="autorenew-checkbox">
+    <%= f.check_box :turn_off, id: 'turn-off-all' %>
+    <%= f.label :turn_off, 'Turn OFF Auto Renew for all subscriptions.', label: 'checkbox-inline', for: 'turn-off-all' %>
+  </div>
+
+  <%= f.hidden_field :product_id, value: product_id %>
+  <%= f.hidden_field :expiry, value: expiry %>
+  <%= f.hidden_field :payment_status, value: payment_status %>
+
+  <%= f.submit 'Auto Renew', class: 'btn btn-primary float-right' %>
+<% end %>

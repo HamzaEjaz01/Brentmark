@@ -1,0 +1,53 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" style="width: 100%;">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Hi <%= @resource.first_name %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <% if @resource.unconfirmed_email.blank? %>
+              <p>Thank you for creating your account.</p>
+              <p>To access your account, place or view orders, or manage your account details, please click below to verify your email address:</p>
+              <div class="chnage-btn">
+                <%= link_to 'Verify My Account', confirmation_url(@resource, confirmation_token: @token, from_checkout: @resource.from_checkout, from_curator: @resource.from_curator) %>
+              </div>
+            <% else %>
+              <p>A change has been made to your email address.</p>
+              <p>To continue to access your account, place or view orders, or manage your account details, please click below to verify your email address:</p>
+              <div class="chnage-btn">
+                <%= link_to 'Verify My Account', confirmation_url(@resource, confirmation_token: @token) %>
+              </div>
+            <% end %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              <%= link_to 'If you experience an issue with accessing your account, please Submit A Support ticket.', "https://www.brentmark.com/submit-support-ticket/" %>
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="f-bold">
+            <% if @resource.unconfirmed_email.blank? %>
+              <p>Thank you and Welcome To Brentmark!</p>
+            <% else %>
+              <p>
+                Thank you, <br>
+                Brentmark, Inc.
+              </P>
+            <% end %>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @resource %>
+      </tbody>
+    </table>
+  </div>
+</div>

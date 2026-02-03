@@ -1,0 +1,60 @@
+<%= render 'shared/errors', object: alert %>
+
+<%= form_with(model: alert, url: [:bpanel, alert], local: true, class: 'parsley-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :title %>
+        <%= form.text_field :title, required: true, class: 'form-control' %>
+      </div>
+    </div>
+
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div id="toggles" class="form-group notify-toggle">
+        <%= form.check_box :general, checked: form.object.new_record? ? false : form.object.general?, class: 'ios-toggle checkbox' %>
+        <label for='alert_general' class="checkbox-label label-text" data-off="Notify Users by Product(s)" data-on="Notify All Users"></label>
+      </div>
+    </div>
+
+  </div>
+
+  <%= file_field_tag 'data_url_image', hidden: true, id: 'data-url-image' %>
+
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :message %>
+        <%= form.text_area :message, required: true, class: 'form-control notification-message tinymce', data: { parsley_message_limit: 250 } %>
+        <small class='float-right'>250 words</small>
+      </div>
+    </div>
+    <div class='col-xs-6 col-sm-6 col-md-6 col-lg-6'>
+      <div class="mb-5" id="alert-products">
+        <div class="form-group">
+          <%= form.label :products %>
+          <%= form.select :product_ids, @products.map { |product| [titleize_string(product.title), product.id] }, {}, { class: 'form-control coupon-products-chosen', multiple: true, required: true, id: 'alert-products-select' } %>
+        </div>
+
+        <button type="button" class="chosen-toggle select">Select all</button>
+        <button type="button" class="chosen-toggle deselect">Deselect all</button>
+      </div>
+      <div>
+        <div class="form-group">
+          <%= form.label :publish_at %>
+          <div class='input-group date datetime' id='datetimepicker2' data-target-input='nearest'>
+            <%= form.text_field :publish_at, value: datetimepicker_display_format(form.object.publish_at), class: 'form-control datetimepicker-input custom-datetime', target: '#datetimepicker2', placeholder: 'MM-DD-YYYY H:MM AM/PM' %>
+            <div class='input-group-append' data-target='#datetimepicker2' data-toggle='datetimepicker'>
+              <div class='input-group-text'><i class='fa fa-calendar ml-1 mr-1'></i></div>
+            </div>
+          </div>
+          <small>Leave this field blank for no scheduled publishing.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions mt-5">
+    <%= link_to 'Back', bpanel_alerts_path, class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

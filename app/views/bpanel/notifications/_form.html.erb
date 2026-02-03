@@ -1,0 +1,96 @@
+<%= render 'shared/errors', object: notification %>
+
+<%= form_with(model: notification, url: url, local: true, class: 'parsley-form', id: 'notification-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :subject %>
+        <%= form.text_field :subject, required: true, class: 'form-control', value: form.object.subject %>
+      </div>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div id="toggles" class="form-group notify-toggle ">
+        <%= form.check_box :notify_all_users, checked: form.object.notify_all_users, class: 'ios-toggle checkbox' %>
+        <label for='notification_notify_all_users' class="checkbox-label label-text" data-off="Notify Users by Product(s)" data-on="Notify All Users"></label>
+      </div>
+    </div>
+  </div>
+
+  <%= file_field_tag 'data_url_image', hidden: true, id: 'data-url-image' %>
+
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :message %>
+        <%= form.text_area :message, required: true, class: 'form-control notification-message tinymce', value: form.object.message  %>
+      </div>
+    </div>
+    <div class='col-xs-6 col-sm-6 col-md-6 col-lg-6'>
+      <div class="mb-5" id="notification-products">
+        <div class="form-group">
+          <%= form.label :products %>
+          <%= form.select :product_ids, @products.map { |product| [titleize_string(product.title), product.id] }, { required: true }, { class: 'form-control coupon-products-chosen', multiple: true } %>
+        </div>
+
+        <button type="button" class="chosen-toggle select">Select all</button>
+        <button type="button" class="chosen-toggle deselect">Deselect all</button>
+      </div>
+      <div>
+        <div class="form-group">
+          <%= form.label :publish_at %>
+          <div class='input-group date datetime' id='datetimepicker2' data-target-input='nearest'>
+            <%= form.text_field :publish_at, value: datetimepicker_display_format(form.object.publish_at), class: 'form-control datetimepicker-input custom-datetime', target: '#datetimepicker2', placeholder: 'MM-DD-YYYY HH:MM AM/PM' %>
+            <div class='input-group-append' data-target='#datetimepicker2' data-toggle='datetimepicker'>
+              <div class='input-group-text'><i class='fa fa-calendar ml-1 mr-1'></i></div>
+            </div>
+          </div>
+          <small>Leave this field blank for no scheduled publishing.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+      <div class="form-group">
+        <%= form.label :notification_type, 'Notification Type *' %>
+        <%= form.select :notification_type, options_from_collection_for_select(Notification::NOTIFICATION_TYPE_COLLECTION, :actual_value, :display_value, form.object.notification_type), { include_blank: 'Select Notification Type'}, { class: 'form-control', required: true } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 mt-4">
+      <div id="toggles" class="form-group">
+        <%= form.check_box :send_email, value: form.object.new_record? ? false : form.object.send_email, class: 'ios-toggle checkbox' %>
+        <label for='notification_send_email' class="checkbox-label" data-off="Send email: Off" data-on="Send email: On" ></label>
+      </div>
+    </div>
+  </div>
+
+  <div id='signature-section'>
+    <div class="row" >
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 mt-4">
+        <div id="toggles" class="form-group">
+          <%= form.check_box :signature_type, class: 'ios-toggle checkbox' %>
+          <label for='notification_signature_type' class="checkbox-label" data-on="Signature Type: Brentmark" data-off="Signature Type: Curator User" ></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+        <div class="form-group">
+          <%= form.select(:signature_brentmark, @brentmark_signatures.collect { |signature| [signature.title,signature.id] }, { include_blank: 'Select Brentmark Signature'}, { class: 'form-control brentmark-signature-dropdown d-none' }) %>
+          <%= form.select(:signature_curator, @curator_signatures.collect { |signature| [signature.title,signature.id] }, { include_blank: 'Select Curator Signature'}, { class: 'form-control curator-signature-dropdown d-none' }) %>
+          <%= form.select(:signature_id, signature_dropdown(form.object, @curator_signatures, @brentmark_signatures), { include_blank: 'Select Curator Signature'}, { class: 'form-control signature-select', selected: form.object.signature_id }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions mt-5">
+    <%= link_to 'Back', bpanel_notifications_path, class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

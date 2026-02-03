@@ -1,0 +1,28 @@
+<% user_notifications = current_user.fetch_user_latest_notification %>
+  <% if user_notifications.present? %>
+  <div class='dropdown-menu mt-5' aria-labelledby="dropdownMenuButton" id='dropdown-menu'>
+    <div class='mark-read'>
+      <%= link_to 'Mark All As Read', bulk_read_notifications_path, remote: true, class: 'mark-read-label mr-3' if current_user.has_unread_notifications %>
+      <%= link_to 'Close', '#', remote: true, class: 'notifications-close-btn' %>
+    </div>
+
+    <div class='dropdown-menu-block'>
+      <%= render 'layouts/dashboard/notifications_dropdown_items', user_notifications: user_notifications %>
+    </div>
+    <div class='showmore-btn'>
+      <%= link_to 'View All Notifications', notifications_path %>
+    </div>
+  </div>
+<% else %>
+  <div class='dropdown-menu mt-5' aria-labelledby="dropdownMenuButton" id='dropdown-menu'>
+    <div class='mark-read'>
+      <%= link_to 'Close', bulk_read_notifications_path, remote: true, class:'notifications-close-btn' %>
+    </div>
+    <div class='dropdown-menu-block'>
+      <div class='no-notifiction'>
+        <%= image_tag 'no-notification-icon.svg', alt: 'notification' %>
+        <div class='no-notification-text'>No Notifications</div>
+      </div>
+    </div>
+  </div>
+<% end %>

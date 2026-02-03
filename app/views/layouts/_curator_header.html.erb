@@ -1,0 +1,170 @@
+<% page_heading 'Membership' %>
+<% breadcrumbs link_to('Membership', memberships_path) %>
+
+<div class='top-header'>
+  <div class="social-area">
+    <div class="social-links">
+      <% social_links.each do |social_link| %>
+        <%= link_to social_link[:url], target: '_blank', data: { toggle: 'tooltip', placement: 'bottom' }, title: social_link[:title] do %>
+          <i class="fab fa-<%= social_link[:fa_icon] %>"></i>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="right-area">
+    <div class="add-cart">
+      <div class="dropdown">
+        <button id="cart-dropdown" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i class="fas fa-shopping-cart"></i>
+          <span class='cart-item-total'>
+            <%= cart_items_total_label %>
+          </span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <span class='current-cart-hover-view dropdown-menu active'>
+          <%= render 'carts/cart_hover_view' %>
+        </span>
+      </div>
+    </div>
+
+    <% if user_signed_in? %>
+      <div class="my-account-dropdown">
+        <div class="dropdown">
+          <button id="my-dropdown" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-redirect-path="<%= user_signed_in? ? profile_path : 'javascript:void(0)' %>">
+            <span>My Account</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="dropdown-menu" aria-labelledby="my-dropdown">
+            <% if user_signed_in? %>
+              <% if true_user.admin? %>
+                <%= link_to bpanel_users_path, class: 'dropdown-item' do %>
+                  <i class="fas fa-users-cog"></i>
+                  <span>Admin Panel</span>
+                <% end %>
+              <% end %>
+
+              <% if current_user.client? %>
+                <%= link_to dashboard_path, class: 'dropdown-item' do %>
+                  <i class="fa fa-th"></i>
+                  <span>Dashboard</span>
+                <% end %>
+              <% end %>
+
+              <%= link_to profile_path, class: 'dropdown-item' do %>
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+              <% end %>
+
+              <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item' do %>
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<nav class="navbar custom-navbar navbar-expand-lg navbar-light bg-light" id='client-custom-navbar'>
+  <%= link_to image_tag("curator-logo.png"), MEMBERSHIP_SITE_URL, class: 'curator-logo' %>
+  <span class="d-lg-none d-sm-block mobile-cart">
+    <%= render 'layouts/nav_cart_mobile' %>
+  </span>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item services dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          ABOUT
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <%= link_to 'Authors', "#{MEMBERSHIP_SITE_URL}/home/about/players/", class: 'dropdown-item' %>
+          <%= link_to 'Partners', "#{MEMBERSHIP_SITE_URL}/home/about/partners", class: 'dropdown-item' %>
+          <%= link_to 'FAQs', "#{MEMBERSHIP_SITE_URL}/home/about/faqs", class: 'dropdown-item' %>
+          <%= link_to 'Contact', "#{MEMBERSHIP_SITE_URL}/home/about/contact", class: 'dropdown-item' %>
+        </div>
+      </li>
+
+      <% if user_signed_in? && current_user.active_member? %>
+        <li class="nav-item services dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            NEWS
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <%= link_to 'News Articles', "#{MEMBERSHIP_SITE_URL}/home/magazine/", class: 'dropdown-item' %>
+            <%= link_to 'Lesgislation', "#{MEMBERSHIP_SITE_URL}/home/magazine/legislation/", class: 'dropdown-item' %>
+            <%= link_to 'Podcasts', "#{MEMBERSHIP_SITE_URL}/home/magazine/podcasts/", class: 'dropdown-item' %>
+            <%= link_to 'Videos on Demand', "#{MEMBERSHIP_SITE_URL}/watch/video-on-demand/", class: 'dropdown-item' %>
+          </div>
+        </li>
+
+        <li class="nav-item services dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            FORUMS
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <%= link_to 'All Froums', "#{MEMBERSHIP_SITE_URL}/forums", class: 'dropdown-item' %>
+            <%= link_to 'New Member Intro', "#{MEMBERSHIP_SITE_URL}/?forum=new-member-introductions", class: 'dropdown-item' %>
+            <%= link_to 'News & Announcements', "#{MEMBERSHIP_SITE_URL}/?forum=news-announcements", class: 'dropdown-item' %>
+            <%= link_to 'Industry Announcements', "#{MEMBERSHIP_SITE_URL}/?forum=industry-announcements", class: 'dropdown-item' %>
+            <%= link_to 'Proposed Litigation', "#{MEMBERSHIP_SITE_URL}/?forum=proposed-litigation", class: 'dropdown-item' %>
+          </div>
+        </li>
+      <% end %>
+
+      <li class="nav-item services dropdown">
+        <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" data-redirect-path="<%= memberships_path %>">
+          SHOP
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <%= link_to 'Curator Subscripitons', memberships_path(from_curator: true), class: 'dropdown-item' %>
+          <%= link_to 'Brentmark Products', products_path, class: 'dropdown-item' %>
+          <%= link_to 'Partner Products', "#{MEMBERSHIP_SITE_URL}/product-category/partner-products/", class: 'dropdown-item' %>
+        </div>
+      </li>
+
+      <% if !user_signed_in? %>
+        <li class="nav-item request-demo">
+          <%= link_to 'Client Portal', new_user_session_path(current_user, from_curator: true), class: 'btn btn-primary', data: { turbolinks: false } %>
+        </li>
+      <% end %>
+
+      <!-- For Desktop cart -->
+      <span class="d-lg-block d-none">
+        <%= render 'layouts/nav_cart' %>
+      </span>
+      <!-- For Desktop cart -->
+    </ul>
+  </div>
+</nav>
+<div class="page-title-bar" id='client-page-title-bar'>
+  <%= page_heading %>
+  <span class="d-lg-block d-none"><%= breadcrumbs %></span>
+</div>
+
+<script>
+  $( '.dropdown-menu .dropdown-toggle' ).on('click', function() {
+    var $el = $(this);
+    var $parent = $el.offsetParent(".dropdown-menu");
+    if (!$el.next().hasClass("show")) {
+        $el.parents('.dropdown-menu').first().find(".show").removeClass("show");
+    }
+    $el.next(".dropdown-menu").toggleClass("show").parent("li").toggleClass("show");
+    $el.parents("li.nav-item.dropdown.show").on("hidden.bs.dropdown", function () {
+        $(".dropdown-menu .show").removeClass("show");
+    });
+    if (!$parent.parent().hasClass("navbar-nav")) {
+        $el.next().css({"top":$el[0].offsetTop,"left":$parent.outerWidth()});
+    }
+    return false;
+  });
+</script>
+

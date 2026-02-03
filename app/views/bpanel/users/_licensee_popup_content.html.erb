@@ -1,0 +1,37 @@
+<div class='container'>
+  <%= form_with url: destroy_multiple_bpanel_users_path, local: true, id: 'bulk-operations-form' do |f| %>
+    <%= f.hidden_field 'user[ids][]', value: @user.id %>
+    <% if user_licensees.present? %>
+      <h6>Licensee(s) of <strong><%= @user.email %></strong></h6>
+      <div class="admin-show-page">
+        <table class="admin">
+          <thead class="thead-dark">
+            <tr>
+              <th class="check-all"><input type='checkbox' id='licensee-select-all-rows'></th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+
+          <tbody id="licensees-list">
+            <% user_licensees.each do |user| %>
+              <tr>
+                <td><%= check_box_tag 'user[ids][]', user.id, false, class: 'bulk-export-checkbox' %></td>
+                <td><%= user.email %></td>
+                <td>
+                  <%= 'Licensee' %>
+                  <%= ", Subscriber" if subscriptions_count[user.id]&.positive? %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <br>
+        <%= f.submit 'Delete User with selected Licensee(s)', class: 'btn btn-primary' %>
+      </div>
+    <% else %>
+      <h6>No Licensee Found for <strong><%= @user.email %></strong></h6><br>
+      <%= f.submit 'Delete User', class: 'btn btn-primary' %>
+    <% end %>
+  <% end %>
+</div>

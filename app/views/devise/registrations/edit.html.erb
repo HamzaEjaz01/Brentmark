@@ -1,0 +1,20 @@
+<% page_heading 'Edit Profile' %>
+<% breadcrumbs link_to('Products', root_path), link_to('Profile', profile_path), link_to('Edit Profile', edit_user_registration_path) %>
+
+<div class="profile-container">
+  <div class="heading-wrapper">
+    <h1><%= image_tag 'profile-icon.svg', alt: 'plus' %> Profile</h1>
+  </div>
+
+  <div class='user-edit-page'>
+    <%= render 'edit_form' %>
+  </div>
+
+  <div class='form-section payment-grid' id='credit-card-management-section'>
+    <%= render 'user_cards/profile_card', card: @card, card_service_response: nil, alert_class: nil, user: current_user %>
+  </div>
+
+  <div class="form-section email-option toggle-wrapper" id="email-option">
+    <%= render 'profiles/email_optin', user: current_user %>
+  </div>
+</div>

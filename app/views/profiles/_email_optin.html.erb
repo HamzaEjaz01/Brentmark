@@ -1,0 +1,17 @@
+<h3>Email Preferences<h3>
+
+<p>
+  Stay in the know!  Keep up to date on policy changes, software updates, new products and services, news releases, and more.
+</p>
+
+<div class='email-sub-toggle d-none' id="toggles">
+  <%= check_box_tag 'opt-in-checkbox', '', user.email_optin?, class: 'ios-toggle checkbox checkbox-toggle', data: { request_path: toggle_marketting_emails_subscription_profile_path(user.id), method: :get } %>
+  <label for='opt-in-checkbox' class="checkbox-label" data-off="Unsubscribe to All: Off " data-on="Unsubscribe to All: On"></label>
+</div>
+<div class='email-sub-toggle' id="toggles">
+  <%= check_box_tag 'unsubcribe-all', '', user.unsubscribed_all?, class: 'ios-toggle checkbox checkbox-toggle subs-parent'%>
+  <label for='unsubcribe-all' class="checkbox-label" data-off="Unsubscribe to All: Off " data-on="Unsubscribe to All: On"></label>
+</div>
+
+
+<%= render 'profiles/email_subscription_form', user: @user, remote: true%>

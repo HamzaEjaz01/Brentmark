@@ -1,0 +1,36 @@
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+    <div class="form-group billing-input-field">
+      <%= f.label :address %>
+      <%= f.text_field :address, autofocus: true, class: 'form-control' %>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+    <div class="form-group billing-input-field">
+      <%= f.label :state %>
+      <%= f.select :state, options_for_select(fetch_us_information('state_name'), selected: f.object.state), { include_blank: 'Select State' }, { class: 'form-control chosen state-select', "data-city-selector": "billing-form-city-select" } %>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+    <div class="form-group billing-input-field">
+      <%= f.label :city %>
+      <%= f.text_field :city, class: 'form-control' %>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+    <div class="form-group billing-input-field">
+      <%= f.label :zip_code, 'Zip Code' %>
+      <%= f.text_field :zip_code, class: 'form-control' %>
+    </div>
+  </div>
+
+  <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+    <div class="form-group billing-input-field">
+      <%= f.label :country %>
+      <%= f.text_field :country, class: 'form-control', value: @billing_info.country || current_user.country, readonly: true %>
+    </div>
+  </div>
+</div>

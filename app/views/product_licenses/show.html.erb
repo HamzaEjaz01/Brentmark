@@ -1,0 +1,54 @@
+<% if @user_product_versions.present? %>
+  <div class="dashboard-pro-wrapper">
+    <div class="dashboard-title">
+      <h2>
+        <span><%= @user_product_versions.first.product.title %> Licenses</span>
+      </h2>
+    </div>
+
+    <div class="dashboard-content toggle-wrapper">
+      <% @user_product_versions.each do |user_product_version| %>
+        <div class="card-wrapper">
+          <div class="card-heading">
+            <div><h3>License : <%= user_product_version.license %></h3></div>
+          </div>
+          <div class="card-block">
+            <div class="purchase-wrapper">
+              <div class="purchase-text">
+                <span class="d-block">
+                  <strong>Subscription ends: <%= format_date(user_product_version.expiry) %></strong>
+                </span>
+                <div>Assigned To : <%= user_product_version&.licensee_email || 'N/A' %></div>
+                <div>Assigned At : <%= est_time_format(user_product_version&.product_license&.updated_at) %></div>
+              </div>
+              <span data-toggle="modal" data-target="#invite-licensee">
+                <% if user_product_version&.product_license.blank? %>
+                  <%= link_to 'ASSIGN LICENSE', new_product_license_path(user_product_version_id: user_product_version), class: 'btn btn-block btn-primary btn-green launch-app btn-min float-lg-right', remote: true %>
+                <% else %>
+                  <%= link_to 'REMOVE LICENSEE', product_license_path(id: user_product_version.product_license), method: :delete, class: 'swal btn btn-block btn-danger launch-app btn-min float-lg-right', remote: true, data: { swal_msg: 'Are you sure you wish to unassign this product license?' } %>
+                <% end %>
+              </span>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  No Licensee Found
+<% end %>
+
+<div class="modal fade subs-modals" id="invite-licensee" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Assign License</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+      </div>
+    </div>
+  </div>
+</div>

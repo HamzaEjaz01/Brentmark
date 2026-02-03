@@ -1,0 +1,25 @@
+<div class="delete-confirmation">
+  <div class="">
+    <div class="swal2-content">
+      You have <%= pluralize(products.count, associated_resource_name) %> linked to this category, do you still wish to inactive?
+    </div>
+  </div>
+  <div class="swal2-content">
+    <div class="heading">
+      <%= "#{associated_resource_name.titleize}(s):" %>
+    </div>
+    <div class="categories">
+      <ul>
+        <% products.each do |product| %>
+          <li>
+            <%= product.title %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+  <div class="text-center">
+    <button type="button" class="swal2-cancel swal2-styled" data-dismiss="modal">No, cancel.</button>
+    <%= link_to 'Yes, I am sure.', polymorphic_path([:deactivate, :bpanel, @category]), class:  "swal2-confirm swal2-styled btn-red", method: :patch %>
+  </div>
+</div>

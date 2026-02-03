@@ -1,0 +1,89 @@
+<!-- Sidebar  -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <%= link_to bpanel_root_url do %>
+      <%= image_tag 'admin-logo.svg', alt: 'Logo' %>
+    <% end %>
+  </div>
+
+  <ul class="list-unstyled components">
+    <li class="<%= 'active' if active_sidebar_link?('users') %>">
+      <%= link_to [:bpanel, :users] do %>
+        <%= image_tag 'users-icon.svg', alt: 'Users' %>
+        <span>Users</span>
+      <% end %>
+    </li>
+
+    <li class="<%= 'active' if active_sidebar_link?('user_product_versions') %>">
+      <%= link_to bpanel_user_product_versions_path do %>
+        <%= image_tag 'subs-icon.svg', alt: 'subscription' %>
+        <span>Subscriptions</span>
+      <% end %>
+    </li>
+
+    <% if true_user.admin? %>
+      <li class="<%= 'active' if active_sidebar_link?('products') %>">
+        <%= link_to [:bpanel, :products] do %>
+          <%= image_tag 'products-icon.svg', alt: 'Products' %>
+          <span>Products</span>
+        <% end %>
+      </li>
+
+      <li class="<%= 'active' if active_sidebar_link?('media') %>">
+        <%= link_to [:bpanel, :media] do %>
+          <%= image_tag 'media.svg', alt: 'Media' %>
+          <span>Media</span>
+        <% end %>
+      </li>
+
+      <li class="<%= 'active' if active_sidebar_link?('product_versions') %>">
+        <%= link_to bpanel_product_versions_path do %>
+          <%= image_tag 'updates-icon.svg', alt: 'product updates' %>
+          <span>Updates</span>
+        <% end %>
+      </li>
+
+      <li class="<%= 'active' if active_sidebar_link?('coupon_codes') %>">
+        <%= link_to bpanel_coupon_codes_path do %>
+          <%= image_tag 'coupon-icon.svg', alt: 'updates' %>
+          <span>Coupons</span>
+        <% end %>
+      </li>
+
+      <li class="<%= 'active' if active_sidebar_link?('categories') %>">
+        <%= link_to bpanel_categories_path do %>
+          <%= image_tag 'categories-icon.svg', alt: 'categories' %>
+          <span>Categories</span>
+        <% end %>
+      </li>
+      
+      <li class="<%= 'active' if active_sidebar_link?('media_categories') %>">
+        <%= link_to bpanel_media_categories_path do %>
+          <%= image_tag 'categories-icon.svg', alt: 'media categories' %>
+          <span>Media Categories</span>
+        <% end %>
+      </li>
+
+      <li class="notification <%= 'active' if active_sidebar_link?('notifications') %>">
+        <%= link_to bpanel_notifications_path do %>
+          <%= image_tag 'notification-icon.svg', alt: 'notifications' %>
+          <span>Notifications</span>
+        <% end %>
+      </li>
+
+      <li class="alerts <%= 'active' if active_sidebar_link?('alerts') %>">
+        <%= link_to bpanel_alerts_path do %>
+          <%= image_tag 'alert-icon.svg', alt: 'alerts' %>
+          <span>Alerts</span>
+        <% end %>
+      </li>
+
+      <li class="signatures <%= 'active' if active_sidebar_link?('signatures') %>">
+        <%= link_to bpanel_signatures_path do %>
+          <%= image_tag 'updates-icon.svg', alt: 'signatures' %>
+          <span>Signatures</span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</nav>

@@ -1,0 +1,38 @@
+subscription_renewal_reminder:
+  cron: '35 21 * * *'
+  class: RenewalReminder
+  queue: default
+subscription_ended_notification:
+  cron: '0 12 * * *'
+  class: SubscriptionEndedNotifier
+  queue: default
+refresh_qb_tokens:
+  cron: 0 0 * * 0
+  class: RefreshQbToken
+  queue: default
+maintain_onelogin_users:
+  cron: 0 * * * *
+  class: MaintainOneloginUsers
+  queue: default
+send_schedule_notification:
+  cron: '* * * * *'
+  class: SendScheduleNotification
+  queue: default
+bulk_renew_product_subscription:
+  cron: '30 21 * * *'
+  class: BulkRenewProductSubscription
+  queue: default
+# @author: Ali Ammaar
+# TODO: update cron: for Production before merge
+generate_quickbooks_invoices_for_renewal:
+  cron: '0 0 * * *'
+  class: GenerateQuickbooksInvoicesForRenewal
+  queue: default
+bulk_unassign_licneses:
+  cron: '0 0 * * *'
+  class: BulkUnassignLicenses
+  queue: default
+manual_renewal_reminder:
+  cron: '0 0 * * *'
+  class: 'ManualRenewalReminder'
+  queue: default

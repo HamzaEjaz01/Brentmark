@@ -1,0 +1,3 @@
+$('#link-popup-spinner').addClass('d-none')
+$('#invoice-link-modal-content').removeClass('d-none')
+$('#invoice-link-modal-content').html("<%= j render 'invoice_link_form', payment: @order_history %>")

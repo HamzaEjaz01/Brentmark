@@ -1,0 +1,46 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Signatures</h1>
+    <small>(<%= page_entries_info(@signatures) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="add-pro-btn"><%= link_to '', new_bpanel_signature_path, data: { toggle: 'tooltip', placement: 'top' }, title: 'Add New Signature' %></div>
+  </div>
+</div>
+
+<div class='table-responsive-md'>
+  <table class="admin">
+    <thead class="thead-dark">
+      <tr>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Header</th>
+        <th>Footer</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @signatures.each do |signature| %>
+        <tr>
+          <td><%= titleize_string(signature.title) %></td>
+          <td><%= titleize_string(signature.signature_type) %></td>
+          <td><%= signature.body.html_safe %></td>
+          <td><%= signature.footer.html_safe %></td>
+          <td class='action'>
+            <%= link_to edit_bpanel_signature_path(signature), data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Signature' do %>
+              <i class="fas fa-pencil-alt"></i>
+            <% end %>
+            <%= link_to bpanel_signature_path(signature), method: :delete, class: 'swal', data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to delete this signature?' }, title: 'Delete Signature' do %>
+              <i class="far fa-trash-alt"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<ul class="pagination">
+  <%= paginate @signatures %>
+</ul>

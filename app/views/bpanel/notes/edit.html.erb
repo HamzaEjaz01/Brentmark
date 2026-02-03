@@ -1,0 +1,7 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Edit Note</h1>
+  </div>
+</div>
+
+<%= render 'form', user: @user, note: @note, remote: false, path: bpanel_note_path(@note), method: :put %>

@@ -1,0 +1,40 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" cellspacing="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Dear <%= @user.full_name.titleize %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              We hate to see you go! Your subscription has expired for following products:
+            </p>
+            <ul>
+              <% @collection.group_by(&:product_id).each do |product_id, user_product_versions| %>
+                <li><%= titleize_string(user_product_versions.first.product.title) %> - <%= titleize_string(user_product_versions.first.product.product_type) %> (<%= pluralize(user_product_versions.count, 'License') %>)</li>
+              <% end %>
+            </ul>
+            <p>
+              If you do not wish to end your subscription, or feel this was done in error, please feel free to <%= link_to 'contact us', "#{WP_SITE_URL}/contact" %>.
+              You can also now chat with a team member on our website <%= link_to 'www.brentmark.com', 'https://www.brentmark.com/' %>.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              Brentmark thanks you for being a loyal customer, and hope to hear from you again soon.
+            </p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

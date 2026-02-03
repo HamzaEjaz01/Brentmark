@@ -1,0 +1,15 @@
+<div class='nested-fields product-attachment-fields '>
+  <div class='row'>
+    <div class="col-xs-12 col-sm-10 col-md-10 col-lg-10">
+      <div class='form-group add-group-section'>
+        <%= f.label :notification_email, 'Email' %>
+        <%= f.email_field :email_address, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-2 col-md-2 col-lg-2">
+      <div class='form-group remove-btn'>
+        <%= link_to_remove_association '', f, class: 'cross-file remove-file',  data: { toggle: 'tooltip' }, title: 'Remove Email' %>
+      </div>
+    </div>
+  </div>
+</div>

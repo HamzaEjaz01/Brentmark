@@ -1,0 +1,5 @@
+<% if @filtered_cities.present? %>
+  $(".<%=params[:city_select]%>").html("<%= j options_for_select(@filtered_cities) %>");
+  $(".<%=params[:city_select]%>").attr('disabled', false);
+  $(".<%=params[:city_select]%>").trigger('chosen:updated');
+<% end %>

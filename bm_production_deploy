@@ -1,0 +1,10 @@
+#!/bin/bash
+
+export RAILS_ENV=production
+git pull --rebase origin master
+
+bundle install
+bundle exec rails db:migrate
+bundle exec rails assets:precompile
+
+touch tmp/restart.txt

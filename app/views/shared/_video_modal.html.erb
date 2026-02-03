@@ -1,0 +1,46 @@
+<div class="modal fade custom-modal" id="videoModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-fullscreen" role="document"> <!-- Use modal-xl for full width -->
+    <div class="modal-content bg-dark">
+      <div class="modal-header border-0 p-1">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <p class="text-white text-lg modal-heading">Video <span>1</span> of <span>2</span></p>
+          <div class="d-flex gap-5 align-items-center">
+            <div class="video-controls-wrapper">
+              <a class="video-carousel-controls" href="#videoCarousel" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+              </a>
+              <a class="video-carousel-controls" href="#videoCarousel" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="close close-modal text-white ml-auto m-0" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body p-0">
+        <div id="videoCarousel" class="carousel slide" data-interval="false">
+          <div class="carousel-inner">
+            <!-- Video 1 -->
+            <div class="carousel-item active" id="video-slide-1">
+              <div class="embed-responsive embed-responsive-16by9">
+                <iframe class="embed-responsive-item" src="" allowfullscreen></iframe>
+              </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="carousel-item" id="video-slide-2">
+              <div class="embed-responsive embed-responsive-16by9">
+                <iframe class="embed-responsive-item" src="" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="heading-section">
+  <div class="main-heading">
+    <h1>Coupon Codes</h1>
+    <small>(<%= page_entries_info(@coupon_codes) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="add-pro-btn"><%= link_to '', new_bpanel_coupon_code_path, data: { toggle: 'tooltip', placement: 'top' }, title: 'Create Coupon' %></div>
+  </div>
+</div>
+
+<table class="admin">
+  <thead class="thead-dark">
+    <tr>
+      <th>Code Name</th>
+      <th>Redeem Times</th>
+      <th>Discount Type</th>
+      <th>Discount Value</th>
+      <th>Active From</th>
+      <th>Expiry</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <% @coupon_codes.each do |coupon_code| %>
+      <tr>
+        <td><%= coupon_code.code %></td>
+        <td class="text-center"><%= coupon_code.redeem_times %></td>
+        <td><%= titleize_string(coupon_code.discount_type) %></td>
+        <td class="text-center"><%= coupon_code.discount_value %></td>
+        <td><%= est_time_format(coupon_code.active_from)%></td>
+        <td><%= est_time_format(coupon_code.expiry)%></td>
+        <td>
+          <%= link_to bpanel_coupon_code_path(coupon_code), data: { toggle: 'tooltip', placement: 'top' }, title: 'View Details' do %>
+            <i class="fas fa-eye"></i>
+          <% end %>
+          <%= link_to edit_bpanel_coupon_code_path(coupon_code), data: { toggle: 'tooltip', placement: 'top' }, title: 'Edit Coupon' do %>
+            <i class="fas fa-pencil-alt"></i>
+          <% end %>
+          <%= link_to bpanel_coupon_code_path(coupon_code), method: :delete, class: 'swal', data: { toggle: 'tooltip', placement: 'top', swal_msg: 'Are you sure you wish to delete this coupon?' }, title: 'Delete Coupon' do %>
+            <i class="far fa-trash-alt"></i>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<ul class="pagination">
+  <%= paginate @coupon_codes %>
+</ul>

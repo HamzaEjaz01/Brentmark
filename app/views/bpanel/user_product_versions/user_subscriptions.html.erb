@@ -1,0 +1,8 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Subscriptions for <%= @user.full_name %></h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', [:bpanel, :user_product_versions], class: 'btn btn-primary' %>
+  </div>
+</div>
+
+<%= render 'bpanel/users/subscriptions', subscriptions: @subscriptions %>

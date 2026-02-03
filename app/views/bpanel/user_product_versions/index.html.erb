@@ -1,0 +1,132 @@
+<div class="heading-section subscription">
+  <div class="main-heading">
+    <h1>Subscriptions</h1>
+    <small>(<%= page_entries_info(@subscriptions) %>)</small>
+  </div>
+  <div class="btn-section">
+    <div class="search-table subscription-btns">
+      <%= form_with url: bpanel_user_product_versions_path, class: 'form-inline search-section-form', local: true, method: :get do |f| %>
+        <%= link_to 'Clear Search', bpanel_user_product_versions_path, class: 'ml-2 btn btn-primary clear-search' %>
+        <%= f.submit 'Search', class: 'btn btn-primary' %>
+        <div class="form-group mr-2 filter-user">
+          <%= f.label :term, class: 'sr-only', for: 'term' %>
+          <%= f.text_field :term, class: 'form-control search-text-field', placeholder: 'Search by Customer ID, Name, Company or Email', id: 'term', value: params[:term] %>
+          <span class="icon"></span>
+        </div>
+
+      <% end %>
+    </div>
+
+    <% unless true_user.manager? %>
+      <div class="import-btn ml-2"><%= link_to '', 'javascript:void(0)', class: 'submit-filter-form', data: { url: export_csv_bpanel_user_product_versions_path, toggle: 'tooltip', placement: 'top' }, title: 'Export CSV' %></div>
+      <span class='ml-2' data-toggle='modal' data-target='#bulkInvitationModal'>
+        <% if @show_send_invitation %>
+          <%= link_to 'javascript:void(0)', class: 'submit-filter-form', data: { url: bulk_invitations_popup_bpanel_user_product_versions_path(resend_invitation: false), ajax: 'true', toggle: 'tooltip', placement: 'top' }, title: 'Send Bulk Invitations' do %>
+            <i class="far fa-envelope"></i>
+          <% end %>
+        <% end %>
+      </span>
+      <span class='ml-2' data-toggle='modal' data-target='#bulkInvitationModal'>
+        <% if @show_resend_invitation %>
+          <%= link_to 'javascript:void(0)', class: 'submit-filter-form', data: { url: bulk_invitations_popup_bpanel_user_product_versions_path(resend_invitation: true), ajax: 'true', toggle: 'tooltip', placement: 'top' }, title: 'Resend Bulk Invitations' do %>
+            <i class="fas fa-mail-bulk"></i>
+          <% end %>
+        <% end %>
+      </span>
+    <% end %>
+  </div>
+</div>
+
+<div class="search-filters-section">
+  <%= form_with url: bpanel_user_product_versions_path, class: 'form-inline', id: 'filter-section-form', local: true, method: :get do |f| %>
+
+    <div class="form-group mr-2 filter-id">
+      <%= f.label :products, class: 'sr-only' %>
+      <%= f.select 'filter[product_id]', options_from_collection_for_select(@products, :id, :title, params.try(:[], 'filter').try(:[], 'product_id')), { include_blank: 'Select Product' }, { class: 'form-control role-filter custom-field search-filters' } %>
+    </div>
+
+    <div class="form-group mr-2 filter-month">
+      <%= f.text_field :filter_by_month, class: 'form-control month-picker custom-field search-filters', autocomplete: 'off', placeholder: 'Select Expiry Month', value: params[:filter_by_month] %>
+    </div>
+
+    <div class="form-group mr-2 fitler-status">
+      <%= f.label :status, class: 'sr-only' %>
+      <%= f.select 'filter[status]', grouped_options_for_select(grouped_subscription_filters, selected = params.try(:[], 'filter').try(:[], 'status')), { include_blank: 'Select Status' }, { class: 'form-control custom-field search-filters' } %>
+    </div>
+    <%= f.hidden_field :term, id: 'hidden-term' %>
+
+    <%= f.submit 'Filter', class: 'btn btn-primary' %>
+    <%= link_to 'Clear Filter', bpanel_user_product_versions_path, class: 'ml-2 btn btn-primary clear-filter' %>
+  <% end %>
+</div>
+
+<div class="table-responsive">
+  <table class="admin">
+    <thead class="thead-dark">
+      <tr>
+        <th>Customer ID</th>
+        <th>Name</th>
+        <th>Company Name</th>
+        <th>Email</th>
+        <th>Phone No</th>
+        <th class="text-center">Quantity</th>
+        <th>Product Name</th>
+        <th>Product Type</th>
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="items-list">
+      <% @subscriptions.each do |grouped_subscriptions| %>
+        <tr>
+          <td><%= grouped_subscriptions.first.user.customer_id %></td>
+          <td><%= titleize_string(grouped_subscriptions.first.user.full_name) %></td>
+          <td><%= titleize_string(grouped_subscriptions.first.user.company_name) %></td>
+          <td><%= grouped_subscriptions.first.user.email %></td>
+          <td class="nowrap"><%= grouped_subscriptions.first.user.phone %></td>
+          <td class="text-center"><%= grouped_subscriptions.size %></td>
+          <td><%= titleize_string(grouped_subscriptions.first.product.title) %></td>
+          <td><%= titleize_string(grouped_subscriptions.first.product.product_type) %></td>
+          <td class="text-center">
+            <%= link_to user_subscriptions_bpanel_user_product_versions_path(grouped_subscriptions.first.user), data: { toggle: 'tooltip', placement: 'top', turbolinks: false }, title: 'View Details' do %>
+              <i class="fas fa-eye"></i>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<ul class="pagination">
+  <%= paginate @subscriptions %>
+</ul>
+
+<div class="modal fade" id="subscriptionNoteModal" tabindex="-1" role="dialog" aria-labelledby="subscriptionNoteModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="subscriptionNoteModalTitle">Add Note</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="user-note-modal-content"></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade bulk-modal" id="bulkInvitationModal" tabindex="-1" role="dialog" aria-labelledby="paidModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Are you sure you want to send emails?</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="paid-modal-content"></div>
+    </div>
+  </div>
+</div>

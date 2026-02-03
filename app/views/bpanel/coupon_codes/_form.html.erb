@@ -1,0 +1,72 @@
+<%= render 'shared/errors', object: coupon_code %>
+
+<%= form_with(model: coupon_code, url: url, local: true, class: 'parsley-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :code,"Code Name" %>
+        <%= form.text_field :code, required: true, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :redeem_times %>
+        <%= form.number_field :redeem_times, required: true, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :discount_type %>
+        <%= form.select :discount_type, CouponCode.discount_types.keys.map{|disc_type| [disc_type.titleize, disc_type]}, { include_blank: 'Select Discount Type'}, { class: 'form-control', required: true } %>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :discount_value %>
+        <%= form.text_field :discount_value, required: true, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :active_from %>
+        <div class='input-group date datetime' id='datetimepicker1' data-target-input='nearest'>
+          <%= form.text_field :active_from, value: coupon_code.new_record? ? datetimepicker_display_format(Time.current) : datetimepicker_display_format(coupon_code.active_from), class: 'form-control datetimepicker-input custom-datetime', id: '', target: '#datetimepicker1' %>
+          <div class='input-group-append' data-target='#datetimepicker1' data-toggle='datetimepicker'>
+            <div class='input-group-text'><i class='fa fa-calendar ml-1 mr-1'></i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :expiry %>
+        <div class='input-group date datetime' id='datetimepicker2' data-target-input='nearest'>
+          <%= form.text_field :expiry, value: datetimepicker_display_format(coupon_code.expiry), class: 'form-control datetimepicker-input custom-datetime-expiry', id: '', target: '#datetimepicker2' %>
+          <div class='input-group-append' data-target='#datetimepicker2' data-toggle='datetimepicker'>
+            <div class='input-group-text'><i class='fa fa-calendar ml-1 mr-1'></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= form.label :products %>
+        <%= form.select :product_ids, Product.shop_products.map { |product| [titleize_string(product.title), product.id] }, { required: true }, { class: 'form-control coupon-products-chosen', multiple: true } %>
+      </div>
+
+      <button type="button" class="chosen-toggle select">Select all</button>
+      <button type="button" class="chosen-toggle deselect">Deselect all</button>
+    </div>
+  </div>
+
+  <div class="actions mt-5">
+    <%= link_to 'Back', bpanel_coupon_codes_path, class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

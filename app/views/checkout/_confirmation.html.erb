@@ -1,0 +1,14 @@
+<div class="card-block">
+  <h4>Thank you for your order.</h4>
+
+  <% if @payment.automated? %>
+    <p class="order-no">Order Number is: <span class='price-default badge badge-primary'><%= @payment.order_number %></span></p>
+    <p>You will receive an email shortly at <%= current_user.email %>.</p>
+  <% else %>
+    <p class="order-no">
+      Your order <span class='price-default badge badge-primary'><%= @payment.id %></span> is in pending status.
+    </p>
+    <p>Please contact Brentmark at <a href="mailto:sales@brentmark.com">sales@brentmark.com</a> to arrange payment for your recent purchase.</p>
+  <% end %>
+  <p><%= link_to 'View Subscriptions', dashboard_path %></p>
+</div>

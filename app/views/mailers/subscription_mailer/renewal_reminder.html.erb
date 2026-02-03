@@ -1,0 +1,83 @@
+<div class="bg">
+  <div class="white-bg">
+    <table cellpadding="0" cellspacing="0">
+      <thead>
+        <tr>
+          <th><div class="logo"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="f-bold name-space">Dear <%= @user.first_name.titleize %>,</td>
+        </tr>
+        <tr>
+          <td>
+            <% if @upvs_with_auto_on_titles.present? %>
+              <p>
+                Just a friendly reminder that your subscription for <%= raw @upvs_with_auto_on_titles.map { |product_title| make_bold(titleize_string(product_title)) }.to_sentence %> is set to automatically renew in <%= @days == 30 ? 'thirty (30)' : 'three (3)' %> days 
+                <% if @upvs_with_auto_off_titles.present? %>
+                  and <%= raw @upvs_with_auto_off_titles.map { |product_title| make_bold(titleize_string(product_title)) }.to_sentence %> is <strong>not</strong> set to automatically renew in <%= @days == 30 ? 'thirty (30)' : 'three (3)' %> days
+                <% end %>
+                  .
+              </p>
+              <p>
+                To ensure you will not experience any downtime in the availability of your product(s), please confirm you have updated the credit card and account billing information in your account.
+                <% if @upvs_with_auto_off_titles.present? %>
+                  Please turn renew on or manually renew.
+                <% end %>
+              </p>
+
+              <p>
+                Brentmark will issue an automatic renewal for your licensed products using this information.
+                If your account information needs updating, don’t worry, there is still time!
+                If you have already ensured your information is up-to-date, please disregard this reminder.
+              </p>
+            <% elsif @upvs_with_auto_off_titles.present? %>
+              <p>
+                Just a friendly reminder that your subscription for <%= raw @upvs_with_auto_off_titles.map { |product_title| make_bold(titleize_string(product_title)) }.to_sentence %> is <strong>not</strong> set to automatically renew in <%= @days == 30 ? 'thirty (30)' : 'three (3)' %> days.
+              </p>
+              <p>
+                Please turn renew ON or manually renew.
+              </p>
+              <p>
+                For instructions on how to turn renew ON, <%= link_to 'click here', auto_renew_instructions_dashboard_url %>.<br>
+                For instructions on how to manually renew, <%= link_to 'click here', manual_renew_instructions_dashboard_url %>.
+              </p>
+            <% end %>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>
+              We here at Brentmark hope you are happy with your products and the level of service you have received.
+              Should you have any additional questions or concerns, please feel free to reach out to one of our team members.
+              You can also now chat with a team member on our website <%= link_to 'www.brentmark.com', 'https://www.brentmark.com/' %>.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <p>Brentmark thanks you for continuing to be a loyal customer.</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>Best Regards,</p>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <p>
+              Nicole L. Maholtz<br>
+              President and CEO<br>
+              <a href='mailto:<%= ADMIN_EMAIL %>' target='_blank'><%= ADMIN_EMAIL %>
+            </p>
+          </td>
+        </tr>
+        <%= render 'mailers/footer', user: @user %>
+      </tbody>
+    </table>
+  </div>
+</div>

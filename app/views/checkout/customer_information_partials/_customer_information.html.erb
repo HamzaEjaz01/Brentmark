@@ -1,0 +1,93 @@
+<div class="card-block">
+  <%= form_with(model: current_user, url: billing_information_checkout_index_path,method: :patch, id: 'customer-info-form', class: 'w-100') do |f| %>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :first_name, class: 'required' %>
+        <%= f.text_field :first_name, autofocus: true, required: true, class: 'form-control' %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :last_name, class: 'required' %>
+        <%= f.text_field :last_name, required: true, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :company_name, class: 'required' %>
+        <%= f.text_field :company_name, required: true, class: 'form-control' %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :state, class: 'required' %>
+        <%= f.select :state, options_for_select(fetch_us_information('state_name'), selected: f.object.state), { include_blank: 'Select State' }, { class: 'form-control chosen state-select', required: true, "data-city-selector": "customer-info-form-city-select" } %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :address_line1, class: 'required' %>
+        <%= f.text_field :address_line1, required: true, class: 'form-control' %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :address_line2 %>
+        <%= f.text_field :address_line2, class: 'form-control' %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :phone, class: 'required' %>
+        <%= f.text_field :phone, required: true, id: 'phone-field', class: 'form-control', pattern: User::PHONE_VALIDATOR_REGEX%>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :extension %>
+        <%= f.text_field :extension, class: 'form-control', maxlength: 4 %>
+      </div>
+    </div>
+
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :city, class: 'required' %>
+        <%= f.text_field :city, class: 'form-control', required: true %>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :zip_code, 'Zip Code', class: 'required' %>
+        <%= f.text_field :zip_code, required: true, class: 'form-control', placeholder: '#####-####', id: 'zip-code' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+      <div class="form-group">
+        <%= f.label :country, class: 'required' %>
+        <%= f.text_field :country, required: true, class: 'form-control', value: "United States (US)", readonly: true %>
+      </div>
+    </div>
+  </div>
+  <%= f.hidden_field :by_admin, value: true if edit_user_by_admin? %>
+
+  <div class="form-group">
+    <div class="continue-btn">
+      <%= f.submit "Continue", class: 'btn btn-primary checkout-form-button'%>
+    </div>
+  </div>
+  <% end %>
+</div>

@@ -1,0 +1,128 @@
+<nav class="navbar dashboard-navbar" id='client-custom-navbar'>
+  <div class="m-grid">
+    <%= link_to '', WP_SITE_URL, id: 'client-side-logo', class: 'navbar-brand' %>
+
+    <% if show_dashboard_header?(current_user) %>
+      <div class="d-lg-none d-sm-block">
+        <div class="right-nav">
+          <div class="d-flex gap-1">
+            <div class="quick-links">
+              <% if true_user.present? && true_user.admin? %>
+                <div class='envelope'>
+                  <%= link_to bpanel_users_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Admin Panel' do %>
+                    <i class="fas fa-users-cog"></i>
+                  <% end %>
+                </div>
+              <% end %>
+              <div class="dashboard">
+                <%= link_to dashboard_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Dashboard' do %>
+                  <i class="fa fa-th"></i>
+                <% end %>
+              </div>
+              <div class="dashboard">
+                <%= link_to media_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Video Library' do %>
+                  <i class="fa fa-video"></i>
+                <% end %>
+              </div>
+              <div class="question">
+                <div class="notifications-dropdown" data-user-id=<%= current_user.id %> id='notifications-header' data-toggle='tooltip' title='Notifications' data-placement='bottom'>
+                  <%= render 'layouts/dashboard/notifications_dropdown' %>
+                </div>
+              </div>
+              <div class="envelope">
+                <%= link_to WP_SITE_URL + 'contact/', data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Contact Us', target: '_blank' do %>
+                  <i class="fa fa-envelope"></i>
+                <% end %>
+              </div>
+  
+              <div class="envelope">
+                <%= link_to root_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Products' do %>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 34 24" class="header-laptop">
+                  <path class="cls-1" d="M30.038,16.925H3.993V4.167A3.8,3.8,0,0,1,7.356.984L26.884,1a3.833,3.833,0,0,1,3.154,3.17V16.925ZM16.774,2.232C15.24,3.121,13.149,3.823,11.71,4.8a1.254,1.254,0,0,0-.617,1.046c0.134,2.006-.169,4.234,0,6.213a1.253,1.253,0,0,0,.57,1.019c1.414,1.058,3.362,1.844,4.817,2.9a1.346,1.346,0,0,0,1.119-.027c1.536-.647,3.2-2.17,4.769-2.877a1.253,1.253,0,0,0,.57-1.019c0.169-1.978-.134-4.207,0-6.213a1.258,1.258,0,0,0-.57-1.019c-1.577-.653-3.22-1.886-4.784-2.478A1.225,1.225,0,0,0,16.774,2.232ZM33.59,18.151a4.885,4.885,0,0,1-3.7,4.792c-8.375.254-16.8,0.052-25.187,0.1A4.873,4.873,0,0,1,.441,18.151H33.59ZM21.677,5.816l-0.095.17L17.04,8.326l-4.687-2.4,0.765-.51c1.123-.481,2.231-1.359,3.329-1.839a1.207,1.207,0,0,1,1.188.023Zm-5.253,8.657-3.7-2.188A2.181,2.181,0,0,1,12.28,11.6V7.117l4.144,2.26v5.1Zm1.184,0v-5.1l4.144-2.26V11.6a2.181,2.181,0,0,1-.449.685Z"/>
+                </svg>  
+                <% end %>
+              </div>
+  
+              <div class="envelope">
+                <%= link_to profile_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Profile' do %>
+                  <i class="fas fa-user-alt"></i>
+                <% end %>
+              </div>
+  
+              <div class="envelope">
+                <%= link_to destroy_user_session_path,  data: { toggle: 'tooltip', placement: 'bottom' }, method: :delete, title: 'Logout'  do %>
+                  <i class="fas fa-sign-out-alt"></i>
+                <% end %>
+              </div>
+            </div>
+            <div class="envelope shoping-cart">
+              <%= render 'layouts/nav_cart_mobile' %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <% if show_dashboard_header?(current_user) %>
+    <div class="d-lg-block d-none ">
+      <div class="right-nav">
+        <div class="d-flex align-items-center gap-2">
+          <div class="quick-links">
+            <% if true_user.present? && true_user.admin? %>
+              <div class='envelope'>
+                <%= link_to bpanel_users_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Admin Panel' do %>
+                  <i class="fas fa-users-cog"></i>
+                <% end %>
+              </div>
+            <% end %>
+            <div class="dashboard">
+              <%= link_to dashboard_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Dashboard' do %>
+                <i class="fa fa-th"></i>
+              <% end %>
+            </div>
+            <div class="dashboard">
+              <%= link_to media_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Video Library' do %>
+                <i class="fa fa-video"></i>
+              <% end %>
+            </div>
+            <div class="question">
+              <div class="notifications-dropdown" data-user-id=<%= current_user.id%> id='notifications-header' data-toggle='tooltip' title='Notifications' data-placement='bottom'>
+                <%= render 'layouts/dashboard/notifications_dropdown' %>
+              </div>
+            </div>
+            <div class="envelope">
+              <%= link_to WP_SITE_URL + 'contact/', data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Contact Us', target: '_blank' do %>
+                <i class="fa fa-envelope"></i>
+              <% end %>
+            </div>
+  
+            <div class="envelope">
+              <%= link_to root_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Products' do %>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 34 24" class="header-laptop">
+                  <path class="cls-1" d="M30.038,16.925H3.993V4.167A3.8,3.8,0,0,1,7.356.984L26.884,1a3.833,3.833,0,0,1,3.154,3.17V16.925ZM16.774,2.232C15.24,3.121,13.149,3.823,11.71,4.8a1.254,1.254,0,0,0-.617,1.046c0.134,2.006-.169,4.234,0,6.213a1.253,1.253,0,0,0,.57,1.019c1.414,1.058,3.362,1.844,4.817,2.9a1.346,1.346,0,0,0,1.119-.027c1.536-.647,3.2-2.17,4.769-2.877a1.253,1.253,0,0,0,.57-1.019c0.169-1.978-.134-4.207,0-6.213a1.258,1.258,0,0,0-.57-1.019c-1.577-.653-3.22-1.886-4.784-2.478A1.225,1.225,0,0,0,16.774,2.232ZM33.59,18.151a4.885,4.885,0,0,1-3.7,4.792c-8.375.254-16.8,0.052-25.187,0.1A4.873,4.873,0,0,1,.441,18.151H33.59ZM21.677,5.816l-0.095.17L17.04,8.326l-4.687-2.4,0.765-.51c1.123-.481,2.231-1.359,3.329-1.839a1.207,1.207,0,0,1,1.188.023Zm-5.253,8.657-3.7-2.188A2.181,2.181,0,0,1,12.28,11.6V7.117l4.144,2.26v5.1Zm1.184,0v-5.1l4.144-2.26V11.6a2.181,2.181,0,0,1-.449.685Z"/>
+                </svg>              
+              <% end %>
+            </div>
+  
+            <div class="envelope">
+              <%= link_to profile_path, data: { toggle: 'tooltip', placement: 'bottom' }, title: 'Profile' do %>
+                <i class="fas fa-user-alt"></i>
+              <% end %>
+            </div>
+  
+            <div class="envelope">
+              <%= link_to destroy_user_session_path,  data: { toggle: 'tooltip', placement: 'bottom' }, method: :delete, title: 'Logout'  do %>
+                <i class="fas fa-sign-out-alt"></i>
+              <% end %>
+            </div>
+            
+          </div>
+          <div class="envelope shoping-cart">
+            <%= render 'layouts/nav_cart_mobile' %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</nav>

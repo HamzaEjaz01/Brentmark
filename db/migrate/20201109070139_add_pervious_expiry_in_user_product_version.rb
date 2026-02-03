@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+
+class AddPerviousExpiryInUserProductVersion < ActiveRecord::Migration[6.0]
+  def change
+    add_column :user_product_versions, :prev_expiry, :datetime
+  end
+end

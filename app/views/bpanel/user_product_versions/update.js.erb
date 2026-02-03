@@ -1,0 +1,43 @@
+$('#app-spinner').addClass('d-none');
+
+<% if @user_product_version.valid? %>
+  $("#subscription-row-<%= @user_product_version.id %>").find('.action-link-<%= @user_product_version.id %>').addClass('close-its-tooltip');
+
+  var refresh_tooltip_link = document.getElementById('refresh-tooltip');
+  refresh_tooltip_link.click();
+  var link = document.getElementById('close-modal');
+  link.click();
+
+  <% case params[:user_product_version][:message] %>
+  <% when "restore" %>
+    Swal.fire('Success!', 'Subscription has been restored successfully.' , 'success');
+  <% when "cancel" %>
+    Swal.fire('Success!', 'Subscription has been cancelled successfully.' , 'success');
+  <% when "paid" %>
+    Swal.fire('Success!', 'Subscription payment successfully marked as paid.' , 'success');
+  <% when "pending" %>
+    Swal.fire('Success!', 'Subscription payment successfully marked as pending.' , 'success');
+  <% when "renew" %>
+    Swal.fire('Success!', 'Subscription has been renew successfully.' , 'success');
+  <% when "free" %>
+    Swal.fire('Success!', 'Subscription is successfully marked as free and note is saved for it.' , 'success');
+  <% when "update-expiry" %>
+    Swal.fire('Success!', "Subscription's expiry has been updated successfully." , 'success');
+  <% when "show-download" %>
+    Swal.fire('Success!', "The show mode for Download button has been updated successfully." , 'success');
+  <% when "hide-download" %>
+    Swal.fire('Success!', "The hide mode for Download button has been updated successfully." , 'success');
+  <% else %>
+    Swal.fire('Success!', 'Subscription has been updated successfully.' , 'success');
+  <% end %>
+
+  $("#subscription-row-<%= @user_product_version.id %>").replaceWith("<%= j render 'bpanel/users/subscription', subscription: @user_product_version %>");
+
+  refresh_tooltip_link.click();
+<% else %>
+    <% if @user_product_version.errors[:expiry].present? %>
+      Swal.fire('Oops!', 'Expiry is invalid!.', 'error');
+    <% else %>
+      Swal.fire('Oops!', 'Something went wrong, please try later!.', 'error');
+    <% end %>
+<% end %>

@@ -1,0 +1,49 @@
+# MySQL. Versions 5.5.8 and up are supported.
+#
+# Install the MySQL driver
+#   gem install mysql2
+#
+# Ensure the MySQL gem is defined in your Gemfile
+#   gem 'mysql2'
+#
+# And be sure to use new-style password hashing:
+#   https://dev.mysql.com/doc/refman/5.7/en/password-hashing.html
+#
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: root
+  password:
+  socket: /tmp/mysql.sock
+  variables:
+    sql_mode: "traditional"
+
+development:
+  <<: *default
+  database: brentmark_portal_development
+
+test:
+  <<: *default
+  database: brentmark_portal_test
+
+staging:
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= Rails.application.credentials[:staging][:db][:username] %>
+  password: <%= Rails.application.credentials[:staging][:db][:password] %>
+  database: brentmark_portal_staging
+  socket: /var/run/mysqld/mysqld.sock
+  variables:
+    sql_mode: "traditional"
+
+production:
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  database: brentmark_portal_production
+  username: <%= Rails.application.credentials[:production][:db][:username] %>
+  password: <%= Rails.application.credentials[:production][:db][:password] %>
+  variables:
+    sql_mode: "traditional"

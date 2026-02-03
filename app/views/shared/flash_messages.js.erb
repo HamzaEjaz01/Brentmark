@@ -1,0 +1,11 @@
+$('#app-spinner').addClass('d-none');
+$('#flash-messages').html("<%= j render 'shared/flash_messages' %>");
+$(".alert").delay($('#notification-delay').data('delayAmount')).slideUp(200);
+
+if($('#coupon_code') != undefined) {
+  $('#coupon_code').val('');
+}
+
+<% if params[:index].present? && params[:product_id].present? %>
+  $('#line_item_quantity_<%= params[:index] %>').val("<%= current_cart&.pending_line_items&.find_by(product_id: params[:product_id])&.quantity %>")
+<% end %>

@@ -1,0 +1,56 @@
+footer.shop {
+  background-color: #282a2b;
+  border-color: #4b4c4d;
+  border-top-width: 1px;
+  padding-top: 19px;
+  padding-bottom: 15px;
+  font-size: 12px;
+  text-align: center;
+  color: white;
+  margin-top: 60px;
+  float: left;
+  width: 100%;
+  ul {
+    margin: 0px;
+    padding: 0px;
+    li {
+      list-style: none;
+      border-right: 1px solid #fff;
+      display: inline-block;
+      padding: 0px 3px 0px 1px;
+      margin: 7px 0px;
+      line-height: 11px;
+      &:last-child {
+        border-right: 0px;
+      }
+      a {
+        color: white;;
+      }
+    }
+  }
+}
+
+.top-navi-btn {
+  background-color: #333;
+  border-radius: 4px 4px 0 0;
+  bottom: 0px;
+  color: #fff;
+  height: 35px;
+  position: fixed;
+  right: 75px;
+  text-align: center;
+  text-transform: uppercase;
+  width: 48px;
+  opacity: .9;
+  z-index: 100000;
+  transition: all .2s ease-in-out 0s;
+  display: flex;
+  justify-content: center;
+  align-items: center;;
+}
+
+@media only screen and (max-width: 991px) {
+  .top-navi-btn {
+    right: 0px;
+  }
+}

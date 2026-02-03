@@ -1,0 +1,71 @@
+<div class="admin-main-heading">
+  <div class="main-heading"><h1>Alert</h1></div>
+  <div class="admin-btn-section">
+    <%= link_to 'Back', bpanel_alerts_path, class: 'btn btn-primary' %>
+
+    <% if @alert.to_be_published? %>
+      <%= link_to 'Edit', edit_bpanel_alert_path(@alert), class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+</div>
+
+<div class="admin-show-page">
+  <div class="grid-column-view">
+    <div>
+      <div class="mb-10">
+        <div class="label">Title:</div>
+        <div class="user-info"><%= @alert.title %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Message:</div>
+        <div class="user-info"><%= @alert.message.html_safe %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">General Alert:</div>
+        <div class="user-info"><%= wordify_boolean(@alert.general) %></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="mb-10">
+        <div class="label">Notify All Users:</div>
+        <div class="user-info"><%= wordify_boolean(@alert.general) %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Publish At:</div>
+        <div class="user-info"><%= publication_time(@alert) %></div>
+      </div>
+
+      <div class="mb-10">
+        <div class="label">Created At:</div>
+        <div class="user-info"><%= est_time_format(@alert.created_at) %></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% unless @alert.general %>
+  <div class="admin-main-heading">
+    <div class="main-heading mt-5"><h2>Associated Products</h2></div>
+  </div>
+  <div class="admin-show-page">
+    <table class="admin">
+      <thead class="thead-dark">
+        <tr>
+          <th>Title</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @alert.products.each do |product| %>
+          <tr>
+            <td><%= product.title %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

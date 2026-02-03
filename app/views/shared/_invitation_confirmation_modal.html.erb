@@ -1,0 +1,11 @@
+<div>
+  <p>Please note by clicking Yes, an email will be sent to user with confirmation instruction.</p>
+  <div class='clearfix mb-3'></div>
+  <div class='clearfix mb-3'></div>
+  <div class='row'>
+    <div class='bulk-btns'>
+      <%= button_to 'No', '#', class: 'btn btn-primary', 'data-dismiss': "modal" %>
+      <%= link_to 'Yes', '#', class: 'btn btn-primary link-to-invite', method: :post %>
+    </div>
+  </div>
+</div>

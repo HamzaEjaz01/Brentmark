@@ -1,0 +1,34 @@
+<%= form_with(model: user, url: profile_path(user_id: user), remote: remote, html: { method: :put, class: 'parsley-form' }) do |f| %>
+  <%= render 'shared/errors', object: user if user.errors.any? %>
+  <div class='row'>
+    <div class='col-md-6'>
+      <div id="toggles" class="form-group email-sub-toggle">
+        <%= f.check_box :portal_marketing_email, class: 'ios-toggle child-sub-toggle checkbox' %>
+        <label for='user_portal_marketing_email' class="checkbox-label" data-off="Brentmark Marketing Emails: Off" data-on="Brentmark Marketing Emails: On" ></label>
+      </div>
+    </div>
+    <div class='col-md-6'>
+      <div id="toggles" class="form-group email-sub-toggle">
+        <%= f.check_box :curator_marketing_email, class: 'ios-toggle child-sub-toggle checkbox' %>
+        <label for='user_curator_marketing_email' class="checkbox-label" data-off="Curator Marketing Emails: Off" data-on="Curator Marketing Emails: On" ></label>
+      </div>
+    </div>
+  </div>
+  <div class='row'>
+    <div class='col-md-6'>
+      <div id="toggles" class="form-group email-sub-toggle">
+        <%= f.check_box :portal_product_email, class: 'ios-toggle child-sub-toggle checkbox' %>
+        <label for='user_portal_product_email' class="checkbox-label" data-off="Brentmark Product Emails: Off" data-on="Brentmark Product Emails: On" ></label>
+      </div>
+    </div>
+    <div class='col-md-6'>
+      <div id="toggles" class="form-group email-sub-toggle">
+        <%= f.check_box :curator_product_email, class: 'ios-toggle child-sub-toggle checkbox' %>
+        <label for='user_curator_product_email' class="checkbox-label" data-off="Curator Product Emails: Off" data-on="Curator Product Emails: On" ></label>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-grid email-save-btn">
+    <%= f.submit 'Save', class: 'btn btn-primary' %>
+  </div>
+<% end %>

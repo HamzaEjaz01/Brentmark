@@ -1,0 +1,17 @@
+<table class="admin">
+  <thead class="thead-dark">
+    <tr>
+      <th>Card Number Ending with: </th>
+    </tr>
+  </thead>
+
+  <tbody>
+      <tr>
+        <td><%= user_card.card_last4 %></td>
+      </tr>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'Change User Card', profile_path, class: 'btn btn-primary'%>

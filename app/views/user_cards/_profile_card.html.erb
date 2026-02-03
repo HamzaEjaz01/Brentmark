@@ -1,0 +1,97 @@
+<% if card_service_response.present? %>
+  <div class="grid-row card-service-response">
+    <div class="alert <%= alert_class %> alert-dismissible fade show">
+      <span><%= card_service_response %></span>
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+  </div>
+<% end %>
+
+<div class="form-grid">
+  <div class="grid-row grid-add-btn">
+    <div class="label-grid">
+      <h3>Payment Information</h3>
+    </div>
+    <%= link_to 'Update Payment Information', '#payment-information-section', data: { toggle: 'collapse' } %>
+  </div>
+
+  <div id="user-card-errors">
+    <%= render 'shared/errors', object: card if card.errors.any? %>
+  </div>
+
+  <% if card.persisted? %>
+    <div class="row">
+      <span class='ml-3'><%= "#{card.card_type} xxxxxxxx#{card.card_last4}" %></span>
+      <span class='ml-3'>Exp <%= "#{card.card_exp_month} / #{card.card_exp_year}" %></span>
+      <div class="icon-btn mr-3">
+        <%= link_to user_card_path(card.id, user_id: card.user_id), method: :delete, remote: true, class: 'swal', class: 'swal ml-3', data: { swal_msg: 'Are you sure you wish to delete this credit card?' } do %>
+          <i class="fa fa-trash-alt"></i>
+      </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% CREDIT_CARD_TYPE_MAPPING.keys.each do |card_icon| %>
+    <%= content_tag(:span, '', id: card_icon, data: { icon_src: image_path("card_icons/#{card_icon}-icon.svg") }) %>
+  <% end %>
+
+  <div class="edit-grid-wrapper">
+    <div class="collapse <%= 'show' if card.errors.any? || (alert_class.present? && alert_class == 'alert-danger') %>" id="payment-information-section">
+      <%= form_with model: card, local: false, class: 'w-100 credit-card-form' do |f| %>
+        <div class="row mt-3">
+          <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6">
+            <label>Payment Preference</label>
+            <div class="radio-grid">
+              <% User.payment_methods.keys.each do |payment_method| %>
+                <div>
+                  <%= radio_button_tag 'user[payment_method]', payment_method, payment_method == user.payment_method, id: "id_#{payment_method}", class: 'payment-method-radio-btn', data: { card_exits: card.persisted? } %>
+                  <%= f.label payment_method.to_sym, for: "id_#{payment_method}" %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-sm-1 col-md-1 col-lg-1"></div>
+
+          <div class="col-xs-12 col-sm-5 col-md-5 col-lg-5 <%= 'd-none' unless user.other? %>" id="other-payment-method-field">
+            <div class="form-group">
+              <label class="required">Mention Other Payment Method</label>
+              <%= text_area_tag 'user[other_payment_method]', user.other_payment_method, class: 'form-control h-100 mb-3' %>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid mt-3 <%= 'd-none' if !user.credit_card? || card.persisted? %>" id="credit-card-section">
+          <div class="form-group">
+            <%= f.label 'Credit Card Number', class: 'required' %>
+            <div class="card-number-icon">
+              <%= f.telephone_field 'card_number', class: 'form-control', id: 'cc-num', data: { invalid_msg: t('user_card.invalid_number'), incomplete_msg: t('user_card.incomplete_number') } %>
+              <%= image_tag '', id: 'card-type-image' %>
+              <div class="invalid-feedback" id="cc-num-feedback"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <%= f.label :card_expiry, 'Expiry', class: 'required' %>
+            <%= text_field_tag :card_expiry, '', class: 'form-control', id: 'cc-expiry', data: { invalid_msg: t('user_card.invalid_expiry_date'), incomplete_msg: t('user_card.incomplete_expiry_date') }, placeholder: 'MM/YYYY' %>
+            <div class="invalid-feedback" id="cc-expiry-feedback"></div>
+          </div>
+          <%= f.hidden_field :card_exp_month, id: 'exp-month' %>
+          <%= f.hidden_field :card_exp_year, id: 'exp-year' %>
+          <%= f.hidden_field :card_type, id: 'card-type' %>
+          <%= f.hidden_field :user_id, value: card.user_id || user.id %>
+          <div class="form-group">
+            <%= f.label :cvc, 'CVC', class: 'required' %>
+            <%= f.text_field :cvc, class: 'form-control', id: 'cc-cvc', data: { invalid_msg: t('user_card.invalid_cvc'), incomplete_msg: t('user_card.incomplete_cvc') } %>
+            <div class="invalid-feedback" id="cc-cvc-feedback"></div>
+            <small class='d-block p-2 d-none' id='cvc-digits'></small>
+          </div>
+        </div>
+
+        <div class="update-btn">
+          <%= link_to 'Close', '#payment-information-section', data: { toggle: 'collapse' }, class: 'btn btn-link mr-3' %>
+          <%= f.submit 'Update Payment Information', class: 'btn btn-primary', id: 'create-card-btn' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

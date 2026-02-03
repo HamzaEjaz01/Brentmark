@@ -1,0 +1,38 @@
+<%= render 'shared/errors', object: signature %>
+
+<%= form_with(model: signature, url: [:bpanel, signature], local: true, class: 'parsley-form') do |form| %>
+  <div class="row">
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="form-group">
+        <%= form.label :signature_type, 'Signature Type *' %>
+        <%= form.select :signature_type, options_from_collection_for_select(Signature::SIGNATURE_TYPE_COLLECTION, :actual_value, :display_value, form.object.signature_type), { include_blank: 'Select Signature Type'}, { class: 'form-control', required: true, id: 'signature-type' } %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="form-group">
+        <%= form.label :title, 'Title *' %>
+        <%= form.text_area :title, required: true, class: 'form-control' %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="form-group">
+        <%= form.label :header, 'Header *' %>
+        <% if form.object.body.blank? %>
+          <%= form.text_area :body, class: 'form-control notification-message tinymce', required: true, value: (image_tag "#{Rails.application.credentials[Rails.env.to_sym][:domain]}images/mail-logo.png", height: 90)%>
+        <% else %>
+          <%= form.text_area :body, class: 'form-control notification-message tinymce', required: true %>
+        <% end %>
+      </div>
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+      <div class="form-group">
+        <%= form.label :footer, 'Footer *' %>
+        <%= form.text_area :footer, required: true, class: 'form-control notification-message tinymce', value: form.object.footer ? form.object.footer : '© 2021 Brentmark, Inc. All rights reserved.' %>
+      </div>
+    </div>
+  </div>
+  <div class="actions mt-5">
+    <%= link_to 'Back', bpanel_signatures_path, class: 'btn btn-primary' %>
+    <%= form.submit class: 'btn btn-primary' %>
+  </div>
+<% end %>

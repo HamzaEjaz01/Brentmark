@@ -1,0 +1,194 @@
+<div class="admin-show-page" id="user-subscriptions-section">
+  <% subscriptions.each do |_, subscriptions_group| %>
+    <div class="title-section" data-toggle="collapse" data-target="#subscriptions-list-<%= subscriptions_group.first.product.id %>" >
+      <div class="left-secton">
+        <h4><%= subscriptions_group.first.product.title %></h4>
+        <span><%= titleize_string(subscriptions_group.first.product.product_type) %> | <%= pluralize(subscriptions_group.size, 'License') %></span>
+      </div>
+      <div class="arrow">
+        <%= link_to '', "#subscriptions-list-#{subscriptions_group.first.product.id}", data: { toggle: 'collapse' }, role: 'button', aria: { 'expanded' => 'false', 'controls' => "subscriptions-list-#{subscriptions_group.first.product.id}" } %>
+      </div>
+    </div>
+
+    <div class="collapse mb-4 subscription-grid" id="subscriptions-list-<%= subscriptions_group.first.product.id %>">
+      <% unless true_user.manager? %>
+        <div class="heading-section">
+          <div class="btn-section">
+            <div class="search-table">
+              <div class="form-inline bulk-operation-section">
+                <div class="form-group mr-2">
+                  <%= select_tag 'bulk_options', options_for_select(bulk_actions_options.map { |key, value| [key, value] }), { prompt: 'Select Bulk Action', class: 'form-control role-filter' } %>
+                </div>
+
+                <%= submit_tag 'Perform', class: 'btn btn-primary mr-2 bulk-actions-perform', data: { 'subscriptions-form' => "bulk-actions-#{subscriptions_group.first.product.id}", 'renew-url' => bulk_renew_bpanel_user_product_versions_path }, disabled: true %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <%= form_with url: '#', local: true, id: "bulk-actions-#{subscriptions_group.first.product.id}", method: :post do |f| %>
+        <% form_authenticity_token %>
+        <%= f.hidden_field 'user_product_version[user_id]', value: @user.id %>
+
+      <div>
+        <table class="admin scrollable-table" data-left-columns="<%= subscriptions_group.first.product.desktop_app? ? 5 : 0 %>">
+          <thead>
+            <td>
+              <% unless true_user.manager? %>
+                <th class="check-all"><input type='checkbox' class='select-all-subscriptions'></th>
+              <% end %>
+              <th>Product</th>
+              <th>License</th>
+              <th>Licensee</th>
+              <th>Expiry</th>
+              <th class="nowrap">Type of Payment</th>
+              <% if subscriptions_group.first.product.desktop_app? %>
+                <th>Version Name</th>
+                <th>Version Number</th>
+                <th>Download History</th>
+              <% end %>
+              <th class="nowrap">Subscription Status</th>
+              <% unless true_user.manager? %>
+                <th class="text-center">Action</th>
+              <% end %>
+            </td>
+          </thead>
+
+          <tbody>
+            <% subscriptions_group.each do |subscription| %>
+              <tr id="subscription-row-<%= subscription.id %>">
+                <% unless true_user.manager? %>
+                  <td><%= check_box_tag 'user_product_version[ids][]', subscription.id, false, class: 'subscription-checkbox' %></td>
+                <% end %>
+                <td><%= titleize_string(subscription.product.title) %></td>
+                <td><%= subscription.license %></td>
+                <td><%= subscription.licensee_email || '' %></td>
+                <td><%= format_date(subscription.expiry) %></td>
+                <% payment_status = titleize_string(subscription.payment_status) %>
+                <% payment_status = subscription.manual? ? ['Manual (', payment_status , ')'].join : ['Credit Card (', payment_status , ')'].join %>
+                <td><%= payment_status %></td>
+                <% if subscription.product.desktop_app? %>
+                  <td><%= titleize_string(subscription.product_version&.name).presence || '-' %></td>
+                  <td><%= titleize_string(subscription.product_version&.version).presence || '-' %></td>
+                  <td><% product_version_download_history(subscription) %></td>
+                <% end %>
+                <td><%= subscription_status(subscription) %></td>
+                <% unless true_user.manager? %>
+                  <td class="text-center nowrap">
+                    <% if subscription.cancelled? %>
+                      <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { status: 'active', message: 'restore' }), data: { toggle: '', swal_msg: 'Are you sure you wish to restore this subscription?' }, title: 'Restore Subscription', method: :put, remote: true, class: "swal action-link-#{subscription.id}" do %>
+                        <i class="fas fa-trash-restore"></i>
+                      <% end %>
+                    <% elsif subscription.expired? %>
+                      <%= link_to renew_subscription_bpanel_user_product_version_path(subscription, user_product_version: { message: 'renew' }), data: { toggle: '', swal_msg: "Are you sure you wish to renew this subscription for $#{round_off_price(subscription.line_item.product_renewal_price)}?", method: :get }, title: 'Renew Subscription', remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+                        <i class="fas fa-sync-alt"></i>
+                      <% end %>
+                    <% else %>
+                      <% if subscription.paid? || subscription.free? %>
+                        <span data-toggle="modal" data-target="#dynamicModal">
+                          <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: subscription.payment_status }), data: { toggle: '', placement: 'top'}, title: 'Update Subscription Expiry', remote: true do %>
+                            <i class="fas fa-clock"></i>
+                          <% end %>
+                        </span>
+
+                        <% if subscription.product.desktop_app? && subscription.is_installed && subscription.show_install_update %>
+                          <span data-toggle="modal" data-target="#dynamicModal">
+                            <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: false, message: 'hide-download' }), data: { toggle: ''}, title: 'Hide Download Button', remote: true do %>
+                              <i class="fas fa-hand-paper"></i>
+                            <% end %>
+                          </span>
+                        <% elsif subscription.product.desktop_app? && subscription.is_installed && !subscription.show_install_update %>
+                          <span data-toggle="modal" data-target="#dynamicModal">
+                            <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: true, message: 'show-download' }), data: { toggle: ''}, title: 'Show Download Button', remote: true do %>
+                              <i class="fas fa-download"></i>
+                            <% end %>
+                          </span>
+                        <% end %>
+                      <% end %>
+                      <% if subscription.manual? %>
+                        <% if subscription.pending? %>
+                          <span data-toggle="modal" data-target="#dynamicModal">
+                            <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: subscription.payment_status }), title: 'Make Payment Paid', remote: true do %>
+                              <i class="fas fa-comment-dollar"></i>
+                            <% end %>
+                          </span>
+                          <span data-toggle="modal" data-target="#dynamicModal">
+                            <%= link_to new_note_bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'free', message: 'free' }), remote: true, data: { toggle: '', placement: 'top' }, title: 'Mark Free' do %>
+                              <i class="fab fa-creative-commons-zero"></i>
+                            <% end %>
+                          </span>
+                          <% if subscription.product.desktop_app? && subscription.is_installed && subscription.show_install_update %>
+                            <span data-toggle="modal" data-target="#dynamicModal">
+                              <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: false, message: 'hide-download' }), data: { toggle: ''}, title: 'Hide Download Button', remote: true do %>
+                                <i class="fas fa-hand-paper"></i>
+                              <% end %>
+                            </span>
+                          <% elsif subscription.product.desktop_app? && subscription.is_installed && !subscription.show_install_update %>
+                            <span data-toggle="modal" data-target="#dynamicModal">
+                              <%= link_to subscription_with_same_expiry_bpanel_user_product_version_path(subscription, user_product_version: { show_install_update: true, message: 'show-download' }), data: { toggle: ''}, title: 'Show Download Button', remote: true do %>
+                                <i class="fas fa-download"></i>
+                              <% end %>
+                            </span>
+                          <% end %>
+                        <% end %>
+                        <% if subscription.free? %>
+                          <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'paid', message: 'paid' }), data: { toggle: '', swal_msg: 'Are you sure you wish to mark payment of this subscription as paid?' }, title: 'Make Payment Paid', method: :put, remote: true, class: "swal action-link-#{subscription.id}" do %>
+                            <i class="fas fa-comment-dollar"></i>
+                          <% end %>
+                          <span data-toggle="modal" data-target="#dynamicModal">
+                            <%= link_to edit_bpanel_note_path(subscription.notes.last), remote: true, data: { toggle: '', placement: 'top' }, title: 'Edit Note' do %>
+                              <i class="far fa-sticky-note"></i>
+                            <% end %>
+                          </span>
+                        <% end %>
+                        <% if subscription.paid? %>
+                          <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { payment_status: 'pending', message: 'pending'}), data: { toggle: '', swal_msg: 'Are you sure you wish to mark payment of this subscription as pending?' }, title: 'Make Payment Pending', method: :put, remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+                            <i class="fas fa-hourglass"></i>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                      <% unless subscription.product.publication? || subscription.product.media? %>
+                        <%= link_to bpanel_user_product_version_path(subscription, user_product_version: { status: 'cancelled', message: 'cancel' }), data: { toggle: '', swal_msg: 'Are you sure you wish to cancel this subscription?' }, title: 'Cancel Subscription', method: :put, remote: true, class: "swal remote-true action-link-#{subscription.id} warning" do %>
+                          <span class="cancel-subscribe"></span>
+                        <% end %>
+                        <% if !subscription.expired? && (subscription.automated? || subscription.manual? && subscription.paid?) %>
+                          <%= link_to renew_subscription_bpanel_user_product_version_path(subscription, user_product_version: { message: 'renew' }), data: { toggle: '', swal_msg: "Are you sure you wish to renew this subscription for $#{round_off_price(subscription.line_item.product_renewal_price)}?", method: :get }, title: 'Renew Subscription', remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+                            <i class="fas fa-sync-alt"></i>
+                          <% end %>
+                        <% end %>
+                      <% end %>
+                    <% end %>
+                    <% if subscription.product_license.present? %>
+                      <%= link_to product_license_path(id: subscription.product_license, from_admin: true, user: subscription.user), method: :delete, class: 'swal', remote: true, data: {toggle: '', swal_msg: 'Are you sure you wish to unassign this product license?' }, title: 'Unassign License' do %>
+                        <i class="fas fa-minus"></i>
+                      <% end %>
+                    <% end %>
+                    <%= link_to bpanel_user_product_version_path(subscription), data: { toggle: '', swal_msg: 'Are you sure you wish to delete this subscription permanently?' }, title: 'Delete Subscription', method: :delete, remote: true, class: "swal remote-true action-link-#{subscription.id}" do %>
+                      <i class="fas fa-trash"></i>
+                    <% end %>
+                  </td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div class="modal fade bulk-modal" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="paidModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id='BulkActionModel'>Bulk Payment</h2>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="dymanic-modal-content"></div>
+    </div>
+  </div>
+</div>

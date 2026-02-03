@@ -1,0 +1,19 @@
+<% if @notifications.present? %>
+  <div class="dashboard-pro-wrapper">
+    <div class="dashboard-title">
+      <h2>
+        <i class="fa fa-bell"></i>
+        <span>Notifications</span>
+      </h2>
+    </div>
+
+    <div class="dashboard-content toggle-wrapper notification-list">
+      <%= render 'notification_list', notifications: @notifications %>
+      <ul class="pagination">
+        <%= paginate @notifications %>
+      </ul>
+    </div>
+  </div>
+<% else %>
+  No Notifications Found
+<% end %>

@@ -1,0 +1,19 @@
+$('#app-spinner').addClass('d-none');
+
+<% if @note.persisted? %>
+  var link = document.getElementById('close-modal');
+  link.click();
+  $("#subscription-row-<%= @user_product_version.id %>").find('.action-link-<%= @user_product_version.id %>').addClass('close-its-tooltip');
+
+  var refresh_tooltip_link = document.getElementById('refresh-tooltip');
+  refresh_tooltip_link.click();
+
+  Swal.fire('Notice!', 'Subscription is successfully marked as Free and associated note is saved.', 'success');
+
+  $("#subscription-row-<%= @user_product_version.id %>").replaceWith("<%= j render 'bpanel/users/subscription', subscription: @user_product_version %>");
+
+  refresh_tooltip_link.click();
+<% else %>
+  $('#user-note-modal-content').html("<%= j render 'bpanel/notes/form', user: @user, note: @note, remote: true %>");
+  <%= render 'shared/apply_parsley' %>
+<% end %>
